@@ -1,11 +1,13 @@
 // Selection stays local. Every moderator command includes the displayed round ID.
 const blockCache=new WeakMap()
+let answerFeedback=null
 let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',lastMode,displayedRound
 const modeName=q=>q.live?'Эфир':'Репетиция'
 const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
 function selectQuiz(kind,id){
  selection=kind?{kind,id}:null
  answerFilter='all'
+ answerFeedback=null
 }
 function switchPage(next){
  page=next
@@ -79,17 +81,16 @@ function renderWorkspace(s){
  el('quizColumn').hidden=page!=='quiz'
  el('allWinners').hidden=page!=='winners'
  for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
- const shown=s.rounds.find(r=>r.announced&&isCurrent(s,r))
  updateBlock('liveRound',open?
   '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
-  shown?btn('Объявлен победитель · '+esc(s.winner),'selectRound',{round:shown.id}):
   '')
  const rounds=s.rounds.slice().reverse()
- updateBlock('roundList',rounds.length?'<h3>История</h3>'+rounds.map(q=>{
+ updateBlock('roundList',rounds.length?'<summary>История · '+rounds.length+'</summary>'+rounds.map(q=>{
   const status=q.open?'Приём ответов':!isCurrent(s,q)?'Архив':q.answers.some(a=>a.eligible===null)?'На проверке':'Завершён'
   return '<article class="quizLine"><div><strong>'+esc(q.title)+'</strong><small>№'+q.id+' · '+modeName(q)+' · '+status+' · Ответов '+q.answers.length+' · Победителей '+q.history.length+'</small></div>'+
    btn(q.open?'Открыть квиз':'Результаты','selectRound',{round:q.id},q.open?'primary':'')+'</article>'
  }).join(''):'')
+ el('roundList').hidden=!rounds.length
  el('library').hidden=quizDetail
  el('workspaceQuiz').hidden=!quizDetail
  el('newQuiz').textContent='+ Создать квиз'
@@ -99,7 +100,7 @@ function renderWorkspace(s){
   updateBlock('panel','<section><div class="quizCardTop"><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><div class="quizCardActions">'+quizIconButton('edit','Изменить квиз','editDraft',ref,!composer.hidden)+quizIconButton('trash','Удалить квиз','removeDraft',ref,editing?.id===d.id)+'</div></div><h2>'+esc(d.title)+'</h2>'+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
-   btn(s.live?'Запустить для всех':'Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
+   btn('Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
  }else if(round)renderRound(s,round)
  else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
  renderWinners(s)
@@ -113,11 +114,11 @@ function renderRound(s,q){
  const title='<div class="quizCardTop"><div class="quizCardMeta"><small>№'+q.id+' · '+modeName(q)+'</small><span class="quizState '+(q.open?'yes':'')+'">'+(q.open?'Квиз запущен':active?'Завершён':'Архив')+'</span></div><div class="quizCardActions">'+quizIconButton('edit','Изменить вопрос для следующего запуска','editRound',{round:q.id},!composer.hidden)+quizIconButton('trash','Удалить квиз из истории','removeRound',{round:q.id})+'</div></div><h2>'+esc(q.title)+'</h2>'
  const draw=active&&!q.open&&pool.length?'<div class="row drawTools"><label>Победителей <input type="number" required id="drawCount" data-round="'+key+'" value="'+amount+'" min="1" max="'+pool.length+'"></label>'+
  btn(q.history.length?'Выбрать ещё':'Случайный розыгрыш','draw',{round:q.id},'primary')+'</div>':''
- updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div><div id="prizes"></div>'+
+ updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div>'+
  '<div class="row answersTitle"><h3>Участники</h3></div>'+
- '<div id="answerFilters" class="row"></div><div id="answerRows"></div></section>')
+ '<div id="answerFilters" class="row"></div><div id="answerStatus" role="status"></div><div id="answerRows"></div></section>')
  updateBlock('quizInfo',title+(q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+draw)
- updateBlock('prizes',q.history.length?'<h3>Победители</h3><small>'+(q.live?'Показывайте имена зрителям по одному кнопкой «Объявить зрителям».':'Результаты репетиции доступны только команде.')+'</small>'+q.history.map(w=>prizeRow(s,q,w,false)).join(''):'')
+ updateBlock('answerStatus',answerFeedback?.round===q.id?esc(answerFeedback.text):'')
  renderAnswers(q)
 }
 function renderAnswers(q){
@@ -134,9 +135,7 @@ function renderAnswers(q){
  }).join('')||'<p><small>'+(q.answers.length?'Нет совпадений':'Пока нет ответов')+'</small></p>')
 }
 function prizeRow(s,q,w,summary){
- const showing=q.announced&&(q.announcedId??q.history.at(-1).id)===w.id
- const action=isCurrent(s,q)?btn(showing?'Скрыть имя':q.live?'Объявить зрителям':'Показать в студии','announce',{round:q.id,target:w.id,show:!showing},showing?'primary':'',!!s.rounds.at(-1)?.open):''
- return '<article class="row prize"><div><b>'+esc(w.name)+'</b><br><small>'+(summary?'№'+q.id+' · '+esc(q.title)+' · '+modeName(q)+' · ':'')+(w.method==='pick'?'Вручную':'Случайно')+' · '+new Date(w.time).toLocaleString('ru')+'</small></div>'+action+(summary?btn('К ответам','selectRound',{round:q.id}):'')+'</article>'
+ return '<article class="row prize"><div><b>'+esc(w.name)+'</b><br><small>'+(summary?'№'+q.id+' · '+esc(q.title)+' · '+modeName(q)+' · ':'')+(w.method==='pick'?'Вручную':'Случайно')+' · '+new Date(w.time).toLocaleString('ru')+'</small></div>'+(summary?btn('К ответам','selectRound',{round:q.id}):'')+'</article>'
 }
 function renderWinners(s){
  const mode=el('winnerScope').value,term=el('winnerQuery').value.trim().toLowerCase()

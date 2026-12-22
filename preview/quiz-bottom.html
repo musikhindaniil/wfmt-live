@@ -300,9 +300,9 @@ html[data-chat-only],html[data-chat-only] body{height:100%;min-height:0;overflow
 .bar button svg,.composer button svg,.tabs button svg,.meta button svg{display:block;flex:none}
 /* Metadata belongs to the second row. The chat's contents never size the first. */
 @media(min-width:1025px){
- html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch;width:97%;--chat-width:clamp(260px,20vw,310px);gap:0 16px}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}
- main.side:not(.closed):not(.theater) .player{grid-area:1/1;max-height:calc(100dvh - 156px);min-height:325px}
+ main.side:not(.closed):not(.theater) .player{grid-area:1/1;aspect-ratio:16/10;max-height:none;min-height:clamp(360px,65dvh,850px)}
  main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{
   grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0
@@ -555,7 +555,7 @@ function setupReactions(){
   const item=document.createElement('span')
   item.className='flight';item.style.setProperty('--delay',delay+'ms')
   item.textContent=emoji
-  item.style.left=(59+Math.random()*25)+'%'
+  item.style.left=(82+Math.random()*14)+'%'
   item.style.setProperty('--drift',(Math.random()*42-21)+'px')
   item.addEventListener('animationend',()=>item.remove(),{once:true})
   layer.append(item)
@@ -922,8 +922,6 @@ function attachRoom(){
  document.title='WFMT Live'
  const themeToggle=$('#theme')
  themeToggle.onclick=()=>{setTheme(!dark);post({action:'brightness',dark})}
- const won=document.createElement('div');won.id='won';won.hidden=true;won.setAttribute('role','status')
- $('header').after(won)
  $('header').hidden=true
  const video=document.createElement('video');video.id='roomVideo';video.hidden=true;video.playsInline=true;video.muted=true
  $('.player').prepend(video)
@@ -948,7 +946,8 @@ function attachRoom(){
    return
   }
   previewPlayer()
-  if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
+  if(room.live&&(!room.source||room.source==='https://demo.invalid/'))$('#screen').textContent='Тестовый эфир · без видеопотока'
+  else if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
   else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'
  }
  $('#play').onclick=()=>{
@@ -1018,12 +1017,11 @@ function attachRoom(){
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
   count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)
-  won.hidden=!s.winner;won.textContent=s.winner?'Победитель квиза · '+s.winner:''
-  const nextMedia=JSON.stringify([s.source,s.ended,s.theme,s.room,e.data.watching])
+  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
-   $('.badge').textContent=s.live?'В эфире':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
+   $('.badge').textContent=s.live?(!real?'Тестовый эфир':'В эфире'):s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){
     playing=false;loadMedia(video,s.source,true,notify)

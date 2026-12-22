@@ -35,6 +35,11 @@ async function test(){
  await op(0,'theme',{theme:'standard'})
  assert.equal((await call(2)).theme,'standard')
  console.log('PASS theme permissions, persistence, anonymous access denied, reset')
+ await op(0,'mode',{live:true},409)
+ await op(0,'mode',{live:true,test:true})
+ assert.equal((await call(2)).live,true)
+ assert.equal((await call(2)).source,'')
+ await op(0,'mode',{live:false})
  await op(1,'source',{url:origin+'/test.mp4'})
  assert.equal((await call(2)).source,'')
  await op(1,'start',{type:'text',title:'Practice'})
@@ -63,8 +68,8 @@ async function test(){
  await op(2,'draw',{round:2},403)
  await op(0,'pick',{target:'Anna'})
  assert.equal((await call(2)).winner,null)
- await op(1,'announce',{show:true})
- assert.equal((await call(2)).winner,'Anna')
+ await op(1,'announce',{show:true},409)
+ assert.equal((await call(2)).winner,null)
  const b={version:(await call(1)).version,action:'draw',round:2}
  const results=await Promise.all([appDraw(),appDraw()])
  async function appDraw(){return (await app(new Request(origin+'/api/studio',{method:'POST',headers:{origin,'content-type':'application/json','test-session':'1'},body:JSON.stringify(b)}))).status}

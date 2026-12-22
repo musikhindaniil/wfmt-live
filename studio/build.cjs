@@ -21,6 +21,7 @@ const viewer=read('../dist/index.html').replace('<html lang="ru">','<html lang="
  .replace(/function profile\(\)\{.*\n/,"function profile(){$('#profile').innerHTML='<span class=\"avatar\">А</span>'}\n")
  .replace(/function audience\(\)\{.*\n/,'')
  .replace(" function sendEmoji(emoji){"," fly=sendEmoji;function sendEmoji(emoji,delay=0){")
+ .replace("item.style.left=(59+Math.random()*25)", "item.style.left=(82+Math.random()*14)")
  .replace("  item.className='flight'", "  item.className='flight';item.style.setProperty('--delay',delay+'ms')")
  .replace(/function expand\(\)\{[\s\S]*?\n\}\nfunction positionDock/,'function positionDock')
  .replace('<aside><div class="tabs">','<aside><div class="tabs"><button type="button" id="chatGrip" aria-label="Переместить чат стрелками. Нажать для сброса" title="Перетащите за шапку или используйте стрелки. Нажмите для сброса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1"/></svg></button>')

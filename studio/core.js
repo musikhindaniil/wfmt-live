@@ -50,7 +50,6 @@ function createStudio(owner,themes=require('./themes.json')){
     const chat=messagesFor(s,id,room)
     const admin=manager(s,id), q=current(s)
     const active=q&&q.live===s.live&&(s.live||admin)
-    const shown=(s.live||admin)&&s.rounds.find(r=>r.live===s.live&&!r.archived&&r.announced)
     const mine=active&&q.answers.find(a=>a.id===id)
     return {now,room,chat,chatPaused:!!s.pauses?.[room],title:s.title||'WFMT Live',online:online.length,profile:s.users.find(u=>u.id===id)?.name,
       flights:(s.flights??[]).filter(f=>f.room===room&&now-f.time<5000),
@@ -59,7 +58,7 @@ function createStudio(owner,themes=require('./themes.json')){
         ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
         session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
       quiz:active&&q.open&&id?{id:q.id,endsAt:q.endsAt,title:q.title,type:q.type,options:q.options,answer:mine?.value}:null,
-      winner:shown?(shown.history.find(w=>w.id===shown.announcedId)||shown.history.at(-1))?.name:null}
+      winner:null}
   }
   function apply(state,user,b,now=Date.now()){
     const id=user?.id
@@ -86,16 +85,14 @@ function createStudio(owner,themes=require('./themes.json')){
         if(messages.length>100)messages.shift()
       }else{
         check(Number.isInteger(b.emoji)&&b.emoji>=0&&b.emoji<10,'Неизвестная реакция')
+        const flight=()=>{s.serial=(s.serial||0)+1;s.flights=[...(s.flights??[]).filter(f=>now-f.time<5000).slice(-249),{id:s.serial,emoji:b.emoji,time:now,room}]}
         if(b.action==='react'){
           const msg=messages.find(m=>m.id===b.message)
           check(msg,'Сообщение недоступно')
           const list=msg.votes[b.emoji],i=list.indexOf(id)
-          if(i===-1)list.push(id)
+          if(i===-1){list.push(id);flight()}
           else list.splice(i,1)
-        }else{
-          s.serial=(s.serial||0)+1
-          s.flights=[...(s.flights??[]).slice(-49),{id:s.serial,emoji:b.emoji,time:now,room}]
-        }
+        }else flight()
       }
       return s
     }
@@ -137,7 +134,7 @@ function createStudio(owner,themes=require('./themes.json')){
       s.source=url.href
     }else if(b.action==='mode'){
       check(typeof b.live==='boolean'&&s.live!==b.live)
-      if(b.live)check(s.source&&!q?.open,'Укажите источник и закройте тестовый квиз')
+      if(b.live)check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')
       for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
       if(b.live)s.session=s.version
       s.ended=!b.live
@@ -208,15 +205,7 @@ function createStudio(owner,themes=require('./themes.json')){
         }
         q.announced=false
       }else if(b.action==='announce'){
-        check(q.history.length&&typeof b.show==='boolean')
-        if(b.show){
-          check(!current(s).open,'Дождитесь окончания текущего вопроса')
-          const winner=b.target===undefined?q.history.at(-1):q.history.find(w=>w.id===b.target)
-          check(winner,'Победитель не найден')
-          for(const r of s.rounds)r.announced=false
-          q.announcedId=winner.id
-        }
-        q.announced=b.show
+        throw Error('Публичное объявление победителей отключено')
       }else throw Error('Неизвестное действие')
     }
     return s

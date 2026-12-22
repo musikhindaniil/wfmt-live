@@ -9,6 +9,7 @@ function navigate(to){
  el('navStudio').hidden=!state?.users||!watching
  el('navViewer').hidden=watching
  el('studioLabel').hidden=watching
+ const mode=el('studioMode');mode.hidden=watching;mode.dataset.live=String(!!state?.live);mode.textContent=state?.live?(!state.source||state.source==='https://demo.invalid/'?'Тестовый эфир':'В эфире'):'Не в эфире'
  el('demo').hidden=typeof localStudio!=='function'
  document.body.classList.toggle('watching',watching)
  const preview=el('player').querySelector('video')

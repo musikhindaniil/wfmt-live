@@ -51,19 +51,19 @@ function renderDrafts(s){
   delete status.dataset.launch
  }
  el('quizHint').textContent=open?'Идёт приём ответов. Можно сохранить следующие вопросы. Для запуска закройте текущий раунд.':
-   s.live?'Сохраните вопросы заранее. Нажмите «Запустить для всех» у нужного квиза, когда придёт время.':'Подготовьте квизы для эфира. Пробный запуск виден только в студии и сохраняет квиз в списке.'
+   s.live?'Сохраните вопросы заранее. Нажмите «Запустить» у нужного квиза, когда придёт время.':'Подготовьте квизы для эфира. Пробный запуск виден только в студии и сохраняет квиз в списке.'
  el('startNow').hidden=open||!!editing||copying
  el('saveQuiz').textContent=editing?'Сохранить изменения':copying?'Сохранить как новый квиз':'Сохранить квиз'
  el('saveQuiz').className='primary'
  el('startNow').className=''
- el('startNow').textContent=s.live?'Запустить для всех':'Запустить'
+ el('startNow').textContent='Запустить'
  const items=s.drafts.map(d=>{
   const ref={draftId:d.id,revision:d.revision}
   return '<article class="quizLine"><div><strong>'+esc(d.title)+'</strong><small>'+quizTypes[d.type]+' · '+d.duration+' с</small></div><div class="row">'+
-   btn('Просмотр','selectDraft',{draftId:d.id})+btn('Изменить','editDraft',ref,'',!composer.hidden)+
-   btn(s.live?'Запустить для всех':'Запустить','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
+   quizIconButton('eye','Просмотр','selectDraft',{draftId:d.id})+quizIconButton('edit','Изменить','editDraft',ref,!composer.hidden)+
+   btn('Запустить','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
  })
- const html=items.length?'<summary>Готовы к запуску · '+items.length+'</summary>'+items.join(''):''
+ const html=items.length?'<h3>Новые · '+items.length+'</h3>'+items.join(''):''
  el('firstQuiz').hidden=!!items.length||!!s.rounds.length
  updateBlock('draftList',html)
  draftList.hidden=!items.length
@@ -99,7 +99,10 @@ function afterQuizAction(b,s){
  if(b.action==='mode')quizDetail=false
 
  if(['saveDraft','start'].includes(b.action))closeComposer()
- if(b.action==='saveDraft')draftList.open=true
+ if(['mark','pick','draw'].includes(b.action)){
+  const q=s.rounds.find(r=>r.id===b.round),a=q?.answers.find(a=>a.id===b.target)
+  answerFeedback={round:b.round,text:b.action==='draw'?'Победители выбраны':(a?.name||'Участник')+' · '+(b.action==='pick'?'Победитель выбран':b.eligible?'Ответ засчитан':'Ответ отклонён')}
+ }
  const feedback={saveDraft:'Квиз сохранён. Его можно запустить сейчас или позже.',removeDraft:'Квиз удалён',removeRound:'Квиз удалён',start:'',launchDraft:'',stop:'Приём ответов закрыт'}
  el('draftStatus').dataset.launch=b.rehearse||['start','launchDraft'].includes(b.action)?'yes':'no'
  el('draftStatus').textContent=b.rehearse?'':feedback[b.action]||''

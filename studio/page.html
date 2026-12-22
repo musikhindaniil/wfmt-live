@@ -4,7 +4,7 @@
 /*STYLES*/
 </style><body class="studio">
 <div id="siteNav" hidden>
-<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span><!--STUDIO_BEGIN--><span id="studioLabel" hidden>Студия</span><!--STUDIO_END--></strong>
+<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span><!--STUDIO_BEGIN--><span id="studioLabel" hidden>Студия</span><span id="studioMode" hidden></span><!--STUDIO_END--></strong>
 <!--STUDIO_BEGIN-->
 <button id="navViewer" hidden>К трансляции</button>
 <button id="navStudio" hidden>Студия</button>
@@ -56,8 +56,8 @@
  <div class="quizLibraryTitle"><h2>Квизы эфира</h2>
  <button class="primary" id="newQuiz" aria-haspopup="dialog" aria-controls="quizTools" aria-expanded="false">Создать квиз</button></div>
  <p id="firstQuiz" hidden>Создайте первый вопрос, укажите время на ответ и сохраните его. Запускать квиз можно позже.</p>
- <details id="draftList" open hidden></details>
- <div id="roundList"></div>
+ <div id="draftList" hidden></div>
+ <details id="roundList" hidden></details>
 </section>
 <div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button>
 <div id="panel"></div>
@@ -104,7 +104,7 @@ const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&a
 const roles={admin:'Администратор',member:'Зритель'}
 const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
 /*STUDIO_BEGIN*/
-const quizIcon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='edit'?'<path d="m13 6 5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16z"/>':'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>')+'</svg>'
+const quizIcon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='eye'?'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>':kind==='edit'?'<path d="m13 6 5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16z"/>':'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>')+'</svg>'
 const quizIconButton=(kind,title,action,args,disabled=false)=>'<button type="button" class="quizIconButton '+(kind==='trash'?'quizDelete':'')+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+quizIcon(kind)+'</button>'
 /*STUDIO_END*/
 
@@ -180,9 +180,9 @@ document.addEventListener('click',async e=>{
   if(!count||!count.reportValidity())return
   args.count=Number(count.value)
  }
- const prompt=action==='removeRound'?'Удалить квиз «'+selectedRound?.title+'» из истории вместе с ответами и победителями?'+(selectedRound?.open?' Приём ответов будет остановлен.':''):action==='draw'?'Выбрать случайно: '+args.count+' · «'+selectedRound?.title+'»?':quiz?(a.getAttribute?.('aria-label')||a.textContent)+' «'+quiz.title+'»?':action==='mode'?(args.live?'Начать трансляцию для всех зрителей? Квиз запускается отдельно.':'Остановить показ для зрителей и завершить активный квиз?'):a.textContent+(who?' · '+who:'')+(selectedRound?' · №'+selectedRound.id+' «'+selectedRound.title+'»':'')+'?'
+ const prompt=action==='removeRound'?'Удалить квиз «'+selectedRound?.title+'» из истории вместе с ответами и победителями?'+(selectedRound?.open?' Приём ответов будет остановлен.':''):action==='draw'?'Выбрать случайно: '+args.count+' · «'+selectedRound?.title+'»?':quiz?(a.getAttribute?.('aria-label')||a.textContent)+' «'+quiz.title+'»?':action==='mode'?(args.live?(args.test?'Начать тестовый эфир для всех зрителей без видео? Квизы и чат будут доступны.':'Начать трансляцию для всех зрителей? Квиз запускается отдельно.'):'Остановить показ для зрителей и завершить активный квиз?'):a.textContent+(who?' · '+who:'')+(selectedRound?' · №'+selectedRound.id+' «'+selectedRound.title+'»':'')+'?'
  const command={action,version:state.version,round:state.rounds?.at(-1)?.id,...args}
- if(['mode','draw','pick','stop','announce','launchDraft','removeDraft','removeRound'].includes(action)&&!await verifyAction(prompt,a.getAttribute?.('aria-label')||a.textContent))return
+ if(['mode','draw','pick','stop','launchDraft','removeDraft','removeRound'].includes(action)&&!await verifyAction(prompt,a.getAttribute?.('aria-label')||a.textContent))return
  if(state)runAction(a,command)
 })
 /*STUDIO_END*/
@@ -204,7 +204,7 @@ document.addEventListener('submit',async e=>{
   const immediate=e.submitter===el('startNow')&&!editing&&!copying&&!state.rounds.at(-1)?.open
   b.action=immediate&&state.live?'start':'saveDraft'
   if(immediate&&!state.live)b.rehearse=true
-  if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить для всех'))return
+  if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить'))return
   if(editing){b.draftId=editing.id;b.revision=editing.revision}
   b.options=d.getAll('opt')
   b.correct=d.getAll('correct').map(Number)
@@ -279,9 +279,9 @@ function render(s){
  screenKey=key
  const oldVideo=el('player').querySelector('video')
  if(oldVideo)releaseMedia(oldVideo)
- el('player').innerHTML=!admin?'':'<h2>'+(s.live?'В эфире':admin?'Только в студии':'Ожидаем начала эфира')+'</h2>'+(s.source==='https://demo.invalid/'?'<div class="screen">Тестовый экран · без видеопотока</div>':s.source?'<video controls playsinline muted referrerpolicy="no-referrer"></video>':'<div class="screen">WFMT Live</div>')+(admin&&!s.live?'<form id="source"><label>Название эфира<input required name="title" maxlength="120" value="'+esc(s.title)+'"></label><label>Видео · HTTPS-ссылка на HLS или MP4<input required type="url" name="url" value="'+esc(s.source==='https://demo.invalid/'?'':s.source)+'" placeholder="https://…/stream.mp4"></label><small>Используйте ссылку для просмотра. Ключ OBS сюда вводить нельзя.</small></form>':'')+
+ el('player').innerHTML=!admin?'':'<h2>'+(s.live?'В эфире':admin?'Только в студии':'Ожидаем начала эфира')+'</h2>'+((s.source==='https://demo.invalid/'||s.live&&!s.source)?'<div class="screen">Тестовый экран · без видеопотока</div>':s.source?'<video controls playsinline muted referrerpolicy="no-referrer"></video>':'<div class="screen">WFMT Live</div>')+(admin&&!s.live?'<form id="source"><label>Название эфира<input required name="title" maxlength="120" value="'+esc(s.title)+'"></label><label>Видео · HTTPS-ссылка на HLS или MP4<input required type="url" name="url" value="'+esc(s.source==='https://demo.invalid/'?'':s.source)+'" placeholder="https://…/stream.mp4"></label><small>Используйте ссылку для просмотра. Ключ OBS сюда вводить нельзя.</small></form>':'')+
  '<div class="row streamActions">'+(!s.live?'<button type="submit" form="source">Сохранить источник</button>':'')+
- btn(s.live?'Завершить эфир':'Выйти в эфир','mode',{live:!s.live},s.live?'live':'primary',!s.live&&!s.source)+'</div><small id="modeHint"></small>'+
+ btn(s.live?'Завершить эфир':!s.source||s.source==='https://demo.invalid/'?'Начать тестовый эфир':'Выйти в эфир','mode',{live:!s.live,test:!s.source||s.source==='https://demo.invalid/'},s.live?'live':'primary')+'</div><small id="modeHint"></small>'+
  (s.ended?'<div class="row afterShow"><small>Зрители видят «Эфир завершён». Можно открыть зал ожидания для следующей трансляции.</small>'+btn('Открыть зал ожидания','prepare')+'</div>':'')
  }
  if(admin&&!s.live){
@@ -290,8 +290,8 @@ function render(s){
   if(toggle&&form){
    const syncMode=()=>{
     const dirty=Array.from(form.elements).some(field=>field.name&&field.value!==field.defaultValue)
-    toggle.disabled=!!q?.open||!s.source||dirty
-    el('modeHint').textContent=q?.open?'Для выхода в эфир закройте тестовый квиз.':dirty||!s.source?'Перед выходом в эфир сохраните источник.':''
+    toggle.disabled=!!q?.open||dirty
+    el('modeHint').textContent=q?.open?'Для выхода в эфир закройте тестовый квиз.':dirty?'Перед выходом в эфир сохраните источник.':!s.source||s.source==='https://demo.invalid/'?'Можно проверять квизы и чат без видеопотока.':''
    }
    form.oninput=syncMode
    syncMode()

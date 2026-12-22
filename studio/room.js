@@ -7,8 +7,6 @@ function attachRoom(){
  document.title='WFMT Live'
  const themeToggle=$('#theme')
  themeToggle.onclick=()=>{setTheme(!dark);post({action:'brightness',dark})}
- const won=document.createElement('div');won.id='won';won.hidden=true;won.setAttribute('role','status')
- $('header').after(won)
  $('header').hidden=true
  const video=document.createElement('video');video.id='roomVideo';video.hidden=true;video.playsInline=true;video.muted=true
  $('.player').prepend(video)
@@ -33,7 +31,8 @@ function attachRoom(){
    return
   }
   previewPlayer()
-  if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
+  if(room.live&&(!room.source||room.source==='https://demo.invalid/'))$('#screen').textContent='Тестовый эфир · без видеопотока'
+  else if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
   else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'
  }
  $('#play').onclick=()=>{
@@ -103,12 +102,11 @@ function attachRoom(){
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
   count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)
-  won.hidden=!s.winner;won.textContent=s.winner?'Победитель квиза · '+s.winner:''
-  const nextMedia=JSON.stringify([s.source,s.ended,s.theme,s.room,e.data.watching])
+  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
-   $('.badge').textContent=s.live?'В эфире':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
+   $('.badge').textContent=s.live?(!real?'Тестовый эфир':'В эфире'):s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){
     playing=false;loadMedia(video,s.source,true,notify)
