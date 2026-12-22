@@ -312,6 +312,8 @@ function createStudio(owner,themes=require('./themes.json')){
       check(Array.isArray(b.correct),'Отметьте верный ответ')
       correct=options.filter((v,i)=>b.correct.includes(i))
       check(correct.length,'Отметьте верный ответ')
+    }else if(typeof b.correctAnswer==='string'&&b.correctAnswer.trim()){
+      correct=[clean(b.correctAnswer)]
     }
     const duration=b.duration===undefined?60:Number(b.duration)
     check(Number.isInteger(duration)&&duration>=5&&duration<=3600,'Укажите от 5 до 3600 секунд')

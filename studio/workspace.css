@@ -161,3 +161,13 @@
 #library .quizIconButton:hover{background:var(--hover)}
 #answerStatus:not(:empty){padding:8px 12px;margin:0 0 10px;border-radius:8px;background:var(--hover);font-size:14px}
 #roundList{margin-top:20px}
+#quizTools .quizSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+#quizTools .quizSettings label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:8px 0}
+#quizTools .quizSettings .selectWrap{min-width:0;flex:1}
+#quizTools .quizSettings select{width:100%}
+#quizTools .quizSettings #duration{width:96px;min-width:72px}
+#quizTools #referenceLabel:not([hidden]){display:block}
+#panel .quizReference{margin:8px 0 12px;color:var(--muted)}
+#panel .answersTitle{padding-top:12px;border-top:1px solid var(--line);margin-top:18px}
+#answerRows article:first-child{border-top:0}
+@media(max-width:620px){#quizTools .quizSettings{grid-template-columns:1fr;gap:0}#quizTools .quizSettings .selectWrap{flex:0 1 auto}}

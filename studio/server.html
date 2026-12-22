@@ -347,6 +347,16 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 #library .quizIconButton:hover{background:var(--hover)}
 #answerStatus:not(:empty){padding:8px 12px;margin:0 0 10px;border-radius:8px;background:var(--hover);font-size:14px}
 #roundList{margin-top:20px}
+#quizTools .quizSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+#quizTools .quizSettings label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:8px 0}
+#quizTools .quizSettings .selectWrap{min-width:0;flex:1}
+#quizTools .quizSettings select{width:100%}
+#quizTools .quizSettings #duration{width:96px;min-width:72px}
+#quizTools #referenceLabel:not([hidden]){display:block}
+#panel .quizReference{margin:8px 0 12px;color:var(--muted)}
+#panel .answersTitle{padding-top:12px;border-top:1px solid var(--line);margin-top:18px}
+#answerRows article:first-child{border-top:0}
+@media(max-width:620px){#quizTools .quizSettings{grid-template-columns:1fr;gap:0}#quizTools .quizSettings .selectWrap{flex:0 1 auto}}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -542,11 +552,11 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
  <form id="composer" hidden>
  <div id="quizFields">
   <label>Вопрос<input placeholder="Например, сколько городов мы открыли осенью?" id="question" name="title" maxlength="250" required></label>
-  <label>Тип ответа <span class="selectWrap"><select name="type" id="type" onchange="buildChoices(el('opts').children.length)">
+  <div class="quizSettings"><label>Тип ответа <span class="selectWrap"><select name="type" id="type" onchange="buildChoices(el('opts').children.length)">
    <option value="choice">Выбор варианта</option><option value="text">Текст</option><option value="number">Число</option>
   </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
-  <label>Время на ответ, сек. <input name="duration" id="duration" type="number" min="5" max="3600" step="1" value="60" required></label>
-  <small>От 5 секунд до 1 часа. Отсчёт начнётся при запуске.</small>
+  <label>Время на ответ, сек. <input name="duration" id="duration" type="number" min="5" max="3600" step="1" value="60" required></label></div>
+  <label id="referenceLabel" hidden>Верный ответ <input name="correctAnswer" id="referenceAnswer" maxlength="250" placeholder="Необязательно"></label>
   <p id="gradingHint"></p><div id="opts"></div>
   <div id="adjust">
    <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
@@ -724,6 +734,8 @@ function buildChoices(n=2){
  choiceLabels()
  el('gradingHint').textContent=active?'Отметьте верные варианты. Зритель выбирает один ответ.':'После закрытия квиза проверьте ответы вручную.'
  el('adjust').hidden=!active
+ el('referenceLabel').hidden=active
+ el('referenceAnswer').disabled=active
  el('error').textContent=''
 }
 
@@ -1114,6 +1126,7 @@ function openComposer(draft=null,copy=false){
  el('question').value=draft?.title||''
  el('duration').value=draft?.duration??60
  el('type').value=draft?.type||'choice'
+ el('referenceAnswer').value=draft?.type!=='choice'?(draft?.correct?.[0]||''):''
  buildChoices(Math.max(2,draft?.options.length||0))
  if(draft)draft.options.forEach((v,i)=>{
    const row=el('opts').children[i]
@@ -1383,6 +1396,7 @@ function renderWorkspace(s){
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
   updateBlock('panel','<section><div class="quizCardTop"><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><div class="quizCardActions">'+quizIconButton('edit','Изменить квиз','editDraft',ref,!composer.hidden)+quizIconButton('trash','Удалить квиз','removeDraft',ref,editing?.id===d.id)+'</div></div><h2>'+esc(d.title)+'</h2>'+
+   (d.type!=='choice'?'<p class="quizReference">Верный ответ · '+(d.correct?.length?d.correct.map(esc).join(', '):'Не указан')+'</p>':'')+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
    btn('Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
@@ -1402,7 +1416,7 @@ function renderRound(s,q){
  updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div>'+
  '<div class="row answersTitle"><h3>Участники</h3></div>'+
  '<div id="answerFilters" class="row"></div><div id="answerStatus" role="status"></div><div id="answerRows"></div></section>')
- updateBlock('quizInfo',title+(q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+draw)
+ updateBlock('quizInfo',title+'<p class="quizReference">Верный ответ · '+(q.correct?.length?q.correct.map(esc).join(', '):'Не указан')+'</p>'+draw)
  updateBlock('answerStatus',answerFeedback?.round===q.id?esc(answerFeedback.text):'')
  renderAnswers(q)
 }

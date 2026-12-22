@@ -80,7 +80,9 @@ async function test(){
  await op(0,'draw',{},409)
  console.log('PASS concurrent participants, eligibility, manual winner Anna, redraw Max, history after remount, stale draw')
  for(const type of ['text','number']){
- const s=await op(0,'start',{type,title:type})
+ const s=await op(0,'start',{type,title:type,correctAnswer:type==='text'?'test':'0'})
+ assert.deepEqual(s.rounds.at(-1).correct,[type==='text'?'test':'0'])
+ assert.equal((await call(2)).quiz.correct,undefined)
  const round=s.quiz.id
  if(type==='number')await call(2,{action:'answer',round,value:'abc'},409)
  await call(2,{action:'answer',round,value:type==='text'?'test':'0'})

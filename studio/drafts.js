@@ -27,6 +27,7 @@ function openComposer(draft=null,copy=false){
  el('question').value=draft?.title||''
  el('duration').value=draft?.duration??60
  el('type').value=draft?.type||'choice'
+ el('referenceAnswer').value=draft?.type!=='choice'?(draft?.correct?.[0]||''):''
  buildChoices(Math.max(2,draft?.options.length||0))
  if(draft)draft.options.forEach((v,i)=>{
    const row=el('opts').children[i]

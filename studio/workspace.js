@@ -98,6 +98,7 @@ function renderWorkspace(s){
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
   updateBlock('panel','<section><div class="quizCardTop"><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><div class="quizCardActions">'+quizIconButton('edit','Изменить квиз','editDraft',ref,!composer.hidden)+quizIconButton('trash','Удалить квиз','removeDraft',ref,editing?.id===d.id)+'</div></div><h2>'+esc(d.title)+'</h2>'+
+   (d.type!=='choice'?'<p class="quizReference">Верный ответ · '+(d.correct?.length?d.correct.map(esc).join(', '):'Не указан')+'</p>':'')+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
    btn('Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
@@ -117,7 +118,7 @@ function renderRound(s,q){
  updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div>'+
  '<div class="row answersTitle"><h3>Участники</h3></div>'+
  '<div id="answerFilters" class="row"></div><div id="answerStatus" role="status"></div><div id="answerRows"></div></section>')
- updateBlock('quizInfo',title+(q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+draw)
+ updateBlock('quizInfo',title+'<p class="quizReference">Верный ответ · '+(q.correct?.length?q.correct.map(esc).join(', '):'Не указан')+'</p>'+draw)
  updateBlock('answerStatus',answerFeedback?.round===q.id?esc(answerFeedback.text):'')
  renderAnswers(q)
 }
