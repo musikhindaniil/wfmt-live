@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const helpers=require('./dock.cjs')
 const html=fs.readFileSync('preview/quiz-bottom.html','utf8')
 const code=html.split('<script>')[1].split('</script>')[0]
-for(const id of ['chatGrip','chatTop','chatBottom'])assert.ok(html.includes('id="'+id+'"'))
+for(const id of ['chatGrip','chatBottom'])assert.ok(html.includes('id="'+id+'"'))
+assert.doesNotMatch(html,/id="chatTop"/)
 assert.match(html,/grid-area:1\/2;align-self:stretch;min-height:0;height:auto;contain:size/)
 assert.match(html,/\.player \.flights\{inset:auto 0 0;height:25%/)
 assert.doesNotMatch(html,/@keyframes rise/)
@@ -18,7 +19,7 @@ document.fullscreenEnabled=true
 document.documentElement.requestFullscreen=async()=>{document.fullscreenElement=document.documentElement}
 document.exitFullscreen=async()=>{document.fullscreenElement=null;listeners.fullscreenchange()}
 `+code+`
-const panel=$('aside'),head=$('.tabs'),upper=$('#chatTop'),lower=$('#chatBottom')
+const panel=$('aside'),head=$('.tabs'),lower=$('#chatBottom')
 const style={}
 panel.style.setProperty=(k,v)=>style[k.slice(8)]=parseInt(v,10)
 function ptr(n,x,y){
@@ -52,10 +53,7 @@ assert.equal(style.left,670)
 const startingHeight=style.height
 dragBy(lower,0,100)
 assert.equal(style.height,startingHeight+100)
-dragBy(upper,0,55)
-assert.equal(style.top,169)
-assert.equal(style.height,startingHeight+45)
-dragBy(upper,0,3000)
+dragBy(lower,0,-3000)
 assert.equal(style.height,222)
 dragBy(head,-3000,-3000)
 assert.equal(style.top,14)
@@ -114,4 +112,4 @@ assert.equal($('section').classList.contains('expanded'),false)
 assert.equal($('main').classList.contains('closed'),true)
 assert.equal(document.documentElement.dataset.floating,'off')
 `)
-console.log('PASS floating chat drag, top/bottom resize, clamping, keyboard, quiz, fullscreen exit, fallback and sizing constraints')
+console.log('PASS floating chat drag, bottom resize, clamping, keyboard, quiz, fullscreen exit, fallback and sizing constraints')

@@ -1,7 +1,7 @@
 // The whole document enters fullscreen so the video, chat and popovers stay together.
 const floatingChat=(()=>{
  const panel=$('aside'),head=$('.tabs'),grip=$('#chatGrip')
- const upper=$('#chatTop'),lower=$('#chatBottom')
+ const lower=$('#chatBottom')
  const active=()=>$('section').classList.contains('expanded')
  let phone=false
  let drag=null,position=null,wasClosed=false,moved=false
@@ -43,10 +43,6 @@ const floatingChat=(()=>{
   if(mode==='move'){
    x=clamp(x+dx,b.left,b.right)
    y=clamp(y+dy,b.top,b.bottom-h)
-  }else if(mode==='top'){
-   const end=y+h
-   y=clamp(y+dy,b.top,end-b.minH)
-   h=end-y
   }else h=clamp(h+dy,b.minH,b.bottom-y)
   position={x:b.right===b.left?1:(x-b.left)/(b.right-b.left),y:b.maxH===h?0:(y-b.top)/(b.maxH-h),height:h}
   paint({x,y,h})
@@ -87,7 +83,6 @@ const floatingChat=(()=>{
   })
  }
  attach(head,'move',grip)
- attach(upper,'top')
  attach(lower,'bottom')
  grip.onclick=e=>{if(e.detail&&moved)return;position=null;paint()}
  function set(on){

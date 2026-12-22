@@ -321,7 +321,7 @@ html[data-chat-only],html[data-chat-only] body{height:100%;min-height:0;overflow
 }
 [data-floating=on][data-skin=digest] main:not(.closed) aside{background:var(--pane);box-shadow:var(--rim),0 14px 38px #05032566}
 [data-floating=on] main.closed aside{display:none}
-[data-floating=on] aside .tabs{height:50px;gap:10px;padding:4px 14px 0;cursor:grab;touch-action:none;user-select:none}
+[data-floating=on] aside .tabs{height:50px;gap:10px;padding:0 14px;cursor:grab;touch-action:none;user-select:none}
 [data-floating=on] aside.adjusting .tabs{cursor:grabbing}
 [data-floating=on] aside #feed{padding:10px 14px}
 [data-floating=on] #feed .msg:last-child{margin-bottom:0}
@@ -332,7 +332,6 @@ html[data-chat-only],html[data-chat-only] body{height:100%;min-height:0;overflow
 [data-floating=on] #chatGrip{display:inline-flex;cursor:grab;gap:0;width:20px;border:0;align-items:center}
 [data-floating=on] .heightGrip{display:flex;flex:none;cursor:ns-resize;touch-action:none;user-select:none;align-items:center;justify-content:center;align-self:center;width:100%;height:18px;padding:0;border:0;color:var(--muted);background:none}
 [data-floating=on] .heightGrip:after{content:"";height:4px;width:44px;background:currentColor;opacity:.55;border-radius:4px}
-[data-floating=on] #chatTop{position:absolute;top:0;left:20%;width:60%;height:14px}
 [data-floating=on] .heightGrip:hover:after,[data-floating=on] .heightGrip:focus-visible:after{opacity:1}
 [data-floating=on] main:not(.closed) .expanded #quizJump{display:none}
 [data-floating=on] main.closed .expanded #quizJump:not([hidden]){display:inline-flex}
@@ -488,7 +487,7 @@ footer,.version{display:none!important}@media(max-width:470px){.account .outline
 <div id="palette" hidden><div id="emojis" role="group" aria-label="Реакции на эфир"></div></div>
 </div></div></div>
 </section>
-<aside><button type="button" id="chatTop" class="heightGrip" aria-label="Высота чата, верхний край" title="Потяните верхний край или используйте стрелки вверх и вниз"></button><div class="tabs"><button type="button" id="chatGrip" aria-label="Переместить чат стрелками. Нажать для сброса" title="Перетащите за шапку или используйте стрелки. Нажмите для сброса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1"/></svg></button><strong class="row"><i data-i="chat"></i>Чат</strong><button class="icon" title="Скрыть панель" onclick="togglePanel()"><i data-i="close"></i></button></div><div class="feed"><div class="scroll" id="feed"></div></div><div id="quizDock" aria-live="polite" hidden></div><div class="composer" id="composer"></div><button type="button" id="chatBottom" class="heightGrip" aria-label="Высота чата, нижний край" title="Потяните нижний край или используйте стрелки вверх и вниз"></button></aside></main>
+<aside><div class="tabs"><button type="button" id="chatGrip" aria-label="Переместить чат стрелками. Нажать для сброса" title="Перетащите за шапку или используйте стрелки. Нажмите для сброса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1"/></svg></button><strong class="row"><i data-i="chat"></i>Чат</strong><button class="icon" title="Скрыть панель" onclick="togglePanel()"><i data-i="close"></i></button></div><div class="feed"><div class="scroll" id="feed"></div></div><div id="quizDock" aria-live="polite" hidden></div><div class="composer" id="composer"></div><button type="button" id="chatBottom" class="heightGrip" aria-label="Высота чата, нижний край" title="Потяните нижний край или используйте стрелки вверх и вниз"></button></aside></main>
 <footer><small>Вайрфрейм</small><div class="tools"><button onclick="layout(-1)">Авто</button><button onclick="layout(0)"><i data-i="side"></i>Справа</button><button onclick="layout(1)"><i data-i="over"></i>Поверх</button><button onclick="layout(2)"><i data-i="below"></i>Снизу</button></div><select aria-label="Сценарий" id="scene" onchange="scenario(this.value);this.selectedIndex=0"><option disabled selected>Сценарии демо</option><option value="open">Чат открыт</option><option value="stop">Чат на паузе</option><option value="0">Запустить квиз · выбор</option><option value="1">Запустить квиз · текст</option><option value="2">Запустить квиз · число</option><option value="off">Завершить квиз</option></select><button title="Сбросить демо" onclick="location.reload()"><i data-i="reset"></i>Сбросить</button></footer>
 <div id="invite" role="status" hidden><i data-i="quiz"></i><strong>Ведущий запустил квиз</strong><button class="primary" id="join" onclick="joinQuiz()">Участвовать</button><button class="icon" aria-label="Свернуть приглашение" onclick="minimizeQuiz()"><i data-i="close"></i></button></div>
 <div id="messagePicker" role="group" aria-label="Реакции на сообщение" hidden></div><dialog></dialog><dialog id="sheet" aria-label="Квиз"><div class="row spread"><strong>Квиз</strong><button class="icon" title="Закрыть" onclick="closeQuiz()"><i data-i="close"></i></button></div><div id="questionBody"></div></dialog><div id="toast" hidden role="status"></div>
@@ -720,7 +719,7 @@ function login(v){
  // The whole document enters fullscreen so the video, chat and popovers stay together.
 const floatingChat=(()=>{
  const panel=$('aside'),head=$('.tabs'),grip=$('#chatGrip')
- const upper=$('#chatTop'),lower=$('#chatBottom')
+ const lower=$('#chatBottom')
  const active=()=>$('section').classList.contains('expanded')
  let phone=false
  let drag=null,position=null,wasClosed=false,moved=false
@@ -762,10 +761,6 @@ const floatingChat=(()=>{
   if(mode==='move'){
    x=clamp(x+dx,b.left,b.right)
    y=clamp(y+dy,b.top,b.bottom-h)
-  }else if(mode==='top'){
-   const end=y+h
-   y=clamp(y+dy,b.top,end-b.minH)
-   h=end-y
   }else h=clamp(h+dy,b.minH,b.bottom-y)
   position={x:b.right===b.left?1:(x-b.left)/(b.right-b.left),y:b.maxH===h?0:(y-b.top)/(b.maxH-h),height:h}
   paint({x,y,h})
@@ -806,7 +801,6 @@ const floatingChat=(()=>{
   })
  }
  attach(head,'move',grip)
- attach(upper,'top')
  attach(lower,'bottom')
  grip.onclick=e=>{if(e.detail&&moved)return;position=null;paint()}
  function set(on){

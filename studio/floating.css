@@ -21,7 +21,7 @@
 }
 [data-floating=on][data-skin=digest] main:not(.closed) aside{background:var(--pane);box-shadow:var(--rim),0 14px 38px #05032566}
 [data-floating=on] main.closed aside{display:none}
-[data-floating=on] aside .tabs{height:50px;gap:10px;padding:4px 14px 0;cursor:grab;touch-action:none;user-select:none}
+[data-floating=on] aside .tabs{height:50px;gap:10px;padding:0 14px;cursor:grab;touch-action:none;user-select:none}
 [data-floating=on] aside.adjusting .tabs{cursor:grabbing}
 [data-floating=on] aside #feed{padding:10px 14px}
 [data-floating=on] #feed .msg:last-child{margin-bottom:0}
@@ -32,7 +32,6 @@
 [data-floating=on] #chatGrip{display:inline-flex;cursor:grab;gap:0;width:20px;border:0;align-items:center}
 [data-floating=on] .heightGrip{display:flex;flex:none;cursor:ns-resize;touch-action:none;user-select:none;align-items:center;justify-content:center;align-self:center;width:100%;height:18px;padding:0;border:0;color:var(--muted);background:none}
 [data-floating=on] .heightGrip:after{content:"";height:4px;width:44px;background:currentColor;opacity:.55;border-radius:4px}
-[data-floating=on] #chatTop{position:absolute;top:0;left:20%;width:60%;height:14px}
 [data-floating=on] .heightGrip:hover:after,[data-floating=on] .heightGrip:focus-visible:after{opacity:1}
 [data-floating=on] main:not(.closed) .expanded #quizJump{display:none}
 [data-floating=on] main.closed .expanded #quizJump:not([hidden]){display:inline-flex}
