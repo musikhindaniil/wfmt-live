@@ -2,6 +2,7 @@
 const post=b=>parent.postMessage({kind:'room-action',body:b},'*')
 let room,roomKey,profileKey,lastFlight=0,mediaKey
 function attachRoom(){
+ document.documentElement.dataset.embedded='true'
  document.body.hidden=true
  document.title='WFMT Live'
  const themeToggle=$('#theme')

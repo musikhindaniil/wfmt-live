@@ -50,9 +50,9 @@ async function test(){
    await el('people').onchange({target:{dataset:{user:'viewer'},value:role}})
    await refresh()
    assert.equal((await viewer.api()).role,role)
-   assert.match(el('roleStatus').textContent,role==='editor'?/Редактор/:/Зритель/)
+   assert.match(el('roleStatus').textContent,role==='admin'?/Администратор/:/Зритель/)
   }
-  await select('editor')
+  await select('admin')
   await viewer.act('source',{url:'https://example.invalid/movie.mp4'})
   await refresh()
   const draft=(await viewer.act('saveDraft',{type:'text',title:'Первый',duration:30})).drafts[0]

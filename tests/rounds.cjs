@@ -8,7 +8,7 @@ async function check(){
   await client.login(id)
   await client.api()
  }
- await host.act('role',{target:'editor',role:'editor'})
+ await host.act('role',{target:'editor',role:'admin'})
  await editor.act('source',{url:'https://example.invalid/test.m3u8'})
  await editor.act('start',{type:'text',title:'Проверка',duration:15})
  assert.equal((await a.api()).quiz,null)

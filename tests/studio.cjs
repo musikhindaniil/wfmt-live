@@ -19,11 +19,12 @@ async function op(id,action,args={},status){
 async function test(){
  await call(9,{action:'presence'},401)
  for(let i=0;i<5;i++)await op(i,'presence')
- await op(2,'role',{target:'Anna',role:'editor'},403)
+ await op(2,'role',{target:'Anna',role:'admin'},403)
  await call(1,undefined,403,'/api/studio')
- await op(0,'role',{target:'Editor',role:'editor'})
+ await op(0,'role',{target:'Editor',role:'admin'})
  editorActive=true
- await op(1,'role',{target:'Max',role:'editor'},403)
+ await op(1,'role',{target:'Max',role:'admin'})
+ await op(1,'role',{target:'Max',role:'member'})
  await call(9,undefined,401)
  await op(2,'theme',{theme:'digest'},403)
  await op(1,'theme',{theme:'unknown'},409)

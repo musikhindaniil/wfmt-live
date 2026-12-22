@@ -21,7 +21,7 @@ async function check(){
  assert.equal((await guest.send(login)).status,400)
  assert.equal((await host.send(login)).headers.get('location'),'/studio')
  assert.equal((await host.send(login)).status,400)
- assert.equal((await host.api()).role,'owner')
+ assert.equal((await host.api()).role,'admin')
  const bad=f.client()
  for(const [id,reason] of [['external','tenant'],['error','failed']]){
   const cb=await bad.begin(id)
@@ -42,8 +42,11 @@ async function check(){
  assert.equal(ms.avatar,'https://example.invalid/a.png')
  assert.equal(ms.users,undefined)
  await editor.api()
- await host.act('role',{target:'editor',role:'editor'})
- await editor.act('role',{target:'member',role:'editor'},403)
+ await host.act('role',{target:'editor',role:'admin'})
+ await editor.act('role',{target:'member',role:'admin'})
+ assert.equal((await member.api()).role,'admin')
+ await editor.act('role',{target:'owner',role:'member'},403)
+ await editor.act('role',{target:'member',role:'member'})
  console.log('PASS cookie binding, PKCE stub, expiry, replay, tenant, API error, CSRF, profiles, permissions')
  const src='https://media.invalid/stream.m3u8'
  await editor.act('source',{url:src,title:'Прямой эфир'})

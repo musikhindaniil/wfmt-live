@@ -111,7 +111,7 @@ async function test(){
  assert.equal(el('peopleRange').textContent,'1–25 из 98')
  assert.match(el('people').innerHTML,/Тестов 199/)
  assert.doesNotMatch(el('people').innerHTML,/Тестов 198/)
- el('roleFilter').value='editor'
+ el('roleFilter').value='admin'
  el('roleFilter').onchange()
  assert.equal(el('peopleRange').textContent,'Нет совпадений')
  el('resetPeople').onclick()
@@ -120,12 +120,12 @@ async function test(){
  await tick()
  assert.equal(el('quizTools').hidden,true)
  assert.equal(el('draftList').children.length,0)
- for(const [profile,role] of [['editor','Редактор'],['viewer','Зритель']]){
+ for(const [profile,role] of [['admin','Администратор'],['viewer','Зритель']]){
   const user=run(code,{location:{search:'?demo='+profile},URLSearchParams})
   await tick()
   assert.equal(user('myRole').textContent,role)
   assert.equal(user('desk').hidden,role==='Зритель')
-  assert.equal(user('roomFrame').hidden,role==='Редактор')
+  assert.equal(user('roomFrame').hidden,role==='Администратор')
  }
  console.log('PASS demo event handlers: create during active round, reload, stop, launch and switch role')
 }

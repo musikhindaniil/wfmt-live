@@ -1,8 +1,8 @@
-#deskNav{position:sticky;top:0;z-index:5;padding:12px 4%;border-bottom:1px solid var(--line,#ddd);background:var(--paper,#fff);gap:6px}
+#deskNav{position:relative;padding:0 4%;border-bottom:1px solid var(--line,#ddd);background:transparent;gap:clamp(16px,2.4vw,34px);align-items:center}
 #deskNav #liveRound{margin-left:auto}
-#deskNav button,#library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
-#deskNav button[aria-pressed=true],#answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}
-#deskNav button[aria-pressed=true]:hover,#answerFilters button[aria-pressed=true]:hover{background:var(--action-hover);color:var(--inverse)}
+#library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
+#answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}
+#answerFilters button[aria-pressed=true]:hover{background:var(--action-hover);color:var(--inverse)}
 #desk main{grid-template-columns:minmax(0,1fr) minmax(306px,27%);max-width:1680px;padding:0 3%;margin:18px auto}
 #desk main>#broadcast{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);column-gap:16px;align-items:start}
 #desk #player{grid-area:1/1}
@@ -52,8 +52,8 @@
  #desk main{display:flex;flex-direction:column;gap:12px}
  #desk #studioChat{order:2;position:static}
  #workspaceQuiz{scroll-margin:165px}
- #deskNav{gap:4px;padding:10px}
- #deskNav button{font-size:13px;padding:7px 9px}
+ #deskNav{gap:clamp(12px,3vw,22px);padding:0 3%}
+ #deskNav > button{font-size:14px;padding:14px 0}
  #deskNav #liveRound{width:100%;margin:4px 0 0}
  #desk main>#broadcast{display:block}
  #desk #quizColumn{display:block}
@@ -83,7 +83,7 @@
 #quizMode button{grid-area:1/2/3/3}
 #quizMode small{grid-column:1}
 @media(max-width:650px){
- #deskNav button{font-size:12px;padding:7px 6px}
+ #deskNav > button{font-size:13px;padding:14px 0}
  #audienceTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  #audienceTools input{grid-column:1/-1;width:100%}
  #audienceTools :is(select,.selectWrap){width:100%;min-width:0;font-size:13px}
@@ -97,3 +97,15 @@
 .afterShow{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
 #modeHint:not(:empty){display:block;margin-top:8px}
 #deskNav #liveRound:empty{display:none}
+
+/* Section navigation is a single continuous, unfilled tab strip. */
+:root #deskNav > button{
+ appearance:none;position:relative;border:0;border-bottom:3px solid transparent;border-radius:0;
+ padding:16px 0 13px;margin:0 0 -1px;background:transparent;box-shadow:none;
+ color:var(--muted,var(--ink));font-size:15px;line-height:1.35;font-weight:500;white-space:nowrap
+}
+:root #deskNav > button:hover{background:transparent;color:var(--ink)}
+:root #deskNav > button[aria-pressed=true]{background:transparent;color:var(--ink);border-bottom-color:currentColor;font-weight:600}
+:root #deskNav > button:focus-visible{outline-offset:-3px}
+@media(max-width:800px){:root #deskNav > button{font-size:14px;padding:13px 0 10px}}
+@media(max-width:390px){:root #deskNav > button{font-size:13px}}

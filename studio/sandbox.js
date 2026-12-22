@@ -1,7 +1,7 @@
 const game=createStudio('owner',themes),keyName='wfmt-sandbox-1'
 // Demo links select a seeded profile only. Stored permissions still apply.
 const demoProfile=typeof location==='undefined'?'':new URLSearchParams(location.search).get('demo')
-let actor=demoProfile==='editor'?1:demoProfile==='viewer'?2:0
+let actor=['admin','editor'].includes(demoProfile)?1:demoProfile==='viewer'?2:0
 const demo=document.getElementById('demo')
 demo.removeAttribute('style');demo.hidden=false
 demo.innerHTML='<small>Демо</small><label>Профиль <span class="selectWrap"><select id="actor">'+cast.map((u,i)=>'<option value="'+i+'">'+u.name+'</option>').join('')+'</select><!--CHEVRON--></span></label><button id="blank">Сбросить</button>'

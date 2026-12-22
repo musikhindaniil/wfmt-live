@@ -27,7 +27,7 @@ async function check(){
  assert.doesNotMatch(publicHTML,/id="desk"|id="chatFrame"|id="quizTools"|\/api\/studio|renderPeople\(/)
  assert.match(publicHTML,/\/api\/room/)
  for(const action of ['start','saveDraft','role','pauseChat','draw','mode','theme','source']){
-  const body={action,target:'member',role:'editor',version:0}
+  const body={action,target:'member',role:'admin',version:0}
   await viewer.studio(body,403)
   await viewer.api(body,403)
  }
@@ -38,7 +38,7 @@ async function check(){
  await tick()
  assert.equal(page('studioLink').hidden,true)
  assert.match(page('roomFrame').srcdoc,/const connected=true/)
- await owner.act('role',{target:'editor',role:'editor'})
+ await owner.act('role',{target:'editor',role:'admin'})
  await publicAPI.update()
  assert.equal(page('studioLink').hidden,false)
  const admitted=await editor.send('/studio')

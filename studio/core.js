@@ -3,9 +3,10 @@ function createStudio(owner,themes=require('./themes.json')){
   const currentTheme=s=>validTheme(s.theme)?s.theme:'standard'
   function check(ok,message='Нет прав'){if(!ok)throw Error(message)}
   check(typeof owner==='string' && owner.trim())
-  const initial=()=>({theme:"standard",live:false,source:'',editors:[],users:[],drafts:[],rounds:[],version:0})
-  const role=(s,id)=>id===owner?'owner':s.editors.includes(id)?'editor':id?'member':'guest'
-  const manager=(s,id)=>['owner','editor'].includes(role(s,id))
+  const initial=()=>({theme:"standard",live:false,source:'',admins:[],users:[],drafts:[],rounds:[],version:0})
+  const admins=s=>s.admins??s.editors??[] // Migrate previously persisted editor grants.
+  const role=(s,id)=>id===owner||admins(s).includes(id)?'admin':id?'member':'guest'
+  const manager=(s,id)=>role(s,id)==='admin'
   const current=s=>s.rounds.at(-1)
   const clean=(v,max=250)=>{check(typeof v==='string'&&v.trim()&&v.trim().length<=max,'Проверьте заполнение полей');return v.trim()}
   function question(b){
@@ -55,7 +56,7 @@ function createStudio(owner,themes=require('./themes.json')){
       theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',
       ...(admin&&includeStudio?{
         ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
-        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
+        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
       quiz:active&&q.open&&id?{id:q.id,endsAt:q.endsAt,title:q.title,type:q.type,options:q.options,answer:mine?.value}:null,
       winner:shown?(shown.history.find(w=>w.id===shown.announcedId)||shown.history.at(-1))?.name:null}
   }
@@ -122,10 +123,11 @@ function createStudio(owner,themes=require('./themes.json')){
       check(validTheme(b.theme),'Неизвестное оформление')
       s.theme=b.theme
     }else if(b.action==='role'){
-      check(id===owner&&b.target!==owner&&s.users.some(u=>u.id===b.target))
-      check(['member','editor'].includes(b.role))
-      s.editors=s.editors.filter(x=>x!==b.target)
-      if(b.role==='editor')s.editors.push(b.target)
+      check(b.target!==owner&&s.users.some(u=>u.id===b.target))
+      check(['member','admin'].includes(b.role))
+      s.admins=admins(s).filter(x=>x!==b.target)
+      delete s.editors
+      if(b.role==='admin')s.admins.push(b.target)
     }else if(b.action==='source'){
       check(!s.live,'Сначала вернитесь в репетицию')
       const url=new URL(clean(b.url,2000))

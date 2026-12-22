@@ -3,7 +3,7 @@ function render(s){
  renderAccount(s)
  document.body.classList.toggle('watching',true)
  const link=el('studioLink')
- link.hidden=typeof localStudio==='function'||!['owner','editor'].includes(s.role)
+ link.hidden=typeof localStudio==='function'||s.role!=='admin'
  frame.hidden=false
  if(!roomLoaded){
   roomLoaded=true

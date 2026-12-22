@@ -91,12 +91,12 @@ function renderPeople(s){
   return
  }
  const controls=personControls.map(id=>el(id).value)
- const key=JSON.stringify([s.role,controls,peoplePage,s.users.map(u=>[u.id,u.name,u.avatar,u.role,u.online])])
+ const key=JSON.stringify([s.role,controls,peoplePage,s.users.map(u=>[u.id,u.name,u.avatar,u.role,u.roleLocked,u.online])])
  if(key===peopleKey)return
  peopleKey=key
  const [term,presence,role,order]=controls
  const words=normalizeName(term).split(/\s+/)
- const rank={owner:0,editor:1,member:2}
+ const rank={admin:0,member:1}
  const matching=s.users.filter(u=>(!presence||u.online===(presence==='online'))&&(!role||u.role===role)&&words.every(word=>normalizeName(u.name).includes(word)))
  matching.sort((a,b)=>{
   const priority=order==='role'?rank[a.role]-rank[b.role]:!order?Number(b.online)-Number(a.online):0
@@ -110,11 +110,11 @@ function renderPeople(s){
  el('nextPeople').disabled=start+pageSize>=matching.length
  for(const id of ['prevPeople','nextPeople'])el(id).hidden=matching.length<=pageSize
  el('resetPeople').disabled=!controls.some(Boolean)
- const owner=s.role==='owner'
+ const admin=s.role==='admin'
  const rows=matching.slice(start,start+pageSize).map(u=>{
-  const select=owner&&u.role!=='owner'?
+  const select=admin&&!u.roleLocked?
    '<span class="selectWrap"><select aria-label="Роль · '+esc(u.name)+'" data-user="'+esc(u.id)+'">'+
-    ['member','editor'].map(r=>'<option value="'+r+'" '+(r===u.role?'selected':'')+'>'+roles[r]+'</option>').join('')+'</select><!--CHEVRON--></span>':
+    ['member','admin'].map(r=>'<option value="'+r+'" '+(r===u.role?'selected':'')+'>'+roles[r]+'</option>').join('')+'</select><!--CHEVRON--></span>':
    '<small>'+roles[u.role]+'</small>'
   return '<article class="row">'+portrait(u)+'<strong>'+esc(u.name)+'<br><small>'+(u.online?'● В сети':'Не в сети')+'</small></strong>'+select+'</article>'
  })
@@ -123,14 +123,14 @@ function renderPeople(s){
 el('people').onchange=async e=>{
  const input=e.target,target=input.dataset.user
  const user=state?.users?.find(u=>u.id===target)
- if(!user||state.role!=='owner'||user.role==='owner'||user.role===input.value)return
+ if(!user||state.role!=='admin'||user.roleLocked||user.role===input.value)return
  const role=input.value
  input.disabled=true
  const status=el('roleStatus')
  status.textContent='Сохраняем роль…'
  const ok=await update({action:'role',target,role,version:state.version})
  if(!ok){await update();if(state){peopleKey='';renderPeople(state)}}
- if(state?.role==='owner')status.textContent=ok?user.name+' · '+roles[role]:'Роль не изменена. '+el('error').textContent
+ if(state?.role==='admin')status.textContent=ok?user.name+' · '+roles[role]:'Роль не изменена. '+el('error').textContent
 }
 /*STUDIO_END*/
 function refreshRoom(){

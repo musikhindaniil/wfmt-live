@@ -38,7 +38,7 @@
  <div class="row" id="audienceTools">
   <input type="search" id="personQuery" placeholder="Имя или фамилия" aria-label="Поиск зрителей">
   <span class="selectWrap"><select id="presenceFilter" aria-label="Статус"><option value="">Все статусы</option><option value="online">В сети</option><option value="offline">Не в сети</option></select><!--CHEVRON--></span>
-  <span class="selectWrap"><select id="roleFilter" aria-label="Роль"><option value="">Все роли</option><option value="member">Зрители</option><option value="editor">Редакторы</option><option value="owner">Администраторы</option></select><!--CHEVRON--></span>
+  <span class="selectWrap"><select id="roleFilter" aria-label="Роль"><option value="">Все роли</option><option value="member">Зрители</option><option value="admin">Администраторы</option></select><!--CHEVRON--></span>
   <span class="selectWrap"><select id="peopleOrder" aria-label="Сортировка"><option value="">Сначала в сети</option><option value="asc">Имя А → Я</option><option value="desc">Имя Я → А</option><option value="role">По роли</option></select><!--CHEVRON--></span>
   <button id="resetPeople">Сбросить</button>
  </div>
@@ -99,7 +99,7 @@
 /*CATALOG*/
 /*LOCAL*/
 const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const roles={owner:'Администратор',editor:'Редактор',member:'Зритель'}
+const roles={admin:'Администратор',member:'Зритель'}
 const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
 let state,screenKey,working=false,queue=Promise.resolve(),connectionError=''
 async function request(b){

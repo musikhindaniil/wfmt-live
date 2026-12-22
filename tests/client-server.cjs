@@ -9,7 +9,7 @@ async function check(){
  await host.login('owner')
  await editor.login('editor')
  await editor.api()
- await host.act('role',{target:'editor',role:'editor'})
+ await host.act('role',{target:'editor',role:'admin'})
  await host.act('source',{url:'https://example.invalid/live.mp4'})
  const script=(await (await editor.send('/studio')).text()).split('<script>')[1].split('</script>')[0]
  const api={},packets=[],redirects=[]
