@@ -1,9 +1,11 @@
 // The composer stays mounted while polling updates answers and round controls.
-const composer=el('composer'), draftList=el('draftList')
+const composer=el('composer'), quizDialog=el('quizTools'), draftList=el('draftList')
 const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
 let editing=null
 function closeComposer(){
- parked=false
+ if(quizDialog.open)quizDialog.close()
+ quizDialog.hidden=true
+ el('quizError').textContent=''
  composer.hidden=true
  composer.reset()
  el('opts').replaceChildren()
@@ -13,12 +15,11 @@ function closeComposer(){
 }
 function openComposer(draft=null){
  if(!state?.drafts||!composer.hidden)return
- page='quiz'
- quizDetail=true
  editing=draft
- el('newQuiz').hidden=true
  el('newQuiz').setAttribute('aria-expanded','true')
  composer.hidden=false
+ quizDialog.hidden=false
+ el('quizError').textContent=''
  el('error').textContent=''
  el('draftStatus').textContent=''
  el('question').value=draft?.title||''
@@ -31,11 +32,10 @@ function openComposer(draft=null){
    row.querySelector('[name=correct]').checked=draft.correct.includes(v)
  })
  renderDrafts(state);renderWorkspace(state)
+ quizDialog.showModal()
  el('question').focus()
 }
 function renderDrafts(s){
- const box=el('quizTools')
- box.hidden=!s.drafts
  if(!s.drafts){
   closeComposer()
   updateBlock('draftList','')
@@ -66,14 +66,13 @@ function renderDrafts(s){
  updateBlock('draftList',html)
  draftList.hidden=!items.length
 }
-el('newQuiz').onclick=()=>{
- if(!parked)return openComposer()
- parked=false
- quizDetail=true
- renderWorkspace(state)
- el('question').focus()
+el('newQuiz').onclick=()=>openComposer()
+function cancelComposer(){
+ closeComposer()
+ if(state){renderDrafts(state);renderWorkspace(state)}
 }
-el('cancelQuiz').onclick=()=>{quizDetail=false;closeComposer();renderDrafts(state);renderWorkspace(state);el('error').textContent=''}
+el('cancelQuiz').onclick=el('closeQuiz').onclick=cancelComposer
+quizDialog.oncancel=e=>{e.preventDefault();cancelComposer()}
 function draftAction(action,args){
  if(action==='editDraft'){
   const draft=state.drafts.find(d=>d.id===args.draftId)
@@ -86,7 +85,7 @@ function afterQuizAction(b,s){
  if(b.action==='saveDraft'&&!b.rehearse)selectQuiz('draft',b.draftId??s.drafts.at(-1).id)
  if(['start','launchDraft'].includes(b.action)||b.rehearse)selectQuiz('round',s.rounds.at(-1).id)
  if(b.action==='removeDraft'){selectQuiz(null,null);quizDetail=false}
- if(['start','launchDraft','saveDraft'].includes(b.action)){
+ if(['start','launchDraft'].includes(b.action)||b.rehearse){
   quizDetail=true
   if(!s.live&&(b.rehearse||b.action==='launchDraft'))showLobby=false
  }

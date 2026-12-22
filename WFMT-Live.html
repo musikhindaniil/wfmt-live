@@ -561,7 +561,10 @@ async function perform(b){
   const comparable=x=>JSON.stringify(x,(k,v)=>k==='seen'||k==='now'?undefined:v)
   if(comparable(s)!==comparable(state)||b){state=s;render(s)}
   return true
- }catch(e){el('error').textContent=e.message;if(!b)connectionError=e.message;return false}
+ }catch(e){
+
+  el('error').textContent=e.message;if(!b)connectionError=e.message;return false
+ }
 }
 
 document.addEventListener('submit',async e=>{

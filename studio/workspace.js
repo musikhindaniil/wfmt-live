@@ -1,6 +1,6 @@
 // Selection stays local. Every moderator command includes the displayed round ID.
 const blockCache=new WeakMap()
-let lastEnded,quizDetail=false,parked=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
+let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
 const modeName=q=>q.live?'Эфир':'Репетиция'
 const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
 function selectQuiz(kind,id){
@@ -10,6 +10,7 @@ function selectQuiz(kind,id){
 function switchPage(next){
  page=next
  renderWorkspace(state)
+ window.scrollTo?.({top:0,left:0,behavior:'instant'})
  tick()
 }
 el('airTab').onclick=()=>switchPage('air')
@@ -17,10 +18,8 @@ el('audienceTab').onclick=()=>switchPage('audience')
 function quizList(){
  if(!state?.users)return
  quizDetail=false
- parked=!composer.hidden
  el('draftStatus').textContent=''
  switchPage('quiz')
- el('quizColumn').scrollIntoView?.({block:'start'})
 }
 el('backQuizzes').onclick=quizList
 el('quizTab').onclick=quizList
@@ -29,7 +28,6 @@ el('winnerScope').onchange=el('winnerQuery').oninput=()=>renderWinners(state)
 function workspaceAction(action,args){
  if(action==='showBroadcast'){
   switchPage('air')
-  el('player').scrollIntoView({block:'start'})
   return true
  }
  if(!['selectRound','selectDraft','filterAnswers'].includes(action))return false
@@ -38,12 +36,9 @@ function workspaceAction(action,args){
   renderAnswers(displayedRound)
  }else{
   quizDetail=true
-  parked=!composer.hidden
-  el('draftStatus').textContent=''
+   el('draftStatus').textContent=''
   selectQuiz(args.round?'round':'draft',args.round??args.draftId)
   switchPage('quiz')
-  const target=el('workspaceQuiz')
-  if(target.getBoundingClientRect?.().top>280||target.getBoundingClientRect?.().top<65)target.scrollIntoView({block:'start'})
  }
  return true
 }
@@ -101,19 +96,14 @@ function renderWorkspace(s){
  }).join(''):'')
  el('library').hidden=quizDetail
  el('workspaceQuiz').hidden=!quizDetail
- const writing=!composer.hidden&&!parked
- el('newQuiz').hidden=writing
- el('newQuiz').textContent=parked?'Вернуться к редактированию':'+ Создать квиз'
- el('newQuiz').setAttribute('aria-expanded',String(writing))
- el('quizTools').hidden=!writing
+ el('newQuiz').textContent='+ Создать квиз'
  el('editorHeading').textContent=editing?'Изменить квиз':'Новый квиз'
- el('panel').hidden=writing
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
   updateBlock('panel','<section><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><h2>'+esc(d.title)+'</h2>'+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
-   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',parked)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
+   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',!composer.hidden)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
  }else if(round)renderRound(s,round)
  else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
  renderWinners(s)

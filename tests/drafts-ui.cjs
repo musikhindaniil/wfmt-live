@@ -7,8 +7,8 @@ function run(script=code,context={}){
  const nodes={}
  function el(id){
   if(id==="answer"&&!nodes.panel?.innerHTML.includes('id="answer"'))return null
-  return nodes[id]??={id,dataset:{},children:[],value:'',innerHTML:'',hidden:id==='composer',
-   querySelector(){return null},querySelectorAll(){return []},replaceChildren(){this.children=[]},reset(){},setAttribute(){},removeAttribute(){},close(){},focus(){},
+  return nodes[id]??={id,dataset:{},children:[],value:'',innerHTML:'',hidden:['composer','quizTools'].includes(id),
+   querySelector(){return null},querySelectorAll(){return []},replaceChildren(){this.children=[]},reset(){},setAttribute(){},removeAttribute(){},close(){this.open=false},showModal:id==='quizTools'?function(){this.open=true}:undefined,focus(){},
    insertAdjacentHTML(){const fields={};this.children.push({querySelector:key=>fields[key]??={}})}
   }
  }
@@ -29,12 +29,15 @@ async function test(){
   assert.equal(el('newQuiz').hidden,false)
   el('newQuiz').onclick()
   assert.equal(el('composer').hidden,false)
+  assert.equal(el('quizTools').open,true)
+  assert.equal(el('library').hidden,false)
   el('question').value=title;el('type').value='text'
   if(submitter==='saveQuiz')assert.equal(el('startNow').hidden,true)
   events.submit({target:el('composer'),submitter:el(submitter),preventDefault(){}})
   await tick()
   assert.equal(el('error').textContent,'')
   assert.equal(el('composer').hidden,true)
+  assert.equal(el('quizTools').open,false)
   assert.equal(el('newQuiz').hidden,false)
  }
  const act=async(action,args={})=>{
@@ -46,6 +49,13 @@ async function test(){
  el('quizTab').onclick()
  assert.equal(el('library').hidden,false)
  assert.equal(el('workspaceQuiz').hidden,true)
+ el('newQuiz').onclick()
+ el('question').value='Не сохранять'
+ let canceled=false
+ el('quizTools').oncancel({preventDefault(){canceled=true}})
+ assert.equal(canceled,true)
+ assert.equal(el('quizTools').open,false)
+ assert.equal(el('library').hidden,false)
  await compose('Вопрос 1','startNow')
  assert.equal(el('workspaceQuiz').hidden,false)
  el('backQuizzes').onclick()
@@ -56,6 +66,15 @@ async function test(){
  assert.match(el('draftList').innerHTML,/Вопрос 1/)
  await compose('Вопрос 2','saveQuiz')
  await compose('Вопрос 3','saveQuiz')
+ assert.equal(el('library').hidden,false)
+ const savedDraft=JSON.parse(saved.get('wfmt-sandbox-1')).drafts.at(-1)
+ await act('editDraft',{draftId:savedDraft.id,revision:savedDraft.revision})
+ assert.equal(el('quizTools').open,true)
+ assert.equal(el('question').value,'Вопрос 3')
+ assert.equal(el('startNow').hidden,true)
+ el('closeQuiz').onclick()
+ assert.equal(el('quizTools').open,false)
+ assert.equal(el('library').hidden,false)
  assert.match(el('draftList').innerHTML,/Готовы к запуску · 3/)
  assert.match(el('panel').innerHTML,/data-action="launchDraft"[^>]*disabled/)
  el=run()

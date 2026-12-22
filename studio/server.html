@@ -280,6 +280,26 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 :root #deskNav > button:focus-visible{outline-offset:-3px}
 @media(max-width:800px){:root #deskNav > button{font-size:14px;padding:13px 0 10px}}
 @media(max-width:390px){:root #deskNav > button{font-size:13px}}
+
+/* Keep header alignment stable when different sections have different heights. */
+:root:has(body.studio:not(.watching)){scrollbar-gutter:stable}
+:root:has(#quizTools[open]){overflow:hidden}
+#quizTools{
+ width:min(620px,calc(100% - 32px));max-height:calc(100dvh - 32px);
+ overflow:auto;margin:auto;padding:24px;border:1px solid var(--line,#ddd);border-radius:20px;
+ background:var(--paper,#fff);color:var(--ink,#18191d);box-shadow:0 24px 80px #09062355
+}
+:root[data-skin=digest] #quizTools{background:var(--pane);box-shadow:var(--rim),0 24px 80px #09062375}
+#quizTools::backdrop{background:#08051e88;backdrop-filter:blur(3px)}
+#quizTools .quizDialogTitle{justify-content:space-between;flex-wrap:nowrap}
+#quizTools h2{font-size:22px;margin:0}
+#quizTools #closeQuiz{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent}
+#quizTools #closeQuiz:hover{background:var(--hover)}
+#quizTools #closeQuiz svg{width:22px;height:22px}
+#quizTools label{margin-top:14px}
+#quizTools #composer > .row:last-child{margin-top:20px}
+#quizTools #quizError:not(:empty){margin-top:12px;color:var(--ink);padding:10px 12px;background:var(--soft);border-radius:9px}
+@media(max-width:480px){#quizTools{padding:18px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -453,14 +473,24 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 <section id="quizMode"></section>
 <section id="library">
  <div class="row"><h2>Квизы эфира</h2>
- <button class="primary" id="newQuiz" aria-controls="composer" aria-expanded="false">Создать квиз</button></div>
+ <button class="primary" id="newQuiz" aria-haspopup="dialog" aria-controls="quizTools" aria-expanded="false">Создать квиз</button></div>
  <p id="firstQuiz" hidden>Создайте первый вопрос, укажите время на ответ и сохраните его. Запускать квиз можно позже.</p>
  <details id="draftList" open hidden></details>
  <div id="roundList"></div>
 </section>
-<div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button><div role="status" id="draftStatus"></div>
-<section id="quizTools" hidden>
- <h2 id="editorHeading">Новый квиз</h2>
+<div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button>
+<div id="panel"></div>
+</div>
+<div role="status" id="draftStatus"></div>
+</div>
+<div id="allWinners" hidden>
+<section><h2>Победители</h2>
+<div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+<div id="winnerRows"></div></section>
+</div>
+</main></div>
+<dialog id="quizTools" aria-labelledby="editorHeading" hidden>
+ <div class="row quizDialogTitle"><h2 id="editorHeading">Новый квиз</h2><button type="button" id="closeQuiz" aria-label="Закрыть окно"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <p><small id="quizHint"></small></p>
 
  <form id="composer" hidden>
@@ -481,16 +511,8 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
    <button id="cancelQuiz" type="button">Отмена</button>
   </div>
  </form>
-</section>
-<div id="panel"></div>
-</div>
-</div>
-<div id="allWinners" hidden>
-<section><h2>Победители</h2>
-<div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
-<div id="winnerRows"></div></section>
-</div>
-</main></div>
+ <div id="quizError" role="alert"></div>
+</dialog>
 <dialog id="look" aria-labelledby="lookTitle"><header><strong id="lookTitle"></strong><span class="selectWrap"><select id="previewStyle" aria-label="Оформление эфира"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><label><input id="withQuiz" type="checkbox"> Пример квиза</label><button class="primary" id="useStyle"></button><button id="dismissLook">Закрыть</button></header><iframe title="Как видит зритель" sandbox="allow-scripts allow-forms" id="sample"></iframe></dialog>
 
 <script>
@@ -536,7 +558,12 @@ async function perform(b){
   const comparable=x=>JSON.stringify(x,(k,v)=>k==='seen'||k==='now'?undefined:v)
   if(comparable(s)!==comparable(state)||b){state=s;render(s)}
   return true
- }catch(e){el('error').textContent=e.message;if(!b)connectionError=e.message;return false}
+ }catch(e){
+
+  if(b&&el('quizTools').open){el('quizError').textContent=e.message;return false}
+
+  el('error').textContent=e.message;if(!b)connectionError=e.message;return false
+ }
 }
 
 function verifyAction(text,button){
@@ -586,6 +613,7 @@ document.addEventListener('submit',async e=>{
 
  const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
  if(f===composer){
+  el('quizError').textContent=''
   const immediate=e.submitter===el('startNow')&&!editing&&!state.rounds.at(-1)?.open
   b.action=immediate&&state.live?'start':'saveDraft'
   if(immediate&&!state.live)b.rehearse=true
@@ -992,11 +1020,13 @@ async function studioMessage(b){
 }
 
 // The composer stays mounted while polling updates answers and round controls.
-const composer=el('composer'), draftList=el('draftList')
+const composer=el('composer'), quizDialog=el('quizTools'), draftList=el('draftList')
 const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
 let editing=null
 function closeComposer(){
- parked=false
+ if(quizDialog.open)quizDialog.close()
+ quizDialog.hidden=true
+ el('quizError').textContent=''
  composer.hidden=true
  composer.reset()
  el('opts').replaceChildren()
@@ -1006,12 +1036,11 @@ function closeComposer(){
 }
 function openComposer(draft=null){
  if(!state?.drafts||!composer.hidden)return
- page='quiz'
- quizDetail=true
  editing=draft
- el('newQuiz').hidden=true
  el('newQuiz').setAttribute('aria-expanded','true')
  composer.hidden=false
+ quizDialog.hidden=false
+ el('quizError').textContent=''
  el('error').textContent=''
  el('draftStatus').textContent=''
  el('question').value=draft?.title||''
@@ -1024,11 +1053,10 @@ function openComposer(draft=null){
    row.querySelector('[name=correct]').checked=draft.correct.includes(v)
  })
  renderDrafts(state);renderWorkspace(state)
+ quizDialog.showModal()
  el('question').focus()
 }
 function renderDrafts(s){
- const box=el('quizTools')
- box.hidden=!s.drafts
  if(!s.drafts){
   closeComposer()
   updateBlock('draftList','')
@@ -1059,14 +1087,13 @@ function renderDrafts(s){
  updateBlock('draftList',html)
  draftList.hidden=!items.length
 }
-el('newQuiz').onclick=()=>{
- if(!parked)return openComposer()
- parked=false
- quizDetail=true
- renderWorkspace(state)
- el('question').focus()
+el('newQuiz').onclick=()=>openComposer()
+function cancelComposer(){
+ closeComposer()
+ if(state){renderDrafts(state);renderWorkspace(state)}
 }
-el('cancelQuiz').onclick=()=>{quizDetail=false;closeComposer();renderDrafts(state);renderWorkspace(state);el('error').textContent=''}
+el('cancelQuiz').onclick=el('closeQuiz').onclick=cancelComposer
+quizDialog.oncancel=e=>{e.preventDefault();cancelComposer()}
 function draftAction(action,args){
  if(action==='editDraft'){
   const draft=state.drafts.find(d=>d.id===args.draftId)
@@ -1079,7 +1106,7 @@ function afterQuizAction(b,s){
  if(b.action==='saveDraft'&&!b.rehearse)selectQuiz('draft',b.draftId??s.drafts.at(-1).id)
  if(['start','launchDraft'].includes(b.action)||b.rehearse)selectQuiz('round',s.rounds.at(-1).id)
  if(b.action==='removeDraft'){selectQuiz(null,null);quizDetail=false}
- if(['start','launchDraft','saveDraft'].includes(b.action)){
+ if(['start','launchDraft'].includes(b.action)||b.rehearse){
   quizDetail=true
   if(!s.live&&(b.rehearse||b.action==='launchDraft'))showLobby=false
  }
@@ -1183,7 +1210,7 @@ function portrait(u){
 }
 // Selection stays local. Every moderator command includes the displayed round ID.
 const blockCache=new WeakMap()
-let lastEnded,quizDetail=false,parked=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
+let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
 const modeName=q=>q.live?'Эфир':'Репетиция'
 const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
 function selectQuiz(kind,id){
@@ -1193,6 +1220,7 @@ function selectQuiz(kind,id){
 function switchPage(next){
  page=next
  renderWorkspace(state)
+ window.scrollTo?.({top:0,left:0,behavior:'instant'})
  tick()
 }
 el('airTab').onclick=()=>switchPage('air')
@@ -1200,10 +1228,8 @@ el('audienceTab').onclick=()=>switchPage('audience')
 function quizList(){
  if(!state?.users)return
  quizDetail=false
- parked=!composer.hidden
  el('draftStatus').textContent=''
  switchPage('quiz')
- el('quizColumn').scrollIntoView?.({block:'start'})
 }
 el('backQuizzes').onclick=quizList
 el('quizTab').onclick=quizList
@@ -1212,7 +1238,6 @@ el('winnerScope').onchange=el('winnerQuery').oninput=()=>renderWinners(state)
 function workspaceAction(action,args){
  if(action==='showBroadcast'){
   switchPage('air')
-  el('player').scrollIntoView({block:'start'})
   return true
  }
  if(!['selectRound','selectDraft','filterAnswers'].includes(action))return false
@@ -1221,12 +1246,9 @@ function workspaceAction(action,args){
   renderAnswers(displayedRound)
  }else{
   quizDetail=true
-  parked=!composer.hidden
-  el('draftStatus').textContent=''
+   el('draftStatus').textContent=''
   selectQuiz(args.round?'round':'draft',args.round??args.draftId)
   switchPage('quiz')
-  const target=el('workspaceQuiz')
-  if(target.getBoundingClientRect?.().top>280||target.getBoundingClientRect?.().top<65)target.scrollIntoView({block:'start'})
  }
  return true
 }
@@ -1284,19 +1306,14 @@ function renderWorkspace(s){
  }).join(''):'')
  el('library').hidden=quizDetail
  el('workspaceQuiz').hidden=!quizDetail
- const writing=!composer.hidden&&!parked
- el('newQuiz').hidden=writing
- el('newQuiz').textContent=parked?'Вернуться к редактированию':'+ Создать квиз'
- el('newQuiz').setAttribute('aria-expanded',String(writing))
- el('quizTools').hidden=!writing
+ el('newQuiz').textContent='+ Создать квиз'
  el('editorHeading').textContent=editing?'Изменить квиз':'Новый квиз'
- el('panel').hidden=writing
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
   updateBlock('panel','<section><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><h2>'+esc(d.title)+'</h2>'+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
-   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',parked)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
+   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',!composer.hidden)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
  }else if(round)renderRound(s,round)
  else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
  renderWinners(s)

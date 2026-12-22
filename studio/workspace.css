@@ -109,3 +109,23 @@
 :root #deskNav > button:focus-visible{outline-offset:-3px}
 @media(max-width:800px){:root #deskNav > button{font-size:14px;padding:13px 0 10px}}
 @media(max-width:390px){:root #deskNav > button{font-size:13px}}
+
+/* Keep header alignment stable when different sections have different heights. */
+:root:has(body.studio:not(.watching)){scrollbar-gutter:stable}
+:root:has(#quizTools[open]){overflow:hidden}
+#quizTools{
+ width:min(620px,calc(100% - 32px));max-height:calc(100dvh - 32px);
+ overflow:auto;margin:auto;padding:24px;border:1px solid var(--line,#ddd);border-radius:20px;
+ background:var(--paper,#fff);color:var(--ink,#18191d);box-shadow:0 24px 80px #09062355
+}
+:root[data-skin=digest] #quizTools{background:var(--pane);box-shadow:var(--rim),0 24px 80px #09062375}
+#quizTools::backdrop{background:#08051e88;backdrop-filter:blur(3px)}
+#quizTools .quizDialogTitle{justify-content:space-between;flex-wrap:nowrap}
+#quizTools h2{font-size:22px;margin:0}
+#quizTools #closeQuiz{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent}
+#quizTools #closeQuiz:hover{background:var(--hover)}
+#quizTools #closeQuiz svg{width:22px;height:22px}
+#quizTools label{margin-top:14px}
+#quizTools #composer > .row:last-child{margin-top:20px}
+#quizTools #quizError:not(:empty){margin-top:12px;color:var(--ink);padding:10px 12px;background:var(--soft);border-radius:9px}
+@media(max-width:480px){#quizTools{padding:18px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}}

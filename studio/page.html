@@ -55,14 +55,24 @@
 <section id="quizMode"></section>
 <section id="library">
  <div class="row"><h2>Квизы эфира</h2>
- <button class="primary" id="newQuiz" aria-controls="composer" aria-expanded="false">Создать квиз</button></div>
+ <button class="primary" id="newQuiz" aria-haspopup="dialog" aria-controls="quizTools" aria-expanded="false">Создать квиз</button></div>
  <p id="firstQuiz" hidden>Создайте первый вопрос, укажите время на ответ и сохраните его. Запускать квиз можно позже.</p>
  <details id="draftList" open hidden></details>
  <div id="roundList"></div>
 </section>
-<div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button><div role="status" id="draftStatus"></div>
-<section id="quizTools" hidden>
- <h2 id="editorHeading">Новый квиз</h2>
+<div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button>
+<div id="panel"></div>
+</div>
+<div role="status" id="draftStatus"></div>
+</div>
+<div id="allWinners" hidden>
+<section><h2>Победители</h2>
+<div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><!--CHEVRON--></span></div>
+<div id="winnerRows"></div></section>
+</div>
+</main></div>
+<dialog id="quizTools" aria-labelledby="editorHeading" hidden>
+ <div class="row quizDialogTitle"><h2 id="editorHeading">Новый квиз</h2><button type="button" id="closeQuiz" aria-label="Закрыть окно"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <p><small id="quizHint"></small></p>
 
  <form id="composer" hidden>
@@ -83,16 +93,8 @@
    <button id="cancelQuiz" type="button">Отмена</button>
   </div>
  </form>
-</section>
-<div id="panel"></div>
-</div>
-</div>
-<div id="allWinners" hidden>
-<section><h2>Победители</h2>
-<div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><!--CHEVRON--></span></div>
-<div id="winnerRows"></div></section>
-</div>
-</main></div>
+ <div id="quizError" role="alert"></div>
+</dialog>
 <dialog id="look" aria-labelledby="lookTitle"><header><strong id="lookTitle"></strong><span class="selectWrap"><select id="previewStyle" aria-label="Оформление эфира"></select><!--CHEVRON--></span><label><input id="withQuiz" type="checkbox"> Пример квиза</label><button class="primary" id="useStyle"></button><button id="dismissLook">Закрыть</button></header><iframe title="Как видит зритель" sandbox="allow-scripts allow-forms" id="sample"></iframe></dialog>
 <!--STUDIO_END-->
 <script>
@@ -138,7 +140,12 @@ async function perform(b){
   const comparable=x=>JSON.stringify(x,(k,v)=>k==='seen'||k==='now'?undefined:v)
   if(comparable(s)!==comparable(state)||b){state=s;render(s)}
   return true
- }catch(e){el('error').textContent=e.message;if(!b)connectionError=e.message;return false}
+ }catch(e){
+  /*STUDIO_BEGIN*/
+  if(b&&el('quizTools').open){el('quizError').textContent=e.message;return false}
+  /*STUDIO_END*/
+  el('error').textContent=e.message;if(!b)connectionError=e.message;return false
+ }
 }
 /*STUDIO_BEGIN*/
 function verifyAction(text,button){
@@ -188,6 +195,7 @@ document.addEventListener('submit',async e=>{
 /*STUDIO_BEGIN*/
  const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
  if(f===composer){
+  el('quizError').textContent=''
   const immediate=e.submitter===el('startNow')&&!editing&&!state.rounds.at(-1)?.open
   b.action=immediate&&state.live?'start':'saveDraft'
   if(immediate&&!state.live)b.rehearse=true
