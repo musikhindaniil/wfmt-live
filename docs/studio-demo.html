@@ -832,7 +832,7 @@ const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&a
 const roles={admin:'Администратор',member:'Зритель'}
 const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
 
-const quizIcon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='eye'?'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>':kind==='edit'?'<path d="m13 6 5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16z"/>':'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>')+'</svg>'
+const quizIcon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='eye'?'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>':kind==='edit'?'<path d="M3 21l1.5-6L16 3.5 20.5 8 9 19.5 3 21Z M13.5 6 18 10.5 M4.5 15 9 19.5"/>':'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>')+'</svg>'
 const quizIconButton=(kind,title,action,args,disabled=false)=>'<button type="button" class="quizIconButton '+(kind==='trash'?'quizDelete':'')+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+quizIcon(kind)+'</button>'
 
 
