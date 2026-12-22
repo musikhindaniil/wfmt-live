@@ -4,7 +4,7 @@
 /*STYLES*/
 </style><body class="studio">
 <div id="siteNav" hidden>
-<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span></strong>
+<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span><!--STUDIO_BEGIN--><span id="studioLabel" hidden>Студия</span><!--STUDIO_END--></strong>
 <!--STUDIO_BEGIN-->
 <button id="navViewer" hidden>К трансляции</button>
 <button id="navStudio" hidden>Студия</button>
@@ -27,7 +27,7 @@
 <div id="error" role="alert"></div>
 <iframe id="roomFrame" title="Трансляция и чат" sandbox="allow-scripts allow-forms" allow="autoplay; fullscreen" hidden></iframe>
 <!--STUDIO_BEGIN-->
-<div id="desk" hidden><header id="head"></header>
+<div id="desk" hidden>
 <div id="deskNav" class="row" role="group" aria-label="Разделы студии">
  <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button>
  <div id="liveRound" class="row"></div>
@@ -257,7 +257,6 @@ function render(s){
  renderDrafts(s)
  const admin=!!s.users,q=s.rounds?.at(-1)
  renderAccount(s)
- el('head').innerHTML='<b class="logo">Студия</b><small>'+roles[s.role]+'</small>'
  const key=JSON.stringify([s.source,s.live,s.ended,s.role,s.title])
  if(key!==screenKey){
  screenKey=key

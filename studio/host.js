@@ -8,6 +8,7 @@ function navigate(to){
  frame.hidden=!watching
  el('navStudio').hidden=!state?.users||!watching
  el('navViewer').hidden=watching
+ el('studioLabel').hidden=watching
  el('demo').hidden=typeof localStudio!=='function'
  document.body.classList.toggle('watching',watching)
  const preview=el('player').querySelector('video')

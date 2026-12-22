@@ -138,6 +138,14 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
   transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)
  }
 }
+
+#siteNav .brand #studioLabel:not([hidden]){
+ display:inline-flex;align-items:center;margin-left:8px;padding-left:14px;border-left:1px solid var(--line,#dedfe1);
+ color:var(--ink);font-size:15px;font-weight:550;letter-spacing:0;opacity:1;white-space:nowrap
+}
+@media(max-width:500px){
+ #siteNav .brand #studioLabel:not([hidden]){font-size:12px;padding-left:7px;margin-left:2px}
+}
 #studioChat{display:flex;flex-direction:column;gap:10px;padding:16px;min-width:0}
 #studioChat h2{margin:0 auto 0 0}
 #studioChat button{font-size:13px;padding:7px 10px}
@@ -169,7 +177,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
  #studioChat{order:-2}
  #quizColumn{order:-1}
 }
-#deskNav{position:relative;padding:0 4%;border-bottom:1px solid var(--line,#ddd);background:transparent;gap:clamp(16px,2.4vw,34px);align-items:center}
+#deskNav{position:relative;padding:0 3.5%;border-bottom:1px solid var(--line,#ddd);background:transparent;gap:clamp(16px,2.4vw,34px);align-items:center}
 #deskNav #liveRound{margin-left:auto}
 #library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
 #answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}
@@ -422,7 +430,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 
 </style><body class="studio">
 <div id="siteNav" hidden>
-<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span></strong>
+<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span><span id="studioLabel" hidden>Студия</span></strong>
 
 <button id="navViewer" hidden>К трансляции</button>
 <button id="navStudio" hidden>Студия</button>
@@ -445,7 +453,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 <div id="error" role="alert"></div>
 <iframe id="roomFrame" title="Трансляция и чат" sandbox="allow-scripts allow-forms" allow="autoplay; fullscreen" hidden></iframe>
 
-<div id="desk" hidden><header id="head"></header>
+<div id="desk" hidden>
 <div id="deskNav" class="row" role="group" aria-label="Разделы студии">
  <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button>
  <div id="liveRound" class="row"></div>
@@ -714,6 +722,7 @@ function navigate(to){
  frame.hidden=!watching
  el('navStudio').hidden=!state?.users||!watching
  el('navViewer').hidden=watching
+ el('studioLabel').hidden=watching
  el('demo').hidden=typeof localStudio!=='function'
  document.body.classList.toggle('watching',watching)
  const preview=el('player').querySelector('video')
@@ -847,7 +856,7 @@ function signInOnly(enabled){
   clearStudioChat()
   const media=el('player').querySelector('video')
   if(media)releaseMedia(media)
-  for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','head','roleStatus'])el(id).replaceChildren()
+  for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','roleStatus'])el(id).replaceChildren()
   el('winnerQuery').value=''
   resetAudience()
   closeComposer();el('look').close();el('verify').close()
@@ -1176,7 +1185,6 @@ function render(s){
  renderDrafts(s)
  const admin=!!s.users,q=s.rounds?.at(-1)
  renderAccount(s)
- el('head').innerHTML='<b class="logo">Студия</b><small>'+roles[s.role]+'</small>'
  const key=JSON.stringify([s.source,s.live,s.ended,s.role,s.title])
  if(key!==screenKey){
  screenKey=key

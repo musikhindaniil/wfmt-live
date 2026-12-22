@@ -1,4 +1,4 @@
-#deskNav{position:relative;padding:0 4%;border-bottom:1px solid var(--line,#ddd);background:transparent;gap:clamp(16px,2.4vw,34px);align-items:center}
+#deskNav{position:relative;padding:0 3.5%;border-bottom:1px solid var(--line,#ddd);background:transparent;gap:clamp(16px,2.4vw,34px);align-items:center}
 #deskNav #liveRound{margin-left:auto}
 #library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
 #answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}

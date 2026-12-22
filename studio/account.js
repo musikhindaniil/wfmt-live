@@ -46,7 +46,7 @@ function signInOnly(enabled){
   clearStudioChat()
   const media=el('player').querySelector('video')
   if(media)releaseMedia(media)
-  for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','head','roleStatus'])el(id).replaceChildren()
+  for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','roleStatus'])el(id).replaceChildren()
   el('winnerQuery').value=''
   resetAudience()
   closeComposer();el('look').close();el('verify').close()

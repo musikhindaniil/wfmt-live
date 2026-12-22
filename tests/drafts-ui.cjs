@@ -98,7 +98,7 @@ async function test(){
  assert.equal(el('newQuiz').hidden,false)
  // A public launch is separate from going live, and keeps the rehearsed draft selected.
  assert.match(el('quizMode').innerHTML,/Выйти в эфир/)
- for(const id of ['head','quizMode'])assert.doesNotMatch(el(id).innerHTML,/data-action="mode"/)
+ for(const id of ['quizMode'])assert.doesNotMatch(el(id).innerHTML,/data-action="mode"/)
  assert.match(el('player').innerHTML,/Сохранить источник.*data-action="mode".*Выйти в эфир/)
  await act('mode',{live:true})
  assert.match(el('player').innerHTML,/data-action="mode".*Завершить эфир/)
@@ -144,6 +144,7 @@ async function test(){
   await tick()
   assert.equal(user('myRole').textContent,role)
   assert.equal(user('desk').hidden,role==='Зритель')
+  assert.equal(user('studioLabel').hidden,role==='Зритель')
   assert.equal(user('roomFrame').hidden,role==='Администратор')
  }
  console.log('PASS demo event handlers: create during active round, reload, stop, launch and switch role')
