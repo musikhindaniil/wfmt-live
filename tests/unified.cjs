@@ -74,7 +74,7 @@ async function test(){
  await tick()
  assert.equal(runChild('composer.hidden'),false)
  assert.match(runChild("$('#toast').textContent"),/Ответ принят/)
- assert.match(el('quizInfo').innerHTML,/Ответов 1/)
+ assert.match(el('answerFilters').innerHTML,/Все · 1/)
  runChild('syncSendButton()')
  assert.equal(runChild("$('#composer button').disabled"),false)
  runChild('send(event)')

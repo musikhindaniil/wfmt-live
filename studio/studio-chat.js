@@ -25,7 +25,7 @@ function renderStudioChat(){
  el('teamTab').setAttribute('aria-pressed',String(!lobby))
  el('teamTab').textContent=!state.live&&state.quiz?'Команда · квиз':'Команда'
  el('studioChatTitle').textContent=state.live?'Чат эфира':'Чат'
- el('chatDescription').textContent=state.live?'Сообщения видят все участники эфира.':lobby?(state.ended?'Чат зрителей после завершения эфира.':'Сообщения видят зрители, ожидающие эфир.'):'Только для администратора и редакторов.'
+ el('chatDescription').textContent=state.live?'Сообщения видят все участники эфира.':lobby?(state.ended?'Чат зрителей после завершения эфира.':'Сообщения видят зрители, ожидающие эфир.'):'Только для администраторов.'
  const paused=lobby?state.lobby.chatPaused:state.chatPaused
  el('pauseRoom').setAttribute('aria-pressed',String(!!paused))
  el('pauseRoom').textContent=paused?'Возобновить чат':'Пауза чата'

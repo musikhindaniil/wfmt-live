@@ -26,7 +26,8 @@ function createStudio(owner,themes=require('./themes.json')){
   }
   function startRound(s,{id:draftId,title,type,options,correct,duration=60},now){
     for(const r of s.rounds)r.announced=false
-    s.rounds.push({id:s.rounds.length+1,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
+    s.roundSeq=Math.max(s.roundSeq??0,s.rounds.at(-1)?.id??0)+1
+    s.rounds.push({id:s.roundSeq,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
   }
   function expired(round,now){
     return round?.open&&round.endsAt!=null&&now>=round.endsAt
@@ -147,6 +148,11 @@ function createStudio(owner,themes=require('./themes.json')){
     }else if(b.action==='start'){
       check(!q?.open,'Сначала закройте предыдущий вопрос')
       startRound(s,question(b),now)
+    }else if(b.action==='removeRound'){
+      const index=s.rounds.findIndex(r=>r.id===b.round)
+      check(index>=0,'Квиз уже удалён')
+      s.roundSeq=Math.max(s.roundSeq??0,s.rounds.at(-1)?.id??0)
+      s.rounds.splice(index,1)
     }else if(['saveDraft','removeDraft','launchDraft'].includes(b.action)){
       s.drafts??=[]
       if(b.action==='saveDraft'&&b.draftId==null){

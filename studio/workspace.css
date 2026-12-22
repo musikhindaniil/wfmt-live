@@ -137,3 +137,22 @@
 #quizTools #composer > .row:last-child{flex:none;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 #quizTools #composer > .row:last-child button{margin-top:0}
 #quizTools #quizError{flex:none}
+
+.quizLibraryTitle{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#library .quizLibraryTitle h2{margin:0}
+#quizTools #opts .optionRow{display:grid;grid-template-columns:24px minmax(0,1fr) 38px;gap:10px;align-items:center;margin:8px 0}
+#quizTools #opts .correctChoice{
+ appearance:none;width:22px;height:22px;padding:0;margin:0;cursor:pointer;
+ border:1.5px solid var(--edge,var(--muted));border-radius:50%;background:transparent;position:relative
+}
+#quizTools #opts .correctChoice:checked{border-color:var(--action);background:var(--action)}
+#quizTools #opts .correctChoice:checked::after{content:'';position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid var(--inverse);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#quizTools #opts .optionText{width:100%;min-width:0}
+:root #quizTools #opts .removeChoice,:root #desk #panel .quizIconButton{display:grid;place-items:center;width:38px;height:38px;padding:0;margin:0;background:transparent;border:1px solid var(--line)}
+:root #quizTools #opts .removeChoice:hover,:root #desk #panel .quizIconButton:hover{background:var(--hover)}
+:root #quizTools #opts .removeChoice:disabled{opacity:.35;cursor:default}
+.quizCardTop,.quizCardMeta,.quizCardActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quizCardTop{justify-content:space-between;margin-bottom:10px}
+.quizCardMeta{flex:1}
+.quizState{font-size:12px;font-weight:550;background:var(--soft);border-radius:7px;padding:4px 8px;white-space:nowrap}
+.quizState.yes{background:var(--soft);color:var(--ink);border:1px solid var(--line)}

@@ -1,11 +1,11 @@
 // Selection stays local. Every moderator command includes the displayed round ID.
 const blockCache=new WeakMap()
-let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
+let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',lastMode,displayedRound
 const modeName=q=>q.live?'Эфир':'Репетиция'
 const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
 function selectQuiz(kind,id){
  selection=kind?{kind,id}:null
- answerFilter='all';answerQuery=''
+ answerFilter='all'
 }
 function switchPage(next){
  page=next
@@ -79,17 +79,13 @@ function renderWorkspace(s){
  el('quizColumn').hidden=page!=='quiz'
  el('allWinners').hidden=page!=='winners'
  for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
- updateBlock('quizMode',s.live?
-  '<strong>В эфире · все зрители</strong><small>'+(open?'Идёт приём ответов. Следующий вопрос можно запустить после закрытия текущего.':'«Запустить для всех» покажет вопрос в чате зрителей после подтверждения.')+'</small>':
-  '<strong>Репетиция · только для команды</strong><small>'+(open?'Закройте приём тестовых ответов перед выходом в эфир.':!s.source?'Сначала сохраните ссылку на видео во вкладке «Эфир».':'Во вкладке «Эфир» нажмите «Выйти в эфир». Затем вернитесь сюда и выберите «Запустить для всех».')+'</small>'+
-  btn('К настройкам эфира','showBroadcast'))
  const shown=s.rounds.find(r=>r.announced&&isCurrent(s,r))
  updateBlock('liveRound',open?
   '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
   shown?btn('Объявлен победитель · '+esc(s.winner),'selectRound',{round:shown.id}):
   '')
  const rounds=s.rounds.slice().reverse()
- updateBlock('roundList',rounds.length?'<h3>История запусков · '+rounds.length+'</h3>'+rounds.map(q=>{
+ updateBlock('roundList',rounds.length?'<h3>История</h3>'+rounds.map(q=>{
   const status=q.open?'Приём ответов':!isCurrent(s,q)?'Архив':q.answers.some(a=>a.eligible===null)?'На проверке':'Завершён'
   return '<article class="quizLine"><div><strong>'+esc(q.title)+'</strong><small>№'+q.id+' · '+modeName(q)+' · '+status+' · Ответов '+q.answers.length+' · Победителей '+q.history.length+'</small></div>'+
    btn(q.open?'Открыть квиз':'Результаты','selectRound',{round:q.id},q.open?'primary':'')+'</article>'
@@ -97,13 +93,13 @@ function renderWorkspace(s){
  el('library').hidden=quizDetail
  el('workspaceQuiz').hidden=!quizDetail
  el('newQuiz').textContent='+ Создать квиз'
- el('editorHeading').textContent=editing?'Изменить квиз':'Новый квиз'
+ el('editorHeading').textContent=editing?'Изменить квиз':copying?'Копия квиза':'Новый квиз'
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
-  updateBlock('panel','<section><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><h2>'+esc(d.title)+'</h2>'+
+  updateBlock('panel','<section><div class="quizCardTop"><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><div class="quizCardActions">'+quizIconButton('edit','Изменить квиз','editDraft',ref,!composer.hidden)+quizIconButton('trash','Удалить квиз','removeDraft',ref,editing?.id===d.id)+'</div></div><h2>'+esc(d.title)+'</h2>'+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
-   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',!composer.hidden)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
+   btn(s.live?'Запустить для всех':'Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
  }else if(round)renderRound(s,round)
  else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
  renderWinners(s)
@@ -111,29 +107,24 @@ function renderWorkspace(s){
 function renderRound(s,q){
  const won=new Set(q.history.map(w=>w.id))
  const pool=q.answers.filter(a=>a.eligible&&!won.has(a.id))
- const active=isCurrent(s,q),waiting=q.answers.filter(a=>a.eligible===null).length
+ const active=isCurrent(s,q)
  const key=String(q.id),count=el('drawCount')
  const amount=count?.dataset.round===key?Math.max(1,Math.min(pool.length,Number(count.value)||1)):1
- const title='<small>№'+q.id+' · '+modeName(q)+' · '+(q.open?'Приём ответов':active?'Завершён':'Архив')+'</small><h2>'+esc(q.title)+'</h2>'
+ const title='<div class="quizCardTop"><div class="quizCardMeta"><small>№'+q.id+' · '+modeName(q)+'</small><span class="quizState '+(q.open?'yes':'')+'">'+(q.open?'Квиз запущен':active?'Завершён':'Архив')+'</span></div><div class="quizCardActions">'+quizIconButton('edit','Изменить вопрос для следующего запуска','editRound',{round:q.id},!composer.hidden)+quizIconButton('trash','Удалить квиз из истории','removeRound',{round:q.id})+'</div></div><h2>'+esc(q.title)+'</h2>'
  const draw=active&&!q.open&&pool.length?'<div class="row drawTools"><label>Победителей <input type="number" required id="drawCount" data-round="'+key+'" value="'+amount+'" min="1" max="'+pool.length+'"></label>'+
  btn(q.history.length?'Выбрать ещё':'Случайный розыгрыш','draw',{round:q.id},'primary')+'</div>':''
- const hint=q.open?(q.live?'Ответы появятся здесь. Таймер закроет приём автоматически.':'Ответьте в чате «Команда». Зрители не видят пробный квиз.'):!active?'Раунд из прошедшего эфира доступен для просмотра.':
-  waiting?'Проверьте ответы перед розыгрышем. Участвуют только зачтённые ответы.':!q.answers.length?'Никто не ответил.':!pool.length?'Нет участников для розыгрыша.':'Каждый участник может выиграть один раз в этом раунде.'
  updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div><div id="prizes"></div>'+
- '<div class="row answersTitle"><h3>Участники</h3><input type="search" id="answerQuery" placeholder="Имя или ответ" aria-label="Поиск по участникам" ></div>'+
+ '<div class="row answersTitle"><h3>Участники</h3></div>'+
  '<div id="answerFilters" class="row"></div><div id="answerRows"></div></section>')
- updateBlock('quizInfo',title+'<div class="stats"><span>Ответов '+q.answers.length+'</span><span>В розыгрыше '+pool.length+'</span><span>Победителей '+q.history.length+'</span></div>'+
- (q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+'<small>'+hint+'</small>'+draw)
+ updateBlock('quizInfo',title+(q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+draw)
  updateBlock('prizes',q.history.length?'<h3>Победители</h3><small>'+(q.live?'Показывайте имена зрителям по одному кнопкой «Объявить зрителям».':'Результаты репетиции доступны только команде.')+'</small>'+q.history.map(w=>prizeRow(s,q,w,false)).join(''):'')
- if(el('answerQuery').value!==answerQuery)el('answerQuery').value=answerQuery
- el('answerQuery').oninput=e=>{answerQuery=e.target.value;renderAnswers(displayedRound)}
  renderAnswers(q)
 }
 function renderAnswers(q){
  const won=new Set(q.history.map(w=>w.id))
  const group=a=>won.has(a.id)?'won':a.eligible===null?'pending':a.eligible?'pool':'out'
  const filters={all:'Все',pending:'На проверке',pool:'Зачтены',out:'Отклонены',won:'Победители'}
- const entries=q.answers.filter(a=>(answerFilter==='all'||group(a)===answerFilter)&&(a.name+' '+a.value).toLowerCase().includes(answerQuery.trim().toLowerCase()))
+ const entries=q.answers.filter(a=>(answerFilter==='all'||group(a)===answerFilter))
  updateBlock('answerFilters',Object.entries(filters).map(([key,label])=>'<button data-action="filterAnswers" data-args="'+esc(JSON.stringify({filter:key}))+'" aria-pressed="'+(key===answerFilter)+'">'+label+' · '+(key==='all'?q.answers.length:q.answers.filter(a=>group(a)===key).length)+'</button>').join(''))
  updateBlock('answerRows',entries.map(a=>{
   const ref={round:q.id,target:a.id},status=group(a)

@@ -89,6 +89,19 @@ async function check(){
  assert.equal((await a.api()).quiz,null)
  assert.equal((await a.api()).source,'')
  assert.equal((await host.studio()).rounds.at(-1).open,false)
+ const latest=(await host.studio()).rounds.at(-1).id
+ await host.act('start',quiz)
+ const active=(await host.studio()).rounds.at(-1).id
+ assert.equal(active,latest+1)
+ await a.studio({action:'removeRound',round:active,version:(await a.api()).version},403)
+ await editor.act('removeRound',{round:active})
+ assert.equal((await host.studio()).rounds.some(q=>q.id===active),false)
+ assert.equal((await editor.api()).quiz,null)
+ await host.act('start',quiz)
+ assert.equal((await host.studio()).rounds.at(-1).id,active+1)
+ await editor.api({action:'answer',round:active,value:'8'},409)
+ await host.act('stop')
+
  console.log('PASS multi-session rehearsal, drafts, private results, manual winner, redraw, exhausted pool, timed numeric quiz, stop live')
  }finally{f.close()}
 }

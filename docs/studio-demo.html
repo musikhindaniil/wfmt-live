@@ -316,6 +316,25 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 #quizTools #composer > .row:last-child{flex:none;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 #quizTools #composer > .row:last-child button{margin-top:0}
 #quizTools #quizError{flex:none}
+
+.quizLibraryTitle{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#library .quizLibraryTitle h2{margin:0}
+#quizTools #opts .optionRow{display:grid;grid-template-columns:24px minmax(0,1fr) 38px;gap:10px;align-items:center;margin:8px 0}
+#quizTools #opts .correctChoice{
+ appearance:none;width:22px;height:22px;padding:0;margin:0;cursor:pointer;
+ border:1.5px solid var(--edge,var(--muted));border-radius:50%;background:transparent;position:relative
+}
+#quizTools #opts .correctChoice:checked{border-color:var(--action);background:var(--action)}
+#quizTools #opts .correctChoice:checked::after{content:'';position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid var(--inverse);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#quizTools #opts .optionText{width:100%;min-width:0}
+:root #quizTools #opts .removeChoice,:root #desk #panel .quizIconButton{display:grid;place-items:center;width:38px;height:38px;padding:0;margin:0;background:transparent;border:1px solid var(--line)}
+:root #quizTools #opts .removeChoice:hover,:root #desk #panel .quizIconButton:hover{background:var(--hover)}
+:root #quizTools #opts .removeChoice:disabled{opacity:.35;cursor:default}
+.quizCardTop,.quizCardMeta,.quizCardActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quizCardTop{justify-content:space-between;margin-bottom:10px}
+.quizCardMeta{flex:1}
+.quizState{font-size:12px;font-weight:550;background:var(--soft);border-radius:7px;padding:4px 8px;white-space:nowrap}
+.quizState.yes{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -486,9 +505,8 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
  <iframe id="chatFrame" title="Сообщения и ответы в студии" sandbox="allow-scripts allow-forms"></iframe>
 </section>
 <div id="quizColumn" hidden>
-<section id="quizMode"></section>
 <section id="library">
- <div class="row"><h2>Квизы эфира</h2>
+ <div class="quizLibraryTitle"><h2>Квизы эфира</h2>
  <button class="primary" id="newQuiz" aria-haspopup="dialog" aria-controls="quizTools" aria-expanded="false">Создать квиз</button></div>
  <p id="firstQuiz" hidden>Создайте первый вопрос, укажите время на ответ и сохраните его. Запускать квиз можно позже.</p>
  <details id="draftList" open hidden></details>
@@ -518,9 +536,8 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
   <label>Время на ответ, сек. <input name="duration" id="duration" type="number" min="5" max="3600" step="1" value="60" required></label>
   <small>От 5 секунд до 1 часа. Отсчёт начнётся при запуске.</small>
   <p id="gradingHint"></p><div id="opts"></div>
-  <div id="adjust"><small>От 2 до 10 вариантов.</small><br>
+  <div id="adjust">
    <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
-   <button type="button" onclick="buildChoices(Math.max(2,el('opts').children.length-1))" aria-label="Убрать вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Вариант</button>
   </div>
  </div>
   <div class="row">
@@ -563,7 +580,8 @@ function createStudio(owner,themes=require('./themes.json')){
   }
   function startRound(s,{id:draftId,title,type,options,correct,duration=60},now){
     for(const r of s.rounds)r.announced=false
-    s.rounds.push({id:s.rounds.length+1,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
+    s.roundSeq=Math.max(s.roundSeq??0,s.rounds.at(-1)?.id??0)+1
+    s.rounds.push({id:s.roundSeq,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
   }
   function expired(round,now){
     return round?.open&&round.endsAt!=null&&now>=round.endsAt
@@ -684,6 +702,11 @@ function createStudio(owner,themes=require('./themes.json')){
     }else if(b.action==='start'){
       check(!q?.open,'Сначала закройте предыдущий вопрос')
       startRound(s,question(b),now)
+    }else if(b.action==='removeRound'){
+      const index=s.rounds.findIndex(r=>r.id===b.round)
+      check(index>=0,'Квиз уже удалён')
+      s.roundSeq=Math.max(s.roundSeq??0,s.rounds.at(-1)?.id??0)
+      s.rounds.splice(index,1)
     }else if(['saveDraft','removeDraft','launchDraft'].includes(b.action)){
       s.drafts??=[]
       if(b.action==='saveDraft'&&b.draftId==null){
@@ -807,6 +830,11 @@ addEventListener('storage',e=>{if(e.key===keyName){if(e.newValue===null)memory=s
 const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const roles={admin:'Администратор',member:'Зритель'}
 const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
+
+const quizIcon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='edit'?'<path d="m13 6 5 5M4 20l4-1 12-12a2.1 2.1 0 0 0-3-3L5 16z"/>':'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>')+'</svg>'
+const quizIconButton=(kind,title,action,args,disabled=false)=>'<button type="button" class="quizIconButton '+(kind==='trash'?'quizDelete':'')+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+quizIcon(kind)+'</button>'
+
+
 let state,screenKey,working=false,queue=Promise.resolve(),connectionError=''
 async function request(b){
  if(typeof localStudio==='function')return localStudio(b)
@@ -879,9 +907,9 @@ document.addEventListener('click',async e=>{
   if(!count||!count.reportValidity())return
   args.count=Number(count.value)
  }
- const prompt=action==='draw'?'Выбрать случайно: '+args.count+' · «'+selectedRound?.title+'»?':quiz?a.textContent+' «'+quiz.title+'»?':action==='mode'?(args.live?'Начать трансляцию для всех зрителей? Квиз запускается отдельно.':'Остановить показ для зрителей и завершить активный квиз?'):a.textContent+(who?' · '+who:'')+(selectedRound?' · №'+selectedRound.id+' «'+selectedRound.title+'»':'')+'?'
+ const prompt=action==='removeRound'?'Удалить квиз «'+selectedRound?.title+'» из истории вместе с ответами и победителями?'+(selectedRound?.open?' Приём ответов будет остановлен.':''):action==='draw'?'Выбрать случайно: '+args.count+' · «'+selectedRound?.title+'»?':quiz?(a.getAttribute?.('aria-label')||a.textContent)+' «'+quiz.title+'»?':action==='mode'?(args.live?'Начать трансляцию для всех зрителей? Квиз запускается отдельно.':'Остановить показ для зрителей и завершить активный квиз?'):a.textContent+(who?' · '+who:'')+(selectedRound?' · №'+selectedRound.id+' «'+selectedRound.title+'»':'')+'?'
  const command={action,version:state.version,round:state.rounds?.at(-1)?.id,...args}
- if(['mode','draw','pick','stop','announce','launchDraft','removeDraft'].includes(action)&&!await verifyAction(prompt,a.textContent))return
+ if(['mode','draw','pick','stop','announce','launchDraft','removeDraft','removeRound'].includes(action)&&!await verifyAction(prompt,a.getAttribute?.('aria-label')||a.textContent))return
  if(state)runAction(a,command)
 })
 
@@ -900,7 +928,7 @@ document.addEventListener('submit',async e=>{
  const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
  if(f===composer){
   el('quizError').textContent=''
-  const immediate=e.submitter===el('startNow')&&!editing&&!state.rounds.at(-1)?.open
+  const immediate=e.submitter===el('startNow')&&!editing&&!copying&&!state.rounds.at(-1)?.open
   b.action=immediate&&state.live?'start':'saveDraft'
   if(immediate&&!state.live)b.rehearse=true
   if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить для всех'))return
@@ -929,23 +957,35 @@ async function runAction(button,command){
   button.disabled=false
  }
 }
+function choiceLabels(){
+ const rows=Array.from(el('opts').children)
+ rows.forEach((row,i)=>{
+  const opt=row.querySelector('[name=opt]'),correct=row.querySelector('[name=correct]'),remove=row.querySelector('.removeChoice')
+  opt.placeholder='Вариант '+(i+1);opt.setAttribute?.('aria-label',opt.placeholder)
+  correct.value=String(i);correct.setAttribute?.('aria-label','Верный вариант '+(i+1))
+  if(remove){remove.disabled=rows.length<=2;remove.setAttribute?.('aria-label','Удалить вариант '+(i+1))}
+ })
+ const add=el('adjust').querySelector('button')
+ if(add)add.disabled=rows.length>=10
+}
+function removeChoice(button){
+ if(el('opts').children.length<=2)return
+ button.closest('.optionRow').remove()
+ choiceLabels()
+}
 function buildChoices(n=2){
  const o=el('opts')
  if(!o)return
  const active=el('type').value==='choice'
  o.hidden=!active
+ n=Math.max(2,Math.min(10,n))
  while(o.children.length>n)o.lastElementChild.remove()
  while(o.children.length<n){
- const i=o.children.length
- o.insertAdjacentHTML('beforeend','<div class="row"><input aria-label="Вариант '+(i+1)+'" style="flex:1;min-width:110px" maxlength="250" name="opt" placeholder="Вариант '+(i+1)+'"><label><input type="checkbox" aria-label="Верный вариант '+(i+1)+'" name="correct" value="'+i+'"> Верный</label></div>')
+  o.insertAdjacentHTML('beforeend','<div class="row optionRow"><input type="checkbox" class="correctChoice" name="correct" title="Верный вариант"><input class="optionText" maxlength="250" name="opt"><button type="button" class="removeChoice" onclick="removeChoice(this)" title="Удалить вариант">'+quizIcon('trash')+'</button></div>')
  }
- el('gradingHint').textContent=active?'Зритель выбирает один вариант. Отметьте все ответы, которые можно засчитать автоматически.':'После закрытия квиза проверьте ответы вручную. Нажмите «Засчитать» у тех, кто участвует в розыгрыше.'
+ choiceLabels()
+ el('gradingHint').textContent=active?'Отметьте верные варианты. Зритель выбирает один ответ.':'После закрытия квиза проверьте ответы вручную.'
  el('adjust').hidden=!active
- const adjust=el('adjust').querySelectorAll('button')
- if(adjust.length===2){
-  adjust[0].disabled=n>=10
-  adjust[1].disabled=n<=2
- }
  el('error').textContent=''
 }
 
@@ -1272,7 +1312,7 @@ function renderStudioChat(){
  el('teamTab').setAttribute('aria-pressed',String(!lobby))
  el('teamTab').textContent=!state.live&&state.quiz?'Команда · квиз':'Команда'
  el('studioChatTitle').textContent=state.live?'Чат эфира':'Чат'
- el('chatDescription').textContent=state.live?'Сообщения видят все участники эфира.':lobby?(state.ended?'Чат зрителей после завершения эфира.':'Сообщения видят зрители, ожидающие эфир.'):'Только для администратора и редакторов.'
+ el('chatDescription').textContent=state.live?'Сообщения видят все участники эфира.':lobby?(state.ended?'Чат зрителей после завершения эфира.':'Сообщения видят зрители, ожидающие эфир.'):'Только для администраторов.'
  const paused=lobby?state.lobby.chatPaused:state.chatPaused
  el('pauseRoom').setAttribute('aria-pressed',String(!!paused))
  el('pauseRoom').textContent=paused?'Возобновить чат':'Пауза чата'
@@ -1309,7 +1349,7 @@ async function studioMessage(b){
 // The composer stays mounted while polling updates answers and round controls.
 const composer=el('composer'), quizDialog=el('quizTools'), draftList=el('draftList')
 const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
-let editing=null
+let editing=null,copying=false
 function closeComposer(){
  if(quizDialog.open)quizDialog.close()
  quizDialog.hidden=true
@@ -1318,12 +1358,14 @@ function closeComposer(){
  composer.reset()
  el('opts').replaceChildren()
  editing=null
+ copying=false
  el('newQuiz').hidden=false
  el('newQuiz').setAttribute('aria-expanded','false')
 }
-function openComposer(draft=null){
+function openComposer(draft=null,copy=false){
  if(!state?.drafts||!composer.hidden)return
- editing=draft
+ editing=copy?null:draft
+ copying=copy
  el('newQuiz').setAttribute('aria-expanded','true')
  composer.hidden=false
  quizDialog.hidden=false
@@ -1358,16 +1400,16 @@ function renderDrafts(s){
  }
  el('quizHint').textContent=open?'Идёт приём ответов. Можно сохранить следующие вопросы. Для запуска закройте текущий раунд.':
    s.live?'Сохраните вопросы заранее. Нажмите «Запустить для всех» у нужного квиза, когда придёт время.':'Подготовьте квизы для эфира. Пробный запуск виден только в студии и сохраняет квиз в списке.'
- el('startNow').hidden=open||!!editing
- el('saveQuiz').textContent=editing?'Сохранить изменения':'Сохранить квиз'
+ el('startNow').hidden=open||!!editing||copying
+ el('saveQuiz').textContent=editing?'Сохранить изменения':copying?'Сохранить как новый квиз':'Сохранить квиз'
  el('saveQuiz').className='primary'
  el('startNow').className=''
- el('startNow').textContent=s.live?'Запустить для всех':'Пробный запуск'
+ el('startNow').textContent=s.live?'Запустить для всех':'Запустить'
  const items=s.drafts.map(d=>{
   const ref={draftId:d.id,revision:d.revision}
   return '<article class="quizLine"><div><strong>'+esc(d.title)+'</strong><small>'+quizTypes[d.type]+' · '+d.duration+' с</small></div><div class="row">'+
    btn('Просмотр','selectDraft',{draftId:d.id})+btn('Изменить','editDraft',ref,'',!composer.hidden)+
-   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
+   btn(s.live?'Запустить для всех':'Запустить','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
  })
  const html=items.length?'<summary>Готовы к запуску · '+items.length+'</summary>'+items.join(''):''
  el('firstQuiz').hidden=!!items.length||!!s.rounds.length
@@ -1382,6 +1424,11 @@ function cancelComposer(){
 el('cancelQuiz').onclick=el('closeQuiz').onclick=cancelComposer
 quizDialog.oncancel=e=>{e.preventDefault();cancelComposer()}
 function draftAction(action,args){
+ if(action==='editRound'){
+  const round=state.rounds.find(q=>q.id===args.round)
+  if(round){const draft=state.drafts.find(d=>d.id===round.draftId);openComposer(draft||round,!draft)}
+  return true
+ }
  if(action==='editDraft'){
   const draft=state.drafts.find(d=>d.id===args.draftId)
   if(draft)openComposer(draft)
@@ -1392,7 +1439,7 @@ function draftAction(action,args){
 function afterQuizAction(b,s){
  if(b.action==='saveDraft'&&!b.rehearse)selectQuiz('draft',b.draftId??s.drafts.at(-1).id)
  if(['start','launchDraft'].includes(b.action)||b.rehearse)selectQuiz('round',s.rounds.at(-1).id)
- if(b.action==='removeDraft'){selectQuiz(null,null);quizDetail=false}
+ if(['removeDraft','removeRound'].includes(b.action)){selectQuiz(null,null);quizDetail=false}
  if(['start','launchDraft'].includes(b.action)||b.rehearse){
   quizDetail=true
   if(!s.live&&(b.rehearse||b.action==='launchDraft'))showLobby=false
@@ -1401,9 +1448,9 @@ function afterQuizAction(b,s){
 
  if(['saveDraft','start'].includes(b.action))closeComposer()
  if(b.action==='saveDraft')draftList.open=true
- const feedback={saveDraft:'Квиз сохранён. Его можно запустить сейчас или позже.',removeDraft:'Квиз удалён',start:'Квиз запущен',launchDraft:'Квиз запущен',stop:'Приём ответов закрыт'}
+ const feedback={saveDraft:'Квиз сохранён. Его можно запустить сейчас или позже.',removeDraft:'Квиз удалён',removeRound:'Квиз удалён',start:'',launchDraft:'',stop:'Приём ответов закрыт'}
  el('draftStatus').dataset.launch=b.rehearse||['start','launchDraft'].includes(b.action)?'yes':'no'
- el('draftStatus').textContent=b.rehearse?'Пробный квиз запущен и сохранён для эфира.':feedback[b.action]||''
+ el('draftStatus').textContent=b.rehearse?'':feedback[b.action]||''
 }
 
 const skin=document.documentElement
@@ -1496,12 +1543,12 @@ function portrait(u){
 }
 // Selection stays local. Every moderator command includes the displayed round ID.
 const blockCache=new WeakMap()
-let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
+let lastEnded,quizDetail=false,page='air',selection=null,answerFilter='all',lastMode,displayedRound
 const modeName=q=>q.live?'Эфир':'Репетиция'
 const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
 function selectQuiz(kind,id){
  selection=kind?{kind,id}:null
- answerFilter='all';answerQuery=''
+ answerFilter='all'
 }
 function switchPage(next){
  page=next
@@ -1575,17 +1622,13 @@ function renderWorkspace(s){
  el('quizColumn').hidden=page!=='quiz'
  el('allWinners').hidden=page!=='winners'
  for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
- updateBlock('quizMode',s.live?
-  '<strong>В эфире · все зрители</strong><small>'+(open?'Идёт приём ответов. Следующий вопрос можно запустить после закрытия текущего.':'«Запустить для всех» покажет вопрос в чате зрителей после подтверждения.')+'</small>':
-  '<strong>Репетиция · только для команды</strong><small>'+(open?'Закройте приём тестовых ответов перед выходом в эфир.':!s.source?'Сначала сохраните ссылку на видео во вкладке «Эфир».':'Во вкладке «Эфир» нажмите «Выйти в эфир». Затем вернитесь сюда и выберите «Запустить для всех».')+'</small>'+
-  btn('К настройкам эфира','showBroadcast'))
  const shown=s.rounds.find(r=>r.announced&&isCurrent(s,r))
  updateBlock('liveRound',open?
   '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
   shown?btn('Объявлен победитель · '+esc(s.winner),'selectRound',{round:shown.id}):
   '')
  const rounds=s.rounds.slice().reverse()
- updateBlock('roundList',rounds.length?'<h3>История запусков · '+rounds.length+'</h3>'+rounds.map(q=>{
+ updateBlock('roundList',rounds.length?'<h3>История</h3>'+rounds.map(q=>{
   const status=q.open?'Приём ответов':!isCurrent(s,q)?'Архив':q.answers.some(a=>a.eligible===null)?'На проверке':'Завершён'
   return '<article class="quizLine"><div><strong>'+esc(q.title)+'</strong><small>№'+q.id+' · '+modeName(q)+' · '+status+' · Ответов '+q.answers.length+' · Победителей '+q.history.length+'</small></div>'+
    btn(q.open?'Открыть квиз':'Результаты','selectRound',{round:q.id},q.open?'primary':'')+'</article>'
@@ -1593,13 +1636,13 @@ function renderWorkspace(s){
  el('library').hidden=quizDetail
  el('workspaceQuiz').hidden=!quizDetail
  el('newQuiz').textContent='+ Создать квиз'
- el('editorHeading').textContent=editing?'Изменить квиз':'Новый квиз'
+ el('editorHeading').textContent=editing?'Изменить квиз':copying?'Копия квиза':'Новый квиз'
  if(chosenDraft){
   const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
-  updateBlock('panel','<section><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><h2>'+esc(d.title)+'</h2>'+
+  updateBlock('panel','<section><div class="quizCardTop"><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><div class="quizCardActions">'+quizIconButton('edit','Изменить квиз','editDraft',ref,!composer.hidden)+quizIconButton('trash','Удалить квиз','removeDraft',ref,editing?.id===d.id)+'</div></div><h2>'+esc(d.title)+'</h2>'+
    d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
    '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
-   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',!composer.hidden)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
+   btn(s.live?'Запустить для всех':'Запустить','launchDraft',ref,'primary',!!open||editing?.id===d.id)+'</div></section>')
  }else if(round)renderRound(s,round)
  else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
  renderWinners(s)
@@ -1607,29 +1650,24 @@ function renderWorkspace(s){
 function renderRound(s,q){
  const won=new Set(q.history.map(w=>w.id))
  const pool=q.answers.filter(a=>a.eligible&&!won.has(a.id))
- const active=isCurrent(s,q),waiting=q.answers.filter(a=>a.eligible===null).length
+ const active=isCurrent(s,q)
  const key=String(q.id),count=el('drawCount')
  const amount=count?.dataset.round===key?Math.max(1,Math.min(pool.length,Number(count.value)||1)):1
- const title='<small>№'+q.id+' · '+modeName(q)+' · '+(q.open?'Приём ответов':active?'Завершён':'Архив')+'</small><h2>'+esc(q.title)+'</h2>'
+ const title='<div class="quizCardTop"><div class="quizCardMeta"><small>№'+q.id+' · '+modeName(q)+'</small><span class="quizState '+(q.open?'yes':'')+'">'+(q.open?'Квиз запущен':active?'Завершён':'Архив')+'</span></div><div class="quizCardActions">'+quizIconButton('edit','Изменить вопрос для следующего запуска','editRound',{round:q.id},!composer.hidden)+quizIconButton('trash','Удалить квиз из истории','removeRound',{round:q.id})+'</div></div><h2>'+esc(q.title)+'</h2>'
  const draw=active&&!q.open&&pool.length?'<div class="row drawTools"><label>Победителей <input type="number" required id="drawCount" data-round="'+key+'" value="'+amount+'" min="1" max="'+pool.length+'"></label>'+
  btn(q.history.length?'Выбрать ещё':'Случайный розыгрыш','draw',{round:q.id},'primary')+'</div>':''
- const hint=q.open?(q.live?'Ответы появятся здесь. Таймер закроет приём автоматически.':'Ответьте в чате «Команда». Зрители не видят пробный квиз.'):!active?'Раунд из прошедшего эфира доступен для просмотра.':
-  waiting?'Проверьте ответы перед розыгрышем. Участвуют только зачтённые ответы.':!q.answers.length?'Никто не ответил.':!pool.length?'Нет участников для розыгрыша.':'Каждый участник может выиграть один раз в этом раунде.'
  updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div><div id="prizes"></div>'+
- '<div class="row answersTitle"><h3>Участники</h3><input type="search" id="answerQuery" placeholder="Имя или ответ" aria-label="Поиск по участникам" ></div>'+
+ '<div class="row answersTitle"><h3>Участники</h3></div>'+
  '<div id="answerFilters" class="row"></div><div id="answerRows"></div></section>')
- updateBlock('quizInfo',title+'<div class="stats"><span>Ответов '+q.answers.length+'</span><span>В розыгрыше '+pool.length+'</span><span>Победителей '+q.history.length+'</span></div>'+
- (q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+'<small>'+hint+'</small>'+draw)
+ updateBlock('quizInfo',title+(q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+draw)
  updateBlock('prizes',q.history.length?'<h3>Победители</h3><small>'+(q.live?'Показывайте имена зрителям по одному кнопкой «Объявить зрителям».':'Результаты репетиции доступны только команде.')+'</small>'+q.history.map(w=>prizeRow(s,q,w,false)).join(''):'')
- if(el('answerQuery').value!==answerQuery)el('answerQuery').value=answerQuery
- el('answerQuery').oninput=e=>{answerQuery=e.target.value;renderAnswers(displayedRound)}
  renderAnswers(q)
 }
 function renderAnswers(q){
  const won=new Set(q.history.map(w=>w.id))
  const group=a=>won.has(a.id)?'won':a.eligible===null?'pending':a.eligible?'pool':'out'
  const filters={all:'Все',pending:'На проверке',pool:'Зачтены',out:'Отклонены',won:'Победители'}
- const entries=q.answers.filter(a=>(answerFilter==='all'||group(a)===answerFilter)&&(a.name+' '+a.value).toLowerCase().includes(answerQuery.trim().toLowerCase()))
+ const entries=q.answers.filter(a=>(answerFilter==='all'||group(a)===answerFilter))
  updateBlock('answerFilters',Object.entries(filters).map(([key,label])=>'<button data-action="filterAnswers" data-args="'+esc(JSON.stringify({filter:key}))+'" aria-pressed="'+(key===answerFilter)+'">'+label+' · '+(key==='all'?q.answers.length:q.answers.filter(a=>group(a)===key).length)+'</button>').join(''))
  updateBlock('answerRows',entries.map(a=>{
   const ref={round:q.id,target:a.id},status=group(a)

@@ -292,6 +292,8 @@ const themes=[{"id":"standard","name":"Стандартная","swatch":"linear-
 const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const roles={admin:'Администратор',member:'Зритель'}
 const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
+
+
 let state,screenKey,working=false,queue=Promise.resolve(),connectionError=''
 async function request(b){
  if(typeof localStudio==='function')return localStudio(b)
