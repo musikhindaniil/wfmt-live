@@ -1,0 +1,100 @@
+// The composer stays mounted while polling updates answers and round controls.
+const composer=el('composer'), draftList=el('draftList')
+const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
+let editing=null
+function closeComposer(){
+ parked=false
+ composer.hidden=true
+ composer.reset()
+ el('opts').replaceChildren()
+ editing=null
+ el('newQuiz').hidden=false
+ el('newQuiz').setAttribute('aria-expanded','false')
+}
+function openComposer(draft=null){
+ if(!state?.drafts||!composer.hidden)return
+ page='quiz'
+ quizDetail=true
+ editing=draft
+ el('newQuiz').hidden=true
+ el('newQuiz').setAttribute('aria-expanded','true')
+ composer.hidden=false
+ el('error').textContent=''
+ el('draftStatus').textContent=''
+ el('question').value=draft?.title||''
+ el('duration').value=draft?.duration??60
+ el('type').value=draft?.type||'choice'
+ buildChoices(Math.max(2,draft?.options.length||0))
+ if(draft)draft.options.forEach((v,i)=>{
+   const row=el('opts').children[i]
+   row.querySelector('[name=opt]').value=v
+   row.querySelector('[name=correct]').checked=draft.correct.includes(v)
+ })
+ renderDrafts(state);renderWorkspace(state)
+ el('question').focus()
+}
+function renderDrafts(s){
+ const box=el('quizTools')
+ box.hidden=!s.drafts
+ if(!s.drafts){
+  closeComposer()
+  updateBlock('draftList','')
+  el('draftStatus').textContent=''
+  return
+ }
+ const open=!!s.rounds.at(-1)?.open
+ const status=el('draftStatus')
+ if(!open && status.dataset.launch==='yes'){
+  status.textContent=''
+  delete status.dataset.launch
+ }
+ el('quizHint').textContent=open?'Идёт приём ответов. Можно сохранить следующие вопросы. Для запуска закройте текущий раунд.':
+   s.live?'Сохраните вопросы заранее. Нажмите «Запустить для всех» у нужного квиза, когда придёт время.':'Подготовьте квизы для эфира. Пробный запуск виден только в студии и сохраняет квиз в списке.'
+ el('startNow').hidden=open||!!editing
+ el('saveQuiz').textContent=editing?'Сохранить изменения':'Сохранить квиз'
+ el('saveQuiz').className='primary'
+ el('startNow').className=''
+ el('startNow').textContent=s.live?'Запустить для всех':'Пробный запуск'
+ const items=s.drafts.map(d=>{
+  const ref={draftId:d.id,revision:d.revision}
+  return '<article class="quizLine"><div><strong>'+esc(d.title)+'</strong><small>'+quizTypes[d.type]+' · '+d.duration+' с</small></div><div class="row">'+
+   btn('Просмотр','selectDraft',{draftId:d.id})+btn('Изменить','editDraft',ref,'',!composer.hidden)+
+   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
+ })
+ const html=items.length?'<summary>Готовы к запуску · '+items.length+'</summary>'+items.join(''):''
+ el('firstQuiz').hidden=!!items.length||!!s.rounds.length
+ updateBlock('draftList',html)
+ draftList.hidden=!items.length
+}
+el('newQuiz').onclick=()=>{
+ if(!parked)return openComposer()
+ parked=false
+ quizDetail=true
+ renderWorkspace(state)
+ el('question').focus()
+}
+el('cancelQuiz').onclick=()=>{quizDetail=false;closeComposer();renderDrafts(state);renderWorkspace(state);el('error').textContent=''}
+function draftAction(action,args){
+ if(action==='editDraft'){
+  const draft=state.drafts.find(d=>d.id===args.draftId)
+  if(draft)openComposer(draft)
+  return true
+ }
+ return false
+}
+function afterQuizAction(b,s){
+ if(b.action==='saveDraft'&&!b.rehearse)selectQuiz('draft',b.draftId??s.drafts.at(-1).id)
+ if(['start','launchDraft'].includes(b.action)||b.rehearse)selectQuiz('round',s.rounds.at(-1).id)
+ if(b.action==='removeDraft'){selectQuiz(null,null);quizDetail=false}
+ if(['start','launchDraft','saveDraft'].includes(b.action)){
+  quizDetail=true
+  if(!s.live&&(b.rehearse||b.action==='launchDraft'))showLobby=false
+ }
+ if(b.action==='mode')quizDetail=false
+
+ if(['saveDraft','start'].includes(b.action))closeComposer()
+ if(b.action==='saveDraft')draftList.open=true
+ const feedback={saveDraft:'Квиз сохранён. Его можно запустить сейчас или позже.',removeDraft:'Квиз удалён',start:'Квиз запущен',launchDraft:'Квиз запущен',stop:'Приём ответов закрыт'}
+ el('draftStatus').dataset.launch=b.rehearse||['start','launchDraft'].includes(b.action)?'yes':'no'
+ el('draftStatus').textContent=b.rehearse?'Пробный квиз запущен и сохранён для эфира.':feedback[b.action]||''
+}

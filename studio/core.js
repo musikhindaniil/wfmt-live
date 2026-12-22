@@ -1,0 +1,218 @@
+function createStudio(owner,themes=require('./themes.json')){
+  const validTheme=id=>themes.some(t=>t.id===id)
+  const currentTheme=s=>validTheme(s.theme)?s.theme:'standard'
+  function check(ok,message='Нет прав'){if(!ok)throw Error(message)}
+  check(typeof owner==='string' && owner.trim())
+  const initial=()=>({theme:"standard",live:false,source:'',editors:[],users:[],drafts:[],rounds:[],version:0})
+  const role=(s,id)=>id===owner?'owner':s.editors.includes(id)?'editor':id?'member':'guest'
+  const manager=(s,id)=>['owner','editor'].includes(role(s,id))
+  const current=s=>s.rounds.at(-1)
+  const clean=(v,max=250)=>{check(typeof v==='string'&&v.trim()&&v.trim().length<=max,'Проверьте заполнение полей');return v.trim()}
+  function question(b){
+    check(['choice','text','number'].includes(b.type),'Неизвестный тип')
+    let options=[],correct=[]
+    if(b.type==='choice'){
+      check(Array.isArray(b.options)&&b.options.length>=2&&b.options.length<=10,'Нужно 2–10 вариантов')
+      options=b.options.map(v=>clean(v))
+      check(new Set(options.map(v=>v.toLowerCase())).size===options.length,'Варианты должны отличаться')
+      check(Array.isArray(b.correct),'Отметьте верный ответ')
+      correct=options.filter((v,i)=>b.correct.includes(i))
+      check(correct.length,'Отметьте верный ответ')
+    }
+    const duration=b.duration===undefined?60:Number(b.duration)
+    check(Number.isInteger(duration)&&duration>=5&&duration<=3600,'Укажите от 5 до 3600 секунд')
+    return {title:clean(b.title),type:b.type,options,correct,duration}
+  }
+  function startRound(s,{id:draftId,title,type,options,correct,duration=60},now){
+    for(const r of s.rounds)r.announced=false
+    s.rounds.push({id:s.rounds.length+1,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
+  }
+  function expired(round,now){
+    return round?.open&&round.endsAt!=null&&now>=round.endsAt
+  }
+  function roomKey(s,id){
+    return s.live?'broadcast':manager(s,id)?'rehearsal':'lobby'
+  }
+  function messagesFor(s,id,room){
+    return (s[room]??[]).map(m=>({
+      id:m.id,name:m.name,avatar:m.avatar,text:m.text,time:m.time,
+      counts:m.votes.map(v=>v.length),mine:m.votes.map(v=>v.includes(id))
+    }))
+  }
+  function view(s,id,now=Date.now(),includeStudio=true){
+    if(expired(current(s),now)){
+      s={...s,rounds:[...s.rounds.slice(0,-1),{...current(s),open:false}]}
+    }
+    const room=roomKey(s,id)
+    const online=s.users.filter(u=>now-u.seen<45000&&roomKey(s,u.id)===room)
+    const chat=messagesFor(s,id,room)
+    const admin=manager(s,id), q=current(s)
+    const active=q&&q.live===s.live&&(s.live||admin)
+    const shown=(s.live||admin)&&s.rounds.find(r=>r.live===s.live&&!r.archived&&r.announced)
+    const mine=active&&q.answers.find(a=>a.id===id)
+    return {now,room,chat,chatPaused:!!s.pauses?.[room],title:s.title||'WFMT Live',online:online.length,profile:s.users.find(u=>u.id===id)?.name,
+      flights:(s.flights??[]).filter(f=>f.room===room&&now-f.time<5000),
+      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',
+      ...(admin&&includeStudio?{
+        ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
+        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
+      quiz:active&&q.open&&id?{id:q.id,endsAt:q.endsAt,title:q.title,type:q.type,options:q.options,answer:mine?.value}:null,
+      winner:shown?(shown.history.find(w=>w.id===shown.announcedId)||shown.history.at(-1))?.name:null}
+  }
+  function apply(state,user,b,now=Date.now()){
+    const id=user?.id
+    check(typeof id==='string'&&id.trim())
+    const s=structuredClone(state)
+    let q=current(s)
+    if(expired(q,now))q.open=false
+    const known=s.users.find(u=>u.id===id)
+    const name=clean(user.name,120)
+    const avatar=typeof user.avatar==='string'&&user.avatar.startsWith('https://')?user.avatar:''
+    const visitor={id,name,avatar,seen:now}
+    if(known)Object.assign(known,visitor)
+    else s.users.push(visitor)
+    if(b.action==='presence')return s
+    if(['chat','react','emoji'].includes(b.action)){
+      const room=!s.live&&manager(s,id)&&b.room==='lobby'&&b.action!=='emoji'?'lobby':roomKey(s,id)
+      check(b.room===room,'Режим эфира изменился')
+      const messages=s[room]??=[]
+      if(b.action==='chat'){
+        check(!s.pauses?.[room],'Чат приостановлен ведущим')
+        check(!q?.open||q.live!==s.live||room==='lobby'||q.answers.some(a=>a.id===id),'Сначала отправьте ответ на квиз')
+        s.serial=(s.serial||0)+1
+        messages.push({id:s.serial,name,avatar,text:clean(b.text,500),time:now,votes:Array.from({length:10},()=>[])})
+        if(messages.length>100)messages.shift()
+      }else{
+        check(Number.isInteger(b.emoji)&&b.emoji>=0&&b.emoji<10,'Неизвестная реакция')
+        if(b.action==='react'){
+          const msg=messages.find(m=>m.id===b.message)
+          check(msg,'Сообщение недоступно')
+          const list=msg.votes[b.emoji],i=list.indexOf(id)
+          if(i===-1)list.push(id)
+          else list.splice(i,1)
+        }else{
+          s.serial=(s.serial||0)+1
+          s.flights=[...(s.flights??[]).slice(-49),{id:s.serial,emoji:b.emoji,time:now,room}]
+        }
+      }
+      return s
+    }
+    if(b.action==='answer'){
+      check(q?.open&&q.id===b.round&&q.live===s.live&&(s.live||manager(s,id)),'Приём ответов закрыт')
+      const value=clean(b.value)
+      if(q.type==='choice')check(q.options.includes(value),'Выберите вариант')
+      if(q.type==='number')check(/^-?\d+([.,]\d+)?$/.test(value)&&Number.isFinite(Number(value.replace(',','.'))),'Введите число')
+      const old=q.answers.find(a=>a.id===id)
+      if(old?.value===value)return s
+      const answer={id,name,avatar,value,time:now,eligible:q.type==='choice'?q.correct.includes(value):null}
+      if(old)Object.assign(old,answer)
+      else q.answers.push(answer)
+      return s
+    }
+    check(manager(s,id))
+    check(b.version===s.version,'Данные изменились. Проверьте состояние и повторите действие')
+    s.version++
+    if(b.action==='pauseChat'){
+      check(typeof b.paused==='boolean')
+      s.pauses??={}
+      const room=b.room??roomKey(s,id)
+      check(room===roomKey(s,id)||(!s.live&&room==='lobby'),'Режим эфира изменился')
+      s.pauses[room]=b.paused
+    }else if(b.action==='theme'){
+      check(validTheme(b.theme),'Неизвестное оформление')
+      s.theme=b.theme
+    }else if(b.action==='role'){
+      check(id===owner&&b.target!==owner&&s.users.some(u=>u.id===b.target))
+      check(['member','editor'].includes(b.role))
+      s.editors=s.editors.filter(x=>x!==b.target)
+      if(b.role==='editor')s.editors.push(b.target)
+    }else if(b.action==='source'){
+      check(!s.live,'Сначала вернитесь в репетицию')
+      const url=new URL(clean(b.url,2000))
+      check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
+      if(b.title!==undefined)s.title=clean(b.title,120)
+      s.source=url.href
+    }else if(b.action==='mode'){
+      check(typeof b.live==='boolean'&&s.live!==b.live)
+      if(b.live)check(s.source&&!q?.open,'Укажите источник и закройте тестовый квиз')
+      for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
+      if(b.live)s.session=s.version
+      s.ended=!b.live
+      s.live=b.live
+    }else if(b.action==='prepare'){
+      check(!s.live&&s.ended,'Эфир уже подготовлен')
+      s.ended=false
+    }else if(b.action==='start'){
+      check(!q?.open,'Сначала закройте предыдущий вопрос')
+      startRound(s,question(b),now)
+    }else if(['saveDraft','removeDraft','launchDraft'].includes(b.action)){
+      s.drafts??=[]
+      if(b.action==='saveDraft'&&b.draftId==null){
+        const saved={...question(b),id:s.version,revision:s.version}
+        if(b.rehearse){
+          check(!s.live&&!q?.open,'Для пробного запуска нужна свободная репетиция')
+          startRound(s,saved,now)
+        }
+        s.drafts.push(saved)
+        return s
+      }
+      const index=s.drafts.findIndex(d=>d.id===b.draftId)
+      check(index>=0,'Этот черновик уже запущен или удалён')
+      const draft=s.drafts[index]
+      check(draft.revision===b.revision,'Черновик изменён. Откройте его заново')
+      if(b.action==='saveDraft'){
+        s.drafts[index]={...question(b),id:draft.id,revision:s.version}
+      }else{
+        if(b.action==='launchDraft'){
+          check(!q?.open,'Сначала закройте приём ответов на текущий вопрос')
+          startRound(s,draft,now)
+          if(!s.live)return s
+        }
+        s.drafts.splice(index,1)
+      }
+    }else{
+      if(b.action!=='stop')q=s.rounds.find(r=>r.id===b.round)
+      const lastArchive=s.rounds.findLastIndex(r=>r.archived)
+      check(q&&s.rounds.indexOf(q)>lastArchive&&b.round===q.id&&q.live===s.live,'Раунд завершён')
+      if(b.action==='stop'){check(q.open);q.open=false;return s}
+      check(!q.open,'Закройте приём ответов')
+      const pool=q.answers.filter(a=>a.eligible&&!q.history.some(w=>w.id===a.id))
+      if(b.action==='mark'){
+        const a=q.answers.find(a=>a.id===b.target)
+        check(a&&typeof b.eligible==='boolean'&&!q.history.some(w=>w.id===a.id))
+        a.eligible=b.eligible
+      }else if(['pick','draw'].includes(b.action)){
+        check(pool.length,'Нет доступных участников')
+        const count=b.action==='draw'?(b.count??1):1
+        check(Number.isInteger(count)&&count>=1&&count<=pool.length,'Проверьте число победителей')
+        for(let i=0;i<count;i++){
+          let winner
+          if(b.action==='pick')winner=pool.find(a=>a.id===b.target)
+          else{
+            const limit=2**32-(2**32%pool.length)
+            let n
+            do{n=crypto.getRandomValues(new Uint32Array(1))[0]}while(n>=limit)
+            winner=pool[n%pool.length]
+          }
+          check(winner,'Участник недоступен')
+          q.history.push({id:winner.id,name:winner.name,method:b.action,by:id,time:now})
+          pool.splice(pool.indexOf(winner),1)
+        }
+        q.announced=false
+      }else if(b.action==='announce'){
+        check(q.history.length&&typeof b.show==='boolean')
+        if(b.show){
+          check(!current(s).open,'Дождитесь окончания текущего вопроса')
+          const winner=b.target===undefined?q.history.at(-1):q.history.find(w=>w.id===b.target)
+          check(winner,'Победитель не найден')
+          for(const r of s.rounds)r.announced=false
+          q.announcedId=winner.id
+        }
+        q.announced=b.show
+      }else throw Error('Неизвестное действие')
+    }
+    return s
+  }
+  return {initial,apply,view,manager,role}
+}
+if(typeof module!=='undefined')module.exports=createStudio

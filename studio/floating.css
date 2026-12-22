@@ -1,0 +1,61 @@
+/* Metadata belongs to the second row. The chat's contents never size the first. */
+@media(min-width:1025px){
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}
+ main.side:not(.closed):not(.theater) .player{grid-area:1/1;max-height:calc(100dvh - 156px);min-height:325px}
+ main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{
+  grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0
+ }
+}
+#chatGrip,.heightGrip{display:none}
+[data-floating=on] main section.expanded .player{height:100dvh!important;min-height:0!important;max-height:none!important;width:100%;border:0;border-radius:0}
+[data-floating=on] .expanded #reopen:not([hidden]){display:inline-flex}
+[data-floating=on] main:not(.closed) aside{
+ position:fixed!important;z-index:11;inset:auto;top:var(--float-top);left:var(--float-left);
+ width:var(--float-width);height:var(--float-height)!important;min-height:0;max-height:none;
+ margin:0!important;display:flex;flex-direction:column;border:1px solid var(--edge);
+ border-radius:18px;box-shadow:0 12px 40px #0004,0 2px 6px #0002;
+ background:var(--paper);background:color-mix(in srgb,var(--paper) 93%,transparent);
+ backdrop-filter:blur(14px);isolation:isolate
+}
+[data-floating=on][data-skin=digest] main:not(.closed) aside{background:var(--pane);box-shadow:var(--rim),0 14px 38px #05032566}
+[data-floating=on] main.closed aside{display:none}
+[data-floating=on] aside .tabs{height:50px;gap:10px;padding:4px 14px 0;cursor:grab;touch-action:none;user-select:none}
+[data-floating=on] aside.adjusting .tabs{cursor:grabbing}
+[data-floating=on] aside #feed{padding:10px 14px}
+[data-floating=on] #feed .msg:last-child{margin-bottom:0}
+[data-floating=on] aside .composer{padding:9px 12px 3px}
+[data-floating=on] aside .feed{min-height:16px}
+[data-floating=on] aside #quizDock{max-height:calc(100% - 84px);padding:10px 12px 2px}
+[data-floating=on] aside #quizDock form{position:static}
+[data-floating=on] #chatGrip{display:inline-flex;cursor:grab;gap:0;width:20px;border:0;align-items:center}
+[data-floating=on] .heightGrip{display:flex;flex:none;cursor:ns-resize;touch-action:none;user-select:none;align-items:center;justify-content:center;align-self:center;width:100%;height:18px;padding:0;border:0;color:var(--muted);background:none}
+[data-floating=on] .heightGrip:after{content:"";height:4px;width:44px;background:currentColor;opacity:.55;border-radius:4px}
+[data-floating=on] #chatTop{position:absolute;top:0;left:20%;width:60%;height:14px}
+[data-floating=on] .heightGrip:hover:after,[data-floating=on] .heightGrip:focus-visible:after{opacity:1}
+[data-floating=on] main:not(.closed) .expanded #quizJump{display:none}
+[data-floating=on] main.closed .expanded #quizJump:not([hidden]){display:inline-flex}
+[data-floating=on] aside:has(#quizDock:not([hidden])) #latest{display:none}
+[data-floating=on] .tabs .icon{touch-action:manipulation}
+@media(max-height:300px){
+ [data-floating=on] aside .tabs{height:38px}
+ [data-floating=on] aside .feed{min-height:0}
+ [data-floating=on] aside #quizDock{max-height:calc(100% - 60px)}
+}
+/* Translate the centre of each icon up to one quarter of the video height. */
+.player .flights{inset:auto 0 0;height:25%;overflow:visible;z-index:3}
+.player .flights .flight{
+ bottom:0;height:100%;display:flex;align-items:center;line-height:1;
+ filter:none;text-shadow:0 2px 5px #0003;will-change:transform,opacity;
+ animation:floatUp 1.65s cubic-bezier(.22,.34,.41,.94) both, dissolve 1.65s linear both;
+ animation-delay:var(--delay,0ms)
+}
+@keyframes floatUp{
+ from{transform:translate3d(-50%,clamp(4%,calc(50% - 46px),40%),0)}
+ to{transform:translate3d(calc(-50% + var(--drift)),-50%,0)}
+}
+@keyframes dissolve{0%,100%{opacity:0}12%,58%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .player .flights .flight{animation-name:dissolve;animation-duration:1s;transform:translate3d(-50%,-18%,0)}
+}

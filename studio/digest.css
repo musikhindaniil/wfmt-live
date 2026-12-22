@@ -1,0 +1,37 @@
+:root[data-skin=digest]{
+ --paper:#090c48;--ink:#fff;--muted:#c7c8f9;--line:#7772d95c;--edge:#9089e5;--soft:#202064;--hover:#333080;--action:#eee5ff;--inverse:#171146;--action-hover:#dfcbff;--player:#100d51;--shadow:#08022b66;--scrim:#08062c9c;
+ --sky:radial-gradient(ellipse at 42% 94%,#c194ff 0%,#8050e9 29%,transparent 67%),radial-gradient(ellipse at 0 40%,#293da1,transparent 62%),linear-gradient(145deg,#172369,#110b35 78%);
+ --pane:linear-gradient(145deg,#171969ef,#060a43 62%,#15105a);
+ --rim:inset 0 0 36px #8a64ff42,inset 0 1px 2px #ded2ff7a,0 5px 28px #28168530;
+ color-scheme:dark;background:#100c3c;
+}
+:root[data-skin=digest][data-theme=light]{
+ color-scheme:light;--paper:#faf9ff;--ink:#17154b;--muted:#514d83;--line:#7263ba40;--soft:#ebe6ff;--hover:#dcd5ff;--action:#37278b;--inverse:white;--action-hover:#533fae;--player:#e2dcff;--edge:#8273c2;--sky:radial-gradient(ellipse at 50% 100%,#b59aff,transparent 74%),linear-gradient(122deg,#d7deff,#f7edff);--pane:linear-gradient(150deg,#fff,#eeeaff);--rim:inset 0 0 32px #cbbaff66,0 4px 28px #4832a21a
+}
+[data-skin=digest] body{background:var(--stars),var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink)}
+[data-skin=digest] header,[data-skin=digest] main{background:transparent;color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(aside,dialog,#invite,.studio section,#emojis,#messagePicker){background:var(--pane);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--rim)}
+[data-skin=digest] :is(.composer,.composer form,.composer input,footer),[data-skin=digest] .meta .count{background:transparent}
+[data-skin=digest] .quiz label,[data-skin=digest] .studio :is(input,select,button,textarea,.tag,nav){background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(.studio small,.logo span,.studio .logo span,.studio label){color:var(--muted)}
+[data-skin=digest] :is(.studio article,.studio header){border-color:var(--line)}
+[data-skin=digest] .studio .live{background:#b2214c;color:white}
+[data-skin=digest] :is(.studio .primary,button.primary){background:var(--action);color:var(--inverse)}
+[data-skin=digest] .studio .award,[data-skin=digest] .studio .yes{background:#d5c5ff;color:#201559}
+[data-skin=digest] .studio .no{background:#ffd3e6;color:#671a38}
+[data-skin=digest] .avatar{background:linear-gradient(140deg,#aa7eff,#4535c4);color:white}
+[data-skin=digest] .quiz label:has(:checked){background:var(--hover);border-color:var(--action)}
+[data-skin=digest] .meta{margin-top:18px;background:transparent;box-shadow:none}
+[data-skin=digest] .meta .count{padding-inline:0;border:0;box-shadow:none}
+[data-skin=digest]:not([data-theme=light]) .meta{color:white;text-shadow:0 1px 4px #10063599}
+[data-skin=digest]:not([data-theme=light]) .meta svg{filter:drop-shadow(0 1px 2px #10063588)}
+[data-skin=digest] :is(.player,.studio .screen){background:var(--stars),radial-gradient(ellipse at 2% 108%,#7541dd,transparent 66%),linear-gradient(115deg,#1b1992,#0d0843 78%);box-shadow:inset 0 0 48px #784befb0,inset 0 0 6px #d3adff,0 0 24px #c49bff55;color:white;border-radius:22px}
+[data-skin=digest] .player{--controls-shade:6 4 44}
+[data-skin=digest] .player .center{background:transparent;color:white}
+[data-skin=digest] .player:has(.agenda){display:flex;align-items:center}
+[data-skin=digest] #screen:has(.agenda){text-align:left;width:100%;padding:0 0 0 8%}
+.agenda{font-size:clamp(12px,1.57vw,26px);line-height:1.28;border-left:3px solid #9454f77a;padding:0 0 0 1.1em}
+.agenda b{font-size:2.45em;line-height:1.04;letter-spacing:-.035em;display:block;margin-bottom:.6em}
+.agenda span{display:block;position:relative;margin-top:.48em}
+.agenda span:before{content:'';position:absolute;left:-1.48em;top:.35em;width:.62em;height:.62em;border-radius:50%;background:#cc93ff;box-shadow:0 0 15px #9753ff}
+@media(max-width:760px){.agenda{font-size:clamp(11px,2.6vw,17px)}.agenda b{font-size:1.75em;margin-bottom:.2em}.agenda span{margin-top:.18em}.agenda span:last-child{display:none}[data-skin=digest] #sheet{border-radius:20px 20px 0 0}}

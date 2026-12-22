@@ -1,0 +1,44 @@
+/* WFMT Live v5 */
+:root {
+  --panel-radius: 15px;
+  --control-radius: 9px;
+  --gap: 12px;
+  --chat-width: clamp(280px, 22vw, 330px);
+  --motion: 170ms;
+  --flight-duration: 2.45s;
+  --reaction-size: 44px;
+}
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --muted: #474b52;
+  --line: #dedfe1;
+  --soft: #f5f6f8;
+  --hover: #e6e9ed;
+  --action: #212224;
+  --inverse: #ffffff;
+  --action-hover: #414348;
+  --player: #eef0f2;
+  --grid: #d1d3d6;
+  --edge: #858990;
+  --shadow: #10152022;
+  --scrim: #17181a55;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #151619;
+  --ink: #f3f4f6;
+  --muted: #c1c6ce;
+  --line: #383c44;
+  --soft: #1d1f24;
+  --hover: #343942;
+  --action: #f1f3f6;
+  --inverse: #151619;
+  --action-hover: #d4d7df;
+  --player: #23262d;
+  --grid: #393d46;
+  --edge: #818994;
+  --shadow: #00000066;
+  --scrim: #00000099;
+}

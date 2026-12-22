@@ -1,0 +1,16 @@
+/* One optical size across the host and the embedded room. The wordmark is artwork. */
+:root{--icon-size:20px;--icon-stroke:1.75px}
+:root svg:not(.brand svg,.logo svg){
+ width:var(--icon-size)!important;height:var(--icon-size)!important;
+ flex:none;vertical-align:middle;fill:none;stroke:currentColor;
+ stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round
+}
+:root svg:not(.brand svg,.logo svg) :is(path,line,circle,rect,polyline){
+ vector-effect:non-scaling-stroke;stroke-width:var(--icon-stroke)
+}
+#full:is(:hover,:focus-visible) svg,.expanded #full:hover svg,#reactionTrigger:hover svg{transform:none}
+.bar button,.composer button{min-width:35px;min-height:35px}
+#adjust button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.selectWrap{display:inline-grid;position:relative;align-items:center;max-width:100%}
+.selectWrap>svg{position:absolute;right:9px;pointer-events:none}
+#siteNav .selectWrap select,.selectWrap select{appearance:none;padding-inline-end:34px}

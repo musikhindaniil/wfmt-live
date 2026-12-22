@@ -1,0 +1,1619 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WFMT Live</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;background:#f5f6f8;color:#18191d}header,.row,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:16px 4%;background:white;border-bottom:1px solid #dedfe1}b.logo{font-size:21px;letter-spacing:-.8px;margin-right:auto}.logo span,small{font-weight:400;color:#626974}main{max-width:1100px;margin:26px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}section{background:white;padding:20px;border-radius:16px;border:1px solid #dedfe1;margin-bottom:14px;min-width:0;overflow-wrap:anywhere}main>div{min-width:0}button,input,select,textarea{font:inherit;border:1px solid #d8dbe0;border-radius:9px;padding:9px 12px;background:white;color:inherit;max-width:100%}input:not([type=checkbox]),textarea{width:100%}button,select{cursor:pointer}button:hover{background:#eef0f4}button:disabled{opacity:.45;cursor:default}.primary{background:#212224;color:white}.primary:hover{background:#414348}.live{background:#b72235;color:white;border:0}h2{font-size:19px;margin:0 0 12px}h3{margin:8px 0}nav{padding:9px 4%;background:#fff1d5;font-size:13px}label{display:block;margin:10px 0}article{padding:12px 0;border-top:1px solid #eee}article .row{margin-top:6px}strong{margin-right:auto}.screen,video{width:100%;aspect-ratio:16/9;background:#18191d;color:white;border-radius:11px;display:grid;place-items:center}summary{cursor:pointer;font-weight:600;padding:8px 0}.award{background:#fff3cf;border-radius:10px;padding:14px;margin:10px 0}.avatar{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#ecedf4}.tag{padding:5px 10px;background:#edf0f4;border-radius:8px;font-size:13px}.yes{color:#14764c;background:#e6f5ec}.no{color:#9e303d;background:#fff1f1}#error:not(:empty){position:sticky;top:0;padding:10px 4%;background:#ffe6e6;color:#851d22;z-index:2}p{margin:8px 0}details{margin-top:12px}form button{margin-top:8px}@media(max-width:800px){main{display:block;margin:14px auto}section{padding:15px}header{gap:8px}}
+:root{--stars:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDg4Ij48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAyNCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMjg5IiBjeT0iODQiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNTQ2IiBjeT0iMTc4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iNDYiIGN5PSIzMDYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzAzIiBjeT0iNDY4IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNTYwIiBjeT0iMTg1IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjYwIiBjeT0iNDE1IiByPSIxLjYiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTcgMjAwKSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI1NzQiIGN5PSIxOSIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9Ijc0IiBjeT0iMzUxIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjMzMSIgY3k9IjIzOCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjU4OCIgY3k9IjE1OSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSI4OCIgY3k9IjExNCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjM0NSIgY3k9IjEwMyIgcj0iMS4xNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMiAxMjYpIHNjYWxlKDEpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNjIiIGN4PSIxMDIiIGN5PSIxODMiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzU5IiBjeT0iMjc0IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNjE2IiBjeT0iMzk5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjExNiIgY3k9Ijc5IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMzczIiBjeT0iMjcyIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjYzMCIgY3k9IjIwIiByPSIwLjciLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMjgxKSBzY2FsZSgwLjU1KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzg3IiBjeT0iOTciIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NDQiIGN5PSI0MjYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTQ0IiBjeT0iMzEwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDAxIiBjeT0iMjI4IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY1OCIgY3k9IjE4MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE1OCIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNSAxODYpIHNjYWxlKDAuODUpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NzIiIGN5PSIyNDAiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTcyIiBjeT0iMzI4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDI5IiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY4NiIgY3k9IjEyNyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE4NiIgY3k9IjMxNyIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NDMiIGN5PSI2MiIgcj0iMS42Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDMyMCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMjAwIiBjeT0iMTMzIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDU3IiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjcxNCIgY3k9IjM0MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjIxNCIgY3k9IjI1NSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NzEiIGN5PSIyMDQiIHI9IjAuNyIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI3MjgiIGN5PSIxODciIHI9IjEuMTUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjggMjA0KSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzYiIGN4PSI0ODUiIGN5PSIyNTUiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNzQyIiBjeT0iMzQwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjQyIiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjQ5OSIgY3k9IjEzMyIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9Ijc1NiIgY3k9IjMyMCIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIyNTYiIGN5PSI2MiIgcj0iMC43Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEzIDMxNykgc2NhbGUoMSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjEzIiBjeT0iMTI3IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjcwIiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjUyNyIgY3k9IjMyOCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjI3IiBjeT0iMjQwIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjI4NCIgY3k9IjE4NiIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU0MSIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxIDE4MCkgc2NhbGUoMC41NSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjI5OCIgY3k9IjIyOCIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI1NTUiIGN5PSIzMTAiIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI1NSIgY3k9IjQyNiIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIzMTIiIGN5PSI5NyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU2OSIgY3k9IjI4MSIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI2OSIgY3k9IjIwIiByPSIxLjYiLz48L3N2Zz4=")}
+:root[data-skin=digest]{
+ --paper:#090c48;--ink:#fff;--muted:#c7c8f9;--line:#7772d95c;--edge:#9089e5;--soft:#202064;--hover:#333080;--action:#eee5ff;--inverse:#171146;--action-hover:#dfcbff;--player:#100d51;--shadow:#08022b66;--scrim:#08062c9c;
+ --sky:radial-gradient(ellipse at 42% 94%,#c194ff 0%,#8050e9 29%,transparent 67%),radial-gradient(ellipse at 0 40%,#293da1,transparent 62%),linear-gradient(145deg,#172369,#110b35 78%);
+ --pane:linear-gradient(145deg,#171969ef,#060a43 62%,#15105a);
+ --rim:inset 0 0 36px #8a64ff42,inset 0 1px 2px #ded2ff7a,0 5px 28px #28168530;
+ color-scheme:dark;background:#100c3c;
+}
+:root[data-skin=digest][data-theme=light]{
+ color-scheme:light;--paper:#faf9ff;--ink:#17154b;--muted:#514d83;--line:#7263ba40;--soft:#ebe6ff;--hover:#dcd5ff;--action:#37278b;--inverse:white;--action-hover:#533fae;--player:#e2dcff;--edge:#8273c2;--sky:radial-gradient(ellipse at 50% 100%,#b59aff,transparent 74%),linear-gradient(122deg,#d7deff,#f7edff);--pane:linear-gradient(150deg,#fff,#eeeaff);--rim:inset 0 0 32px #cbbaff66,0 4px 28px #4832a21a
+}
+[data-skin=digest] body{background:var(--stars),var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink)}
+[data-skin=digest] header,[data-skin=digest] main{background:transparent;color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(aside,dialog,#invite,.studio section,#emojis,#messagePicker){background:var(--pane);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--rim)}
+[data-skin=digest] :is(.composer,.composer form,.composer input,footer),[data-skin=digest] .meta .count{background:transparent}
+[data-skin=digest] .quiz label,[data-skin=digest] .studio :is(input,select,button,textarea,.tag,nav){background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(.studio small,.logo span,.studio .logo span,.studio label){color:var(--muted)}
+[data-skin=digest] :is(.studio article,.studio header){border-color:var(--line)}
+[data-skin=digest] .studio .live{background:#b2214c;color:white}
+[data-skin=digest] :is(.studio .primary,button.primary){background:var(--action);color:var(--inverse)}
+[data-skin=digest] .studio .award,[data-skin=digest] .studio .yes{background:#d5c5ff;color:#201559}
+[data-skin=digest] .studio .no{background:#ffd3e6;color:#671a38}
+[data-skin=digest] .avatar{background:linear-gradient(140deg,#aa7eff,#4535c4);color:white}
+[data-skin=digest] .quiz label:has(:checked){background:var(--hover);border-color:var(--action)}
+[data-skin=digest] .meta{margin-top:18px;background:transparent;box-shadow:none}
+[data-skin=digest] .meta .count{padding-inline:0;border:0;box-shadow:none}
+[data-skin=digest]:not([data-theme=light]) .meta{color:white;text-shadow:0 1px 4px #10063599}
+[data-skin=digest]:not([data-theme=light]) .meta svg{filter:drop-shadow(0 1px 2px #10063588)}
+[data-skin=digest] :is(.player,.studio .screen){background:var(--stars),radial-gradient(ellipse at 2% 108%,#7541dd,transparent 66%),linear-gradient(115deg,#1b1992,#0d0843 78%);box-shadow:inset 0 0 48px #784befb0,inset 0 0 6px #d3adff,0 0 24px #c49bff55;color:white;border-radius:22px}
+[data-skin=digest] .player{--controls-shade:6 4 44}
+[data-skin=digest] .player .center{background:transparent;color:white}
+[data-skin=digest] .player:has(.agenda){display:flex;align-items:center}
+[data-skin=digest] #screen:has(.agenda){text-align:left;width:100%;padding:0 0 0 8%}
+.agenda{font-size:clamp(12px,1.57vw,26px);line-height:1.28;border-left:3px solid #9454f77a;padding:0 0 0 1.1em}
+.agenda b{font-size:2.45em;line-height:1.04;letter-spacing:-.035em;display:block;margin-bottom:.6em}
+.agenda span{display:block;position:relative;margin-top:.48em}
+.agenda span:before{content:'';position:absolute;left:-1.48em;top:.35em;width:.62em;height:.62em;border-radius:50%;background:#cc93ff;box-shadow:0 0 15px #9753ff}
+@media(max-width:760px){.agenda{font-size:clamp(11px,2.6vw,17px)}.agenda b{font-size:1.75em;margin-bottom:.2em}.agenda span{margin-top:.18em}.agenda span:last-child{display:none}[data-skin=digest] #sheet{border-radius:20px 20px 0 0}}
+[hidden]{display:none!important}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{white-space:normal;text-align:left;font-size:14px;padding:8px}
+.choices button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+.choices span{display:grid;place-items:center;color:white;font-size:25px;height:76px;border-radius:7px;margin-bottom:7px;text-shadow:0 1px 6px #1118}
+#look{padding:0;width:min(98vw,1660px);max-width:98vw;max-height:96dvh;border:0;border-radius:18px}
+#look::backdrop{background:#070523bb}
+#look header{padding:12px 18px}
+#sample{display:block;width:100%;height:calc(94dvh - 114px);border:0;background:#151619}
+#look button{white-space:normal}
+@media(max-width:550px){#sample{height:calc(94dvh - 160px)}}
+#siteNav{padding:8px 3%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper,#fff);border-bottom:1px solid var(--line,#dedfe1)}
+#siteNav>strong{font-size:14px}
+#siteNav button,#demo button,#demo select{font-size:14px;padding:6px 10px}
+#demo{padding:0;background:transparent;gap:8px}
+#demo label{margin:0}
+#roomFrame{border:0;width:100%;flex:1;min-height:0;background:var(--paper,#151619)}
+body.watching{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+#clock{font-variant-numeric:tabular-nums}
+@media(max-width:760px){#siteNav{gap:6px}#siteNav>strong{display:none}#demo{flex:1}#demo label{font-size:0}#demo select{max-width:155px}#demo button{font-size:12px}}
+#siteNav a{color:inherit;font-weight:600}
+#logoutForm button{margin:0}
+#panel article .avatar{display:inline-grid;vertical-align:middle;width:26px;height:26px;font-size:13px;margin-right:4px}
+.avatar{object-fit:cover}
+#siteNav{color:var(--ink,#18191d)}
+#clock{background:var(--soft,#f1f2f5);color:var(--ink,#191c22);border-radius:6px;padding:2px 7px}
+#composer input[type=number]{max-width:110px}
+#quizTools article p{overflow-wrap:anywhere}
+@media(max-width:480px){#siteNav button,#demo button{padding:6px 8px}#demo select{max-width:125px}}
+#siteNav{position:relative;z-index:12;flex-wrap:nowrap;gap:12px;padding:12px 3.5%;border-color:var(--line,#e3e4ea)}
+#siteNav .brand{display:flex;align-items:center;gap:7px;font-size:21px;font-weight:730;letter-spacing:-.8px}
+.brand span{font-weight:400;opacity:.72}
+#siteNav button{white-space:nowrap}
+#siteNav #lightSwitch,#siteNav #profileButton{display:grid;place-items:center;border:0;border-radius:50%;padding:0;width:38px;height:38px}
+#siteNav #lightSwitch{background:transparent}
+#siteNav #lightSwitch:hover{background:var(--hover,#eee)}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+#account{position:relative}
+#siteNav #profileButton{overflow:hidden;position:relative;font:600 17px/1 system-ui;background:linear-gradient(145deg,#a47aff,#5032bd);color:white;box-shadow:0 0 0 1px #8883}
+#profileButton[aria-expanded=true]{outline:2px solid currentColor;outline-offset:3px}
+#userPhoto{border-radius:inherit;object-fit:cover;position:absolute;inset:0;width:100%;height:100%}
+#profileMenu{position:absolute;top:calc(100% + 10px);right:0;z-index:30;width:max-content;min-width:202px;max-width:min(295px,91vw);padding:15px 16px 9px;border-radius:16px;background:var(--paper,#fff);color:var(--ink,#171821);border:1px solid var(--line,#e6e6ed);box-shadow:0 12px 38px #09062326;text-align:right;overflow-wrap:anywhere}
+#fullName,#myRole{display:block;margin:0}
+#myRole{font-size:13px}
+#logoutForm,#demo{margin-top:10px;border-top:1px solid var(--line,#8884);padding-top:7px}
+#profileMenu #logoutForm button{border:none;background:transparent;padding:6px 0;color:inherit;font-weight:550}
+#profileMenu #logoutForm button:hover{text-decoration:underline}
+#profileMenu #demo{justify-content:flex-end;display:grid;justify-items:end;gap:6px;background:transparent}
+#profileMenu #demo label{font-size:0}
+#profileMenu #demo select{font-size:14px;max-width:100%}
+#profileMenu #demo button{font-size:12px}
+#loginScreen{margin:15vh auto 0;width:min(90vw,420px);padding:30px;text-align:center;box-shadow:0 14px 55px #1516350a}
+#loginLink{display:block;background:var(--action,#171821);color:var(--inverse,#fff);padding:12px;text-decoration:none;border-radius:12px;font-weight:600}
+#verify{width:min(420px,92vw);padding:22px;border-radius:18px;border:1px solid var(--line,#dedfe1);overflow-wrap:anywhere}
+#verify .row{justify-content:flex-end;margin-top:22px}
+#verify::backdrop{background:#0b0a2655}
+#people strong{min-width:95px;flex:1;overflow-wrap:anywhere}
+#roleStatus:not(:empty),#draftStatus:not(:empty){padding:10px 12px;background:var(--soft,#f0f3fa);border-radius:10px;margin-top:10px}
+/* Shared palette for the studio, viewer header and dialogs. */
+:root[data-skin=standard][data-theme=dark]{
+ color-scheme:dark;--paper:#1c1d21;--ink:#f4f4f7;--line:#393b42;--hover:#34363e;
+ --soft:#292a31;--muted:#bfc0cb;--action:#f2f2f6;--inverse:#18191d
+}
+[data-skin=standard][data-theme=dark] body{background:#141518;color:var(--ink)}
+[data-skin=standard][data-theme=dark] :is(header,section,dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
+[data-skin=standard][data-theme=dark] :is(button,input,select,textarea,.tag){background:var(--soft);color:var(--ink);border-color:#474953}
+[data-skin=standard][data-theme=dark] :is(button,select):enabled:hover{background:var(--hover)}
+[data-skin=standard][data-theme=dark] button.primary{background:var(--action);color:var(--inverse)}
+[data-skin=standard][data-theme=dark] button.primary:enabled:hover{background:#dcdde6}
+[data-skin=standard][data-theme=dark] button.live{background:#b72235;color:white}
+[data-skin=standard][data-theme=dark] button.live:enabled:hover{background:#ce3045}
+[data-skin=standard][data-theme=dark] :is(small,.logo span){color:var(--muted)}
+[data-skin=standard][data-theme=dark] article{border-color:var(--line)}
+[data-skin=standard][data-theme=dark] .screen{background:#101114}
+[data-skin=standard][data-theme=dark] .award{background:#403524;color:#ffe7ab}
+[data-skin=standard][data-theme=dark] .yes{background:#183b31;color:#9fefc9}
+[data-skin=standard][data-theme=dark] .no{background:#48282e;color:#ffb9c3}
+@media(max-width:500px){#siteNav{gap:7px;padding:9px 3%}#siteNav .brand{font-size:17px;gap:5px}#siteNav .brand span{display:none}#siteNav #navViewer{font-size:12px;padding-inline:6px}}
+
+#people{scroll-margin-top:24px}
+#siteNav #profileMenu #logoutForm button{width:100%;text-align:right}
+body.watching.immersive #siteNav{display:none}
+body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100dvh;z-index:20}
+#verify{background:var(--paper,#fff);color:var(--ink,#18191d)}
+#verify #reject{color:var(--ink,#18191d);background:var(--soft,#f3f4f6)}
+#verify #approve{color:var(--inverse,#fff);background:var(--action,#212224)}
+#people .selectWrap select{appearance:none;padding:8px 34px 8px 13px;line-height:1.4}
+#siteNav button svg{display:block;flex:none}
+#desk span.avatar{background:linear-gradient(145deg,#a47aff,#5032bd);color:white;font-weight:600;line-height:1}
+/* A landscape viewport inside a portrait phone, including browsers without orientation lock. */
+@media (orientation:portrait){
+ body.watching.immersive.phonePlayer #roomFrame{
+  inset:0 auto auto 0;width:100dvh;height:100dvw;
+  transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)
+ }
+}
+#studioChat{display:flex;flex-direction:column;gap:10px;padding:16px;min-width:0}
+#studioChat h2{margin:0 auto 0 0}
+#studioChat button{font-size:13px;padding:7px 10px}
+#chatChannels{display:flex;gap:4px;border-radius:12px;padding:4px;background:var(--soft,#eef0f3)}
+#chatChannels button{flex:1;background:transparent;border:0}
+#chatChannels button[aria-pressed=true]{background:var(--action,#22242a);color:var(--inverse,#fff)}
+#chatDescription{line-height:1.3}
+#chatFrame{border:0;display:block;border-radius:12px;width:100%;height:clamp(406px,60dvh,700px)}
+#studioLink{font-size:14px;text-decoration:none}
+@media(min-width:1200px){
+ #desk main{max-width:1760px;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(335px,.88fr)}
+ #studioChat{grid-column:3;grid-row:1;position:sticky;top:14px}
+ #quizColumn{grid-column:2;grid-row:1}
+ #chatFrame{height:clamp(365px,calc(100dvh - 220px),800px)}
+}
+@media(min-width:801px) and (max-width:1199px){
+ #desk main{grid-template-columns:minmax(0,1.12fr) minmax(315px,1fr)}
+ #desk main>div:first-child{display:contents}
+ #player{grid-area:1/1}
+ #studioChat{grid-column:2;grid-row:1/5;position:sticky;top:10px}
+ #quizColumn{grid-column:1;grid-row:2}
+ #appearance{grid-column:1;grid-row:3}
+ #desk main>div:first-child>section:last-child{grid-column:1;grid-row:4}
+}
+@media(max-width:800px){
+ #desk main{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ #desk main>div:first-child{display:contents}
+ #player{order:-3}
+ #studioChat{order:-2}
+ #quizColumn{order:-1}
+}
+#deskNav{position:sticky;top:0;z-index:5;padding:12px 4%;border-bottom:1px solid var(--line,#ddd);background:var(--paper,#fff);gap:6px}
+#deskNav #liveRound{margin-left:auto}
+#deskNav button,#library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
+#deskNav button[aria-pressed=true],#answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}
+#deskNav button[aria-pressed=true]:hover,#answerFilters button[aria-pressed=true]:hover{background:var(--action-hover);color:var(--inverse)}
+#desk main{grid-template-columns:minmax(0,1fr) minmax(306px,27%);max-width:1680px;padding:0 3%;margin:18px auto}
+#desk main>#broadcast{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);column-gap:16px;align-items:start}
+#desk #player{grid-area:1/1}
+#desk #appearance{grid-area:1/2}
+
+#desk #studioChat{grid-area:1/2;top:82px}
+#desk #chatFrame{height:clamp(325px,calc(100dvh - 380px),810px)}
+#desk #quizColumn{display:block;grid-area:1/1;scroll-margin-top:145px}
+#desk #allWinners{grid-area:1/1}
+#library .quizLine{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+#library .quizLine>div:first-child{flex:1;min-width:min(100%,200px);overflow-wrap:anywhere}
+#library .quizLine small{display:block;margin-top:4px}
+#library h2{margin:0}
+#library .quizLine .row{gap:6px}
+#backQuizzes{margin:0 0 14px}
+#gradingHint{font-size:14px;color:var(--muted)}
+#opts .row{margin:8px 0}
+#opts label{display:flex;gap:6px;align-items:center}
+#library h3,#prizes h3{margin:17px 0 7px}
+#library #newQuiz{padding:10px}
+#workspaceQuiz,#quizColumn{min-width:0}
+#workspaceQuiz h2{margin:5px 0 14px}
+#workspaceQuiz small,#library small{font-size:13px}
+.stats{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-bottom:10px}
+.drawTools{justify-content:space-between;margin-top:12px}
+#panel #drawCount{width:76px;padding:6px}
+.optionPreview{padding:9px 12px;background:var(--soft);border-radius:9px}
+.prize>div{flex:1;min-width:140px}
+#allWinners input,#panel #answerQuery{flex:1;min-width:130px}
+.answersTitle{margin:18px 0 12px;justify-content:space-between}
+#panel #answerQuery{max-width:265px;font-size:14px}
+#answerFilters{gap:5px;margin-bottom:14px}
+#answerFilters button{font-size:12px;padding:6px 9px}
+#answerRows .tag{margin-left:auto}
+#answerRows article p{margin:6px 0 8px}
+#panel article .avatar{flex:none;margin:0}
+#desk #panel article .row{margin:0}
+#desk #panel button,#desk #allWinners button{font-size:13px;padding:7px 10px}
+#desk #panel article,#winnerRows article{border-color:var(--line,#ddd)}
+#workspaceQuiz{scroll-margin:90px}
+@media(max-width:1150px){
+ #desk main>#broadcast{display:block}
+ #desk #quizColumn{grid-template-columns:minmax(0,1fr)}
+
+}
+@media(max-width:800px){
+ #desk main{display:flex;flex-direction:column;gap:12px}
+ #desk #studioChat{order:2;position:static}
+ #workspaceQuiz{scroll-margin:165px}
+ #deskNav{gap:4px;padding:10px}
+ #deskNav button{font-size:13px;padding:7px 9px}
+ #deskNav #liveRound{width:100%;margin:4px 0 0}
+ #desk main>#broadcast{display:block}
+ #desk #quizColumn{display:block}
+ #library{margin-bottom:12px}
+ #desk #chatFrame{height:420px}
+}
+
+#desk :is(#workspaceQuiz,#allWinners,#liveRound){overflow-wrap:anywhere}
+#desk #liveRound button{max-width:100%;white-space:normal}
+#desk #clock{font-variant-numeric:tabular-nums}
+#desk :is(#quizColumn,#allWinners) :is(button,input,select){scroll-margin-top:155px}
+#library .quizItem small{line-height:1.35}
+@media(max-height:520px){
+ #deskNav{position:static}
+ #library,#desk #studioChat{top:10px}
+}
+
+#desk #audience{grid-area:1/1;min-width:0}
+#audience h2{margin:0}
+#audienceTools,#peoplePager{margin-top:16px}
+#audienceTools input{flex:1;min-width:170px}
+#audienceTools :is(button,input,select),#peoplePager button{font-size:14px}
+#peoplePager{margin-bottom:12px}
+#peopleRange{margin-right:auto}
+#people .avatar{flex:none}
+#quizMode{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+#quizMode button{grid-area:1/2/3/3}
+#quizMode small{grid-column:1}
+@media(max-width:650px){
+ #deskNav button{font-size:12px;padding:7px 6px}
+ #audienceTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #audienceTools input{grid-column:1/-1;width:100%}
+ #audienceTools :is(select,.selectWrap){width:100%;min-width:0;font-size:13px}
+ #quizMode{display:block}
+ #quizMode small{display:block;margin:6px 0}
+}
+
+#player{scroll-margin-top:110px}
+.streamActions{justify-content:space-between;margin-top:16px}
+.streamActions [data-action=mode]{margin-left:auto}
+.afterShow{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+#modeHint:not(:empty){display:block;margin-top:8px}
+#deskNav #liveRound:empty{display:none}
+/* One optical size across the host and the embedded room. The wordmark is artwork. */
+:root{--icon-size:20px;--icon-stroke:1.75px}
+:root svg:not(.brand svg,.logo svg){
+ width:var(--icon-size)!important;height:var(--icon-size)!important;
+ flex:none;vertical-align:middle;fill:none;stroke:currentColor;
+ stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round
+}
+:root svg:not(.brand svg,.logo svg) :is(path,line,circle,rect,polyline){
+ vector-effect:non-scaling-stroke;stroke-width:var(--icon-stroke)
+}
+#full:is(:hover,:focus-visible) svg,.expanded #full:hover svg,#reactionTrigger:hover svg{transform:none}
+.bar button,.composer button{min-width:35px;min-height:35px}
+#adjust button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.selectWrap{display:inline-grid;position:relative;align-items:center;max-width:100%}
+.selectWrap>svg{position:absolute;right:9px;pointer-events:none}
+#siteNav .selectWrap select,.selectWrap select{appearance:none;padding-inline-end:34px}
+/* Shared interaction states for the desk, room and both preview frames. */
+:root{
+ --focus-ring:#134dbe;--inactive-bg:#e6e9ef;--inactive-ink:#495362;
+ --pressed-bg:#cdd6e4;--button-edge:#737d8e;--action-down:#101217
+}
+:root[data-theme=dark]{
+ --focus-ring:#a7cfff;--inactive-bg:#313641;--inactive-ink:#c5ccda;
+ --pressed-bg:#474f5e;--button-edge:#8993a6;--action-down:#b9c4d7
+}
+:root[data-skin=digest][data-theme=dark]{
+ --focus-ring:#d8c7ff;--inactive-bg:#333469;--inactive-ink:#d0d0ef;
+ --pressed-bg:#494591;--button-edge:#9994da;--action-down:#c3a9fd
+}
+:root[data-skin=digest][data-theme=light]{
+ --focus-ring:#5021ae;--inactive-bg:#e4dff4;--inactive-ink:#51496d;
+ --pressed-bg:#cbbcf8;--button-edge:#7869a1;--action-down:#271663
+}
+:root[data-skin=standard][data-theme=light] body.studio{
+ --paper:#fff;--ink:#17191c;--muted:#474b52;--soft:#eef0f4;--hover:#dee4ec;
+ --action:#212224;--inverse:#fff;--action-hover:#414348
+}
+:root[data-skin=standard][data-theme=dark] body.studio{--action-hover:#d4d7df}
+:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)){
+ color:var(--ink);background:var(--soft);border-color:var(--button-edge)
+}
+:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)):enabled:hover{
+ color:var(--ink);background:var(--hover)
+}
+:root #chatChannels button[aria-pressed=false]{color:var(--ink);background:transparent}
+:root #chatChannels button[aria-pressed=false]:hover{color:var(--ink);background:var(--hover)}
+:root #chatChannels button[aria-pressed=true],
+:root #chatChannels button[aria-pressed=true]:hover{
+ color:var(--inverse);background:var(--action);font-weight:650
+}
+:root #chatChannels button[aria-pressed=true]:hover{background:var(--action-hover)}
+:root #siteNav #lightSwitch{color:var(--ink);background:transparent}
+:root #siteNav #lightSwitch:hover{color:var(--ink);background:var(--hover)}
+:root #profileButton:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+:root #siteNav #logoutForm button{color:var(--ink);background:transparent}
+:root .studio button.live{color:white;background:#b22143}
+:root .studio button.live:enabled:hover{color:white;background:#931a37}
+:root .studio button.live:enabled:active{background:#70132d}
+:root button.primary:enabled,:root #loginLink,:root #verify #approve{background:var(--action);color:var(--inverse)}
+:root button.primary:enabled:hover,:root #loginLink:hover,:root #verify #approve:hover{background:var(--action-hover);color:var(--inverse)}
+:root button.primary:enabled:active,:root #loginLink:active,:root #verify #approve:active{background:var(--action-down);color:var(--inverse)}
+:root #verify #reject:hover{background:var(--hover);color:var(--ink)}
+:root .studio button[data-action=removeDraft]{color:#a41b36;background:#fff1f3;border-color:#b74760}
+:root .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#a41b36}
+:root[data-theme=dark] .studio button[data-action=removeDraft]{color:#ffc6d1;background:#542233}
+:root[data-theme=dark] .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#aa2442}
+:root .studio .choices button[aria-pressed=true]{outline-color:var(--ink)}
+:root .studio #pauseRoom[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+:root #quizDock .answerRow{border-color:var(--button-edge)}
+:root #quizDock .answerRow span{border-color:var(--button-edge)}
+:root #quizDock .answerRow:enabled:hover{background:var(--hover);color:var(--ink);border-color:var(--ink)}
+:root #quizDock .answerRow[aria-pressed=true]{background:var(--hover);color:var(--ink);border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+:root .likes button[aria-pressed=true],:root #messagePicker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+:root .likes button:hover,:root .tabs button:hover,:root .msg button:hover{color:var(--ink);background:var(--hover)}
+:root .bar button[aria-pressed=true],:root .bar button[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+:root .bar button:enabled:hover{color:var(--ink);background:var(--hover)}
+:root .player .bar #reactionTrigger:is(:hover,[aria-expanded=true]){color:var(--ink);background:var(--hover)}
+:root button:enabled:active,:root #loginLink:active,:root summary:active{
+ box-shadow:inset 0 0 0 2px currentColor;filter:brightness(.91)
+}
+:root #chatChannels button:enabled:active,:root #quizDock .answerRow:enabled:active{
+ background:var(--pressed-bg);color:var(--ink)
+}
+:root :is(button,summary,select,#studioLink,#loginLink):focus-visible{
+ outline:3px solid var(--focus-ring)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--paper)
+}
+:root .bar button:focus-visible{outline-color:currentColor!important}
+:root :is(#chatTop,#chatBottom,.tabs button,#emojis button,#messagePicker button):focus-visible{outline-offset:-3px}
+:root button:disabled,:root select:disabled{
+ background:var(--inactive-bg)!important;color:var(--inactive-ink)!important;
+ border-color:transparent!important;opacity:1!important;cursor:not-allowed;
+ box-shadow:none!important;filter:none
+}
+:root .player .bar button:disabled{
+ background:transparent!important;color:var(--muted)!important;opacity:.8!important
+}
+:root button[aria-busy=true]{cursor:progress;background:var(--soft)!important;color:var(--ink)!important}
+:root button[aria-busy=true]::after{
+ content:"";display:inline-block;width:12px;height:12px;vertical-align:middle;margin-inline-start:6px;
+ border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:waiting .8s linear infinite
+}
+:root button.icon[aria-busy=true] svg{display:none}
+:root button.icon[aria-busy=true]::after{margin:0}
+@keyframes waiting{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){:root button[aria-busy=true]::after{animation:none}}
+@media(forced-colors:active){:root button[aria-pressed=true]{outline:2px solid Highlight}}
+:root #quizDock .answerRow[aria-pressed=true]:enabled:hover{background:var(--pressed-bg);color:var(--ink)}
+:root .player .bar button:enabled:active{box-shadow:inset 0 0 0 2px currentColor}
+:root #profileButton[aria-expanded=true]{outline-color:var(--ink)}
+:root #siteNav #profileButton{background:linear-gradient(145deg,#8053d2,#4626a1)}
+:root #studioLink:hover,:root summary:hover{text-decoration:underline;text-underline-offset:3px}
+:root .composer button:disabled:not([aria-busy=true]){background:transparent!important;color:var(--muted)!important}
+.studio :is(input,textarea)::placeholder{color:var(--muted,#555e6b);opacity:1}
+.studio :is(input,textarea,select):focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+:root .player:has(#roomVideo:not([hidden])) .bar{
+ --hover:#0006;
+ text-shadow:0 1px 3px #000
+}
+.player:has(#roomVideo:not([hidden])) .bar button svg{filter:drop-shadow(0 1px 2px #000b)}
+
+</style><body class="studio">
+<div id="siteNav" hidden>
+<strong class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg>WFMT <span>Live</span></strong>
+
+<button id="navViewer" hidden>К трансляции</button>
+<button id="navStudio" hidden>Студия</button>
+
+
+<button id="lightSwitch" aria-label="Сменить тему"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2a9 9 0 1 0 10.8 10.8Z"/></svg></button>
+<div id="account">
+<button id="profileButton" aria-label="Мой профиль" aria-controls="profileMenu" aria-expanded="false">
+<span id="profileInitial" aria-hidden="true"></span>
+<img id="userPhoto" alt="" referrerpolicy="no-referrer" hidden></button>
+<div id="profileMenu" hidden>
+<strong id="fullName"></strong><small id="myRole"></small>
+<nav id="demo" hidden></nav>
+<form id="logoutForm" action="/logout" method="post"><button type="submit">Выйти из системы</button></form>
+</div></div></div>
+<section id="loginScreen" hidden><h1>WFMT Live</h1><p id="loginHint"></p><a id="loginLink" href="/auth/lark" hidden>Войти через Lark</a><button id="resumeDemo" hidden>Вернуться в демо</button></section>
+
+<dialog id="verify"><h2 id="confirmText"></h2><div class="row"><button id="reject">Отмена</button><button id="approve" class="primary">Подтвердить</button></div></dialog>
+
+<div id="error" role="alert"></div>
+<iframe id="roomFrame" title="Трансляция и чат" sandbox="allow-scripts allow-forms" allow="autoplay; fullscreen" hidden></iframe>
+
+<div id="desk" hidden><header id="head"></header>
+<div id="deskNav" class="row" role="group" aria-label="Разделы студии">
+ <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button>
+ <div id="liveRound" class="row"></div>
+</div>
+<main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section></div>
+<section id="audience" hidden>
+ <div class="row"><h2>Зрители</h2><small id="audienceTotal"></small></div>
+ <div class="row" id="audienceTools">
+  <input type="search" id="personQuery" placeholder="Имя или фамилия" aria-label="Поиск зрителей">
+  <span class="selectWrap"><select id="presenceFilter" aria-label="Статус"><option value="">Все статусы</option><option value="online">В сети</option><option value="offline">Не в сети</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+  <span class="selectWrap"><select id="roleFilter" aria-label="Роль"><option value="">Все роли</option><option value="member">Зрители</option><option value="editor">Редакторы</option><option value="owner">Администраторы</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+  <span class="selectWrap"><select id="peopleOrder" aria-label="Сортировка"><option value="">Сначала в сети</option><option value="asc">Имя А → Я</option><option value="desc">Имя Я → А</option><option value="role">По роли</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+  <button id="resetPeople">Сбросить</button>
+ </div>
+ <div class="row" id="peoplePager"><small id="peopleRange" role="status"></small><button id="prevPeople">Назад</button><button id="nextPeople">Далее</button></div>
+ <div id="roleStatus" role="status"></div><div id="people"></div>
+</section>
+<section id="studioChat">
+ <div class="row"><h2 id="studioChatTitle">Чат эфира</h2><button id="pauseRoom" type="button">Пауза чата</button></div>
+ <div id="chatChannels"><button id="lobbyTab" type="button">Зрители</button><button id="teamTab" type="button">Команда</button></div>
+ <small id="chatDescription"></small>
+ <iframe id="chatFrame" title="Сообщения и ответы в студии" sandbox="allow-scripts allow-forms"></iframe>
+</section>
+<div id="quizColumn" hidden>
+<section id="quizMode"></section>
+<section id="library">
+ <div class="row"><h2>Квизы эфира</h2>
+ <button class="primary" id="newQuiz" aria-controls="composer" aria-expanded="false">Создать квиз</button></div>
+ <p id="firstQuiz" hidden>Создайте первый вопрос, укажите время на ответ и сохраните его. Запускать квиз можно позже.</p>
+ <details id="draftList" open hidden></details>
+ <div id="roundList"></div>
+</section>
+<div id="workspaceQuiz"><button type="button" id="backQuizzes">← К списку квизов</button><div role="status" id="draftStatus"></div>
+<section id="quizTools" hidden>
+ <h2 id="editorHeading">Новый квиз</h2>
+ <p><small id="quizHint"></small></p>
+
+ <form id="composer" hidden>
+  <label>Вопрос<input placeholder="Например, сколько городов мы открыли осенью?" id="question" name="title" maxlength="250" required></label>
+  <label>Тип ответа <span class="selectWrap"><select name="type" id="type" onchange="buildChoices(el('opts').children.length)">
+   <option value="choice">Выбор варианта</option><option value="text">Текст</option><option value="number">Число</option>
+  </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
+  <label>Время на ответ, сек. <input name="duration" id="duration" type="number" min="5" max="3600" step="1" value="60" required></label>
+  <small>От 5 секунд до 1 часа. Отсчёт начнётся при запуске.</small>
+  <p id="gradingHint"></p><div id="opts"></div>
+  <div id="adjust"><small>От 2 до 10 вариантов.</small><br>
+   <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
+   <button type="button" onclick="buildChoices(Math.max(2,el('opts').children.length-1))" aria-label="Убрать вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Вариант</button>
+  </div>
+  <div class="row">
+   <button id="saveQuiz" type="submit">Сохранить квиз</button>
+   <button id="startNow" type="submit" class="primary">Запустить квиз</button>
+   <button id="cancelQuiz" type="button">Отмена</button>
+  </div>
+ </form>
+</section>
+<div id="panel"></div>
+</div>
+</div>
+<div id="allWinners" hidden>
+<section><h2>Победители</h2>
+<div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+<div id="winnerRows"></div></section>
+</div>
+</main></div>
+<dialog id="look" aria-labelledby="lookTitle"><header><strong id="lookTitle"></strong><span class="selectWrap"><select id="previewStyle" aria-label="Оформление эфира"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><label><input id="withQuiz" type="checkbox"> Пример квиза</label><button class="primary" id="useStyle"></button><button id="dismissLook">Закрыть</button></header><iframe title="Как видит зритель" sandbox="allow-scripts allow-forms" id="sample"></iframe></dialog>
+
+<script>
+const themes=[{"id":"standard","name":"Стандартная","swatch":"linear-gradient(130deg,#f4f5f7 49%,#23252b 50%)"},{"id":"digest","name":"Новогодний дайджест","swatch":"radial-gradient(ellipse at 55% 110%,#d8a4ff,#7145ef 40%,#1a1967 78%,#0c0a30)"}];const viewerHTML="\u003c!doctype html>\u003chtml lang=\"ru\" data-skin=\"standard\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content\">\u003cmeta name=\"color-scheme\" content=\"light dark\">\u003ctitle>WFMT Live v5 · Вайрфреймы\u003c/title>\n\u003cstyle>\n/* WFMT Live v5 */\n:root {\n  --panel-radius: 15px;\n  --control-radius: 9px;\n  --gap: 12px;\n  --chat-width: clamp(280px, 22vw, 330px);\n  --motion: 170ms;\n  --flight-duration: 2.45s;\n  --reaction-size: 44px;\n}\n:root, :root[data-theme=\"light\"] {\n  color-scheme: light;\n  --paper: #ffffff;\n  --ink: #17191c;\n  --muted: #474b52;\n  --line: #dedfe1;\n  --soft: #f5f6f8;\n  --hover: #e6e9ed;\n  --action: #212224;\n  --inverse: #ffffff;\n  --action-hover: #414348;\n  --player: #eef0f2;\n  --grid: #d1d3d6;\n  --edge: #858990;\n  --shadow: #10152022;\n  --scrim: #17181a55;\n}\n:root[data-theme=\"dark\"] {\n  color-scheme: dark;\n  --paper: #151619;\n  --ink: #f3f4f6;\n  --muted: #c1c6ce;\n  --line: #383c44;\n  --soft: #1d1f24;\n  --hover: #343942;\n  --action: #f1f3f6;\n  --inverse: #151619;\n  --action-hover: #d4d7df;\n  --player: #23262d;\n  --grid: #393d46;\n  --edge: #818994;\n  --shadow: #00000066;\n  --scrim: #00000099;\n}\n\n\nhtml,body,header,main,aside,dialog,.composer,.composer form,.quiz label,.quiz input:not([type=radio]),select,option{color:var(--ink);background-color:var(--paper)}\ninput::placeholder{color:var(--muted);opacity:1}\ninput{caret-color:var(--ink)}\nbutton:focus-visible,select:focus-visible,.quiz input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}\n*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif;padding-bottom:104px}\nbutton,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:8px 12px;display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:var(--control-radius);font-size:14px;font-weight:550;white-space:nowrap}button:hover{background:var(--hover)}button:disabled{opacity:1;background:var(--hover);color:var(--muted);cursor:default}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.row,header,nav,footer,.tools,.bar,.meta,.tabs,form{display:flex;align-items:center;gap:var(--gap)}.spread,header,.meta,.bar{justify-content:space-between}\nheader{height:74px;border-bottom:1px solid var(--line);padding:0 3.5vw}.logo{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:9px}.logo svg{width:33px;height:33px;stroke-width:2.5}.logo span{font-weight:400;color:var(--muted);margin-left:-4px}.primary,.primary:hover,.tools button.active{background:var(--action);color:var(--inverse)}.primary:hover{background:var(--action-hover)}.primary{padding:11px 17px}.outline,select{border:1px solid var(--line);background:var(--paper)}\nmain{margin:30px auto;width:96%;max-width:1920px;display:grid;grid-template-columns:minmax(0,1fr) var(--chat-width);gap:18px;position:relative}section{min-width:0}\n.player{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:var(--panel-radius);border:1px solid var(--line);background:linear-gradient(to top right,transparent calc(50% - .55px),var(--grid) 50%,transparent calc(50% + .55px)),linear-gradient(to top left,transparent calc(50% - .55px),var(--grid) 50%,transparent calc(50% + .55px)),var(--player);display:grid;place-items:center}\n.center{background:var(--player);text-align:center;color:var(--muted);padding:14px 20px;font-size:14px}.center svg{display:block;width:46px;height:46px;margin:0 auto 9px;stroke-width:1.25}.status,.bar{position:absolute;left:18px;right:18px}.status{top:17px;gap:8px}.badge{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:7px;background:var(--action);color:var(--inverse);font-size:13px;font-weight:600}.badge:before,.dot{content:\"\";height:7px;width:7px;background:currentColor;border-radius:50%}.count{background:var(--paper);padding:5px 10px;font-size:13px;border:1px solid var(--line);border-radius:7px}.count svg{width:17px;height:17px}.bar{bottom:12px;border-top:3px solid var(--edge);padding-top:9px;font-size:14px;font-variant-numeric:tabular-nums}.bar button,.icon{padding:7px}.bar .row{gap:5px}\n.meta{margin:22px 0 18px;align-items:flex-start;flex-wrap:wrap}h1{font-size:clamp(22px,2vw,32px);letter-spacing:-.7px;margin:0 0 6px;line-height:1.2}small,.muted,time{color:var(--muted);font-size:14px}.likes button{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:14px}.picked{background:var(--hover)!important;border-color:var(--edge)!important}.picked svg{fill:currentColor}\naside{border:1px solid var(--line);border-radius:var(--panel-radius);display:flex;flex-direction:column;min-height:455px;overflow:hidden;background:var(--paper)}.tabs{padding:0 18px;height:60px;border-bottom:1px solid var(--line);gap:22px;flex:none}.tabs button{height:100%;border-radius:0;color:var(--muted);padding:0 3px;font-size:16px;border-bottom:2px solid transparent}.tabs .active{color:var(--ink);border-color:currentColor}.tabs .icon{margin-left:auto}.tabs button:hover{background:transparent;color:var(--ink)}.feed{flex:1;position:relative}.scroll{position:absolute;inset:0;overflow:auto;padding:18px;scrollbar-width:thin}.msg{display:flex;align-items:flex-start;gap:11px;margin-bottom:21px;overflow-wrap:anywhere;font-size:15px}.avatar{width:35px;height:35px;border-radius:100%;background:var(--hover);color:var(--muted);font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}.msg b{font-size:14px}.msg time{margin-left:8px;font-size:12px}.msg p{margin:3px 0}.msg>.icon{margin-left:auto;color:var(--muted)}.msg svg{width:17px}.likes button{padding:3px 10px;font-size:13px;gap:5px;margin-top:4px}.likes svg{width:15px;height:15px}.composer{padding:15px;border-top:1px solid var(--line);text-align:center}.composer form{border:0;padding:0 0 0 5px;gap:4px}input{min-width:0;flex:1;outline:none;border:none;background:none;font-size:15px}form:focus-within{border-color:var(--muted)}.composer small{display:block;margin-bottom:9px}\nfooter{position:fixed;bottom:0;width:100%;justify-content:center;background:var(--soft);border-top:1px solid var(--line);padding:14px;z-index:5;gap:20px}.tools{border:1px solid var(--line);padding:4px;border-radius:12px;background:var(--paper);gap:2px}.tools button{padding:8px 13px}.tools svg{width:18px;height:18px}select{padding:10px 32px 10px 12px;border-radius:var(--control-radius);font-size:14px;appearance:none;background:var(--paper) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='black' fill='none'/%3E%3C/svg%3E\") no-repeat right 10px center}\ndialog{border:1px solid var(--line);border-radius:18px;width:min(390px,92vw);padding:24px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:var(--scrim)}h2{font-size:21px;margin:0}dialog p{color:var(--muted)}dialog .primary,.quiz .primary{width:100%}.quiz{display:block}.quiz label,.quiz input:not([type=radio]){display:block;padding:12px;border-radius:10px;border:1px solid var(--line);margin:10px 0;width:100%;cursor:pointer}.quiz label:has(:checked){background:var(--soft);border-color:var(--action)}.quiz h2{margin:12px 0 18px}.quiz input{accent-color:var(--ink)}.quiz button{margin-top:10px}.quiz p{overflow-wrap:anywhere}.hidden, [hidden]{display:none!important}\nmain.overlay,main.below,main.closed{display:block}.overlay .player{aspect-ratio:2.45;min-height:510px}.overlay aside{position:absolute;right:18px;top:18px;width:300px;height:calc(100% - 220px);min-height:395px;background:var(--paper)}.overlay:not(.closed) .center{transform:translateX(-110px)}.below{max-width:990px}.below .player{max-height:48vh;width:100%}.below aside{margin-top:24px;height:480px}.below .scroll{padding:20px 26px}.closed aside{display:none}.closed .player{max-height:70vh;width:100%}.player:fullscreen,.expanded .player{width:100%;height:100%;max-height:none}.expanded{position:fixed;inset:0;z-index:8}.expanded .meta{display:none}\n#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:var(--action);color:var(--inverse);padding:11px 18px;border-radius:10px;z-index:10;font-size:14px;width:max-content;max-width:92%}\n@media(max-width:950px){footer{gap:8px}footer>small{display:none}main{gap:16px;width:96%}.overlay:not(.closed) .center{transform:translateX(-170px)}}\n@media(max-width:760px){header{height:60px}.logo{font-size:18px}.logo svg{width:26px}header button.primary{padding:9px 12px}main{display:block;width:94%;margin:14px auto}.player{border-radius:11px}.center{font-size:13px;padding:6px}.center svg{width:30px;height:30px;margin-bottom:4px}.status{top:9px}.status,.bar{left:9px;right:9px}.bar{bottom:3px;padding-top:1px}.bar svg{width:17px}.meta{margin:13px 0}aside,.below aside{margin-top:6px;height:460px}.overlay .player{min-height:535px}.overlay aside{left:10px;right:10px;top:194px;width:auto;min-height:0;height:283px}.overlay:not(.closed) .center{transform:translateY(-145px)}.overlay .tabs{height:43px}.overlay .composer{padding:8px}.overlay .scroll{padding:10px}.overlay .msg{margin-bottom:10px}footer{flex-wrap:wrap;padding:7px;gap:5px}.tools{width:100%;justify-content:center}.tools button{flex:auto;padding:6px;gap:4px;font-size:13px}select{padding-block:7px}body{padding-bottom:118px}.expanded .center{transform:none!important}}\n.quiz label,.quiz input:not([type=radio]),select,.outline{border-color:var(--edge)}\nfooter,.bar,.count,.picked,.tools{color:var(--ink)}\n.primary,.primary:hover,.tools button.active,.badge,#toast{color:var(--inverse)}\n\n.meta{flex-wrap:nowrap}.meta>div{min-width:0}.meta .count{flex:none;gap:7px;font-size:16px;padding:6px 10px;border:0}.meta .count svg{width:21px;height:21px}\n.bar{z-index:2}#reactionDock{position:relative}\n\n\n#palette{position:absolute;bottom:100%;right:0;padding-bottom:10px}\n#emojis{display:grid;grid-template-columns:repeat(5,42px);padding:6px;background:var(--paper);border-radius:18px;border:1px solid var(--line);box-shadow:0 6px 20px var(--shadow)}\n#emojis button{padding:0;height:42px;font-size:25px;line-height:1;transition:transform .14s;touch-action:manipulation}\n#emojis button:hover,#emojis button:focus-visible{transform:scale(1.17);background:var(--player)}\n.flights{position:absolute;pointer-events:none;inset:0 0 66px;overflow:hidden}\n.flight{position:absolute;bottom:0;line-height:1.25;font-size:clamp(30px,3vw,48px);filter:drop-shadow(0 2px 3px var(--shadow));}\n\n.overlay:not(.closed) section:not(.expanded) .flights{right:320px}\n@media(max-width:760px){\n .overlay:not(.closed) section:not(.expanded) .flights{right:0;bottom:auto;height:190px}\n .flights{bottom:45px}.meta .count{padding:3px;font-size:14px}\n \n #palette{right:-32px;padding-bottom:5px}\n #emojis{grid-template-columns:repeat(5,min(42px,16vw))}\n #reopen{font-size:0;gap:0}\n}\n@media(prefers-reduced-motion:reduce){.flight{animation:fadeReaction 1.5s both;bottom:30%;transform:translateX(-50%)}@keyframes fadeReaction{0%,100%{opacity:0}15%,75%{opacity:1}}#emojis button:hover{transform:none}}\n\n.tabs{height:52px}.tabs strong{font-size:16px}.tabs .icon{margin-left:auto}\n.scroll{padding:15px}.msg{gap:9px;margin-bottom:17px}.msg .icon{padding:4px}.composer{padding:11px}\n#invite{position:fixed;z-index:12;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px var(--shadow);max-width:94vw;width:max-content;display:flex;gap:14px;align-items:center}\n#invite strong{font-size:15px}#invite.compact{padding:0;border-radius:10px}\n#invite.compact :is(strong,.icon,svg){display:none}\n#sheet{width:min(440px,94vw);max-height:90dvh;overflow:auto}\n#sheet .quiz label{display:flex;gap:10px;align-items:center;min-height:48px}\n#sheet input[type=radio]{flex:none;width:18px;height:18px;margin:0}\n#sheet input{font-size:16px}\nbody:has(dialog[open]),body:has(.expanded){overflow:hidden}\nsection.expanded{background:var(--player)}\n.expanded #wide,.expanded #reopen{display:none}\n@media(min-width:761px){\n main.theater{display:block;width:100%;max-width:none;margin-top:0}\n main.theater .player{width:100%;height:calc(100dvh - 160px);min-height:345px;max-height:none;border-radius:0}\n main.theater .expanded .player{height:100dvh}\n main.theater .meta,main.theater aside{width:94%;margin-inline:auto;max-width:1150px}\n main.theater:not(.closed) aside{display:flex;position:static;height:430px;margin-top:24px}\n main.theater section .center,main.theater:not(.closed) section .center{transform:none}\n main.theater.overlay:not(.closed) section:not(.expanded) .flights{right:0}\n .side:not(.closed) .player{width:100%;max-height:calc(100dvh - 270px);min-height:300px}\n .side:not(.closed) .expanded .player{height:100dvh;max-height:none}\n}\n@media(max-width:760px){\n #wide{display:none}\n body{padding-bottom:calc(105px + env(safe-area-inset-bottom))}\n #sheet{margin:auto 0 0;width:100%;max-width:100%;max-height:85dvh;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}\n #invite{bottom:calc(113px + env(safe-area-inset-bottom));gap:6px;padding:10px;width:94%;max-width:440px}\n #invite strong{flex:1;font-size:14px}#invite>svg{display:none}#invite .primary{padding:11px 10px}#invite.compact{width:auto}\n footer{padding-bottom:calc(7px + env(safe-area-inset-bottom))}\n .tools button{min-height:36px}.composer input{font-size:16px}\n main:not(.overlay) aside{min-height:305px;height:clamp(305px,calc(100dvh - 53vw - 320px),500px)}\n main:not(.overlay) .player{width:100%;max-height:none}\n .overlay aside{height:292px}\n body:has(#message:focus) footer{display:none}\n body:has(#message:focus) #invite{bottom:70px}\n .bar{gap:3px}.bar .row{gap:3px}\n}\n@media(max-width:380px){.tools button{font-size:12px}.bar button{padding:5px}.meta h1{font-size:19px}.logo{gap:5px}.logo span{display:none}}\n@media(max-height:510px) and (orientation:landscape){\n footer{position:static;flex-wrap:nowrap}.tools{width:auto}body{padding-bottom:0}\n #invite,body:has(.expanded) #invite{bottom:48px}\n #sheet{max-height:96dvh}\n}\nbody:has(.expanded) #invite{bottom:calc(76px + env(safe-area-inset-bottom))}\n#scene{width:174px;max-width:55vw}\n@media(max-width:950px){footer{gap:5px;padding-inline:5px}.tools button{padding-inline:7px}footer>button{padding-inline:6px}}\n@media(max-width:760px){#scene{width:156px}.bar #wide{display:none}.bar button{min-height:34px}.overlay.closed .player{min-height:0}.overlay.closed .expanded .player{height:100dvh}.overlay .expanded .player{min-height:0}}\n@media(max-height:510px) and (orientation:landscape){footer{flex-wrap:wrap}}\n@media(min-width:761px){.side.theater:not(.closed) .player{max-height:none}.overlay.theater .player{min-height:310px}}\n.version{font:600 13px/1.4 Arial,sans-serif;letter-spacing:0;color:var(--ink);background:var(--player);border-radius:5px;padding:2px 6px}\n\n#emojis{grid-template-columns:repeat(5,var(--reaction-size))}\n#emojis button{height:var(--reaction-size)}\n.below section:not(.expanded) .player{min-height:min(245px,53vw)}\n@media(max-width:760px){\n \n #reactionTrigger span{display:none}\n .flights{bottom:49px}\n #emojis{grid-template-columns:repeat(5,min(var(--reaction-size),16vw))}\n}\n@media(max-width:370px){#palette{right:-35px;padding-bottom:1px}#emojis{padding:3px}#emojis button{height:38px}}\n\n[data-theme=dark] select{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='white' fill='none'/%3E%3C/svg%3E\")}\n#actions{gap:3px;flex:none}\n#playerSlot:empty{display:none}\n\n@media(max-width:760px){main.theater section:not(.expanded) .player{height:auto}}\n@media(min-width:761px) and (max-width:850px){.tools svg{display:none}}\n#reactionDock{z-index:4}\n#reactionTrigger{background:transparent;border:0;color:var(--muted);border-radius:50%;width:40px;height:40px;padding:0;transition:background var(--motion),color var(--motion)}\n#reactionTrigger:hover,#reactionTrigger[aria-expanded=true]{background:var(--hover);color:var(--ink)}\n#actions #palette{right:0}\n#reactionTrigger svg,#full svg,#theme svg{transition:transform var(--motion) ease-out}\n#full:hover svg,#full:focus-visible svg{transform:scale(1.28)}\n.expanded #full:hover svg{transform:scale(.8)}\n#theme:hover svg{transform:rotate(-18deg)}\n#reactionTrigger:hover svg{transform:scale(1.1)}\n#full{transition:background-color var(--motion)}\n#messagePicker{position:fixed;z-index:14;background:var(--paper);display:grid;grid-template-columns:repeat(5,var(--reaction-size));padding:6px;border-radius:var(--panel-radius);box-shadow:0 6px 22px var(--shadow);border:1px solid var(--line)}\n#messagePicker button{font-size:23px;padding:0;height:var(--reaction-size)}\n#messagePicker button[aria-pressed=true]{background:var(--hover);box-shadow:inset 0 0 0 1px var(--edge)}\n.likes{display:flex;gap:4px;flex-wrap:wrap}\n.messageText{min-width:0}.msg>.addEmoji{flex:none;width:32px;height:32px}\n.msg>.addEmoji svg{width:20px;height:20px}\n.account{gap:8px}\n@media(max-width:1060px){footer>small{display:none}}\n@media(max-width:760px){.tools button{padding-inline:5px;gap:4px}.account{gap:3px}.meta{gap:4px}.meta .count{padding:6px 4px}#actions{gap:0}.name{display:none}#profile button:not(.primary){padding:3px}}\n@media(max-width:460px){.tools svg{display:none}.version{padding:2px 4px}.logo{gap:6px}.logo span{display:none}header{gap:3px;padding:0 2.5vw}header button.primary{padding-inline:9px;font-size:13px}.meta h1{font-size:19px}.account{gap:0}.logo svg{width:23px}}\n@media(prefers-reduced-motion:reduce){#reactionTrigger svg,#full svg,#theme svg,#full,#reactionTrigger{transition:none;transform:none!important}}\n:root{--stars:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDg4Ij48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAyNCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMjg5IiBjeT0iODQiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNTQ2IiBjeT0iMTc4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iNDYiIGN5PSIzMDYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzAzIiBjeT0iNDY4IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNTYwIiBjeT0iMTg1IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjYwIiBjeT0iNDE1IiByPSIxLjYiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTcgMjAwKSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI1NzQiIGN5PSIxOSIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9Ijc0IiBjeT0iMzUxIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjMzMSIgY3k9IjIzOCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjU4OCIgY3k9IjE1OSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSI4OCIgY3k9IjExNCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjM0NSIgY3k9IjEwMyIgcj0iMS4xNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMiAxMjYpIHNjYWxlKDEpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNjIiIGN4PSIxMDIiIGN5PSIxODMiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzU5IiBjeT0iMjc0IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNjE2IiBjeT0iMzk5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjExNiIgY3k9Ijc5IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMzczIiBjeT0iMjcyIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjYzMCIgY3k9IjIwIiByPSIwLjciLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMjgxKSBzY2FsZSgwLjU1KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzg3IiBjeT0iOTciIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NDQiIGN5PSI0MjYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTQ0IiBjeT0iMzEwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDAxIiBjeT0iMjI4IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY1OCIgY3k9IjE4MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE1OCIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNSAxODYpIHNjYWxlKDAuODUpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NzIiIGN5PSIyNDAiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTcyIiBjeT0iMzI4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDI5IiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY4NiIgY3k9IjEyNyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE4NiIgY3k9IjMxNyIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NDMiIGN5PSI2MiIgcj0iMS42Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDMyMCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMjAwIiBjeT0iMTMzIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDU3IiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjcxNCIgY3k9IjM0MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjIxNCIgY3k9IjI1NSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NzEiIGN5PSIyMDQiIHI9IjAuNyIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI3MjgiIGN5PSIxODciIHI9IjEuMTUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjggMjA0KSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzYiIGN4PSI0ODUiIGN5PSIyNTUiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNzQyIiBjeT0iMzQwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjQyIiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjQ5OSIgY3k9IjEzMyIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9Ijc1NiIgY3k9IjMyMCIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIyNTYiIGN5PSI2MiIgcj0iMC43Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEzIDMxNykgc2NhbGUoMSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjEzIiBjeT0iMTI3IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjcwIiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjUyNyIgY3k9IjMyOCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjI3IiBjeT0iMjQwIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjI4NCIgY3k9IjE4NiIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU0MSIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxIDE4MCkgc2NhbGUoMC41NSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjI5OCIgY3k9IjIyOCIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI1NTUiIGN5PSIzMTAiIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI1NSIgY3k9IjQyNiIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIzMTIiIGN5PSI5NyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU2OSIgY3k9IjI4MSIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI2OSIgY3k9IjIwIiByPSIxLjYiLz48L3N2Zz4=\")}\n:root[data-skin=digest]{\n --paper:#090c48;--ink:#fff;--muted:#c7c8f9;--line:#7772d95c;--edge:#9089e5;--soft:#202064;--hover:#333080;--action:#eee5ff;--inverse:#171146;--action-hover:#dfcbff;--player:#100d51;--shadow:#08022b66;--scrim:#08062c9c;\n --sky:radial-gradient(ellipse at 42% 94%,#c194ff 0%,#8050e9 29%,transparent 67%),radial-gradient(ellipse at 0 40%,#293da1,transparent 62%),linear-gradient(145deg,#172369,#110b35 78%);\n --pane:linear-gradient(145deg,#171969ef,#060a43 62%,#15105a);\n --rim:inset 0 0 36px #8a64ff42,inset 0 1px 2px #ded2ff7a,0 5px 28px #28168530;\n color-scheme:dark;background:#100c3c;\n}\n:root[data-skin=digest][data-theme=light]{\n color-scheme:light;--paper:#faf9ff;--ink:#17154b;--muted:#514d83;--line:#7263ba40;--soft:#ebe6ff;--hover:#dcd5ff;--action:#37278b;--inverse:white;--action-hover:#533fae;--player:#e2dcff;--edge:#8273c2;--sky:radial-gradient(ellipse at 50% 100%,#b59aff,transparent 74%),linear-gradient(122deg,#d7deff,#f7edff);--pane:linear-gradient(150deg,#fff,#eeeaff);--rim:inset 0 0 32px #cbbaff66,0 4px 28px #4832a21a\n}\n[data-skin=digest] body{background:var(--stars),var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink)}\n[data-skin=digest] header,[data-skin=digest] main{background:transparent;color:var(--ink);border-color:var(--line)}\n[data-skin=digest] :is(aside,dialog,#invite,.studio section,#emojis,#messagePicker){background:var(--pane);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--rim)}\n[data-skin=digest] :is(.composer,.composer form,.composer input,footer),[data-skin=digest] .meta .count{background:transparent}\n[data-skin=digest] .quiz label,[data-skin=digest] .studio :is(input,select,button,textarea,.tag,nav){background:var(--soft);color:var(--ink);border-color:var(--line)}\n[data-skin=digest] :is(.studio small,.logo span,.studio .logo span,.studio label){color:var(--muted)}\n[data-skin=digest] :is(.studio article,.studio header){border-color:var(--line)}\n[data-skin=digest] .studio .live{background:#b2214c;color:white}\n[data-skin=digest] :is(.studio .primary,button.primary){background:var(--action);color:var(--inverse)}\n[data-skin=digest] .studio .award,[data-skin=digest] .studio .yes{background:#d5c5ff;color:#201559}\n[data-skin=digest] .studio .no{background:#ffd3e6;color:#671a38}\n[data-skin=digest] .avatar{background:linear-gradient(140deg,#aa7eff,#4535c4);color:white}\n[data-skin=digest] .quiz label:has(:checked){background:var(--hover);border-color:var(--action)}\n[data-skin=digest] .meta{margin-top:18px;background:transparent;box-shadow:none}\n[data-skin=digest] .meta .count{padding-inline:0;border:0;box-shadow:none}\n[data-skin=digest]:not([data-theme=light]) .meta{color:white;text-shadow:0 1px 4px #10063599}\n[data-skin=digest]:not([data-theme=light]) .meta svg{filter:drop-shadow(0 1px 2px #10063588)}\n[data-skin=digest] :is(.player,.studio .screen){background:var(--stars),radial-gradient(ellipse at 2% 108%,#7541dd,transparent 66%),linear-gradient(115deg,#1b1992,#0d0843 78%);box-shadow:inset 0 0 48px #784befb0,inset 0 0 6px #d3adff,0 0 24px #c49bff55;color:white;border-radius:22px}\n[data-skin=digest] .player{--controls-shade:6 4 44}\n[data-skin=digest] .player .center{background:transparent;color:white}\n[data-skin=digest] .player:has(.agenda){display:flex;align-items:center}\n[data-skin=digest] #screen:has(.agenda){text-align:left;width:100%;padding:0 0 0 8%}\n.agenda{font-size:clamp(12px,1.57vw,26px);line-height:1.28;border-left:3px solid #9454f77a;padding:0 0 0 1.1em}\n.agenda b{font-size:2.45em;line-height:1.04;letter-spacing:-.035em;display:block;margin-bottom:.6em}\n.agenda span{display:block;position:relative;margin-top:.48em}\n.agenda span:before{content:'';position:absolute;left:-1.48em;top:.35em;width:.62em;height:.62em;border-radius:50%;background:#cc93ff;box-shadow:0 0 15px #9753ff}\n@media(max-width:760px){.agenda{font-size:clamp(11px,2.6vw,17px)}.agenda b{font-size:1.75em;margin-bottom:.2em}.agenda span{margin-top:.18em}.agenda span:last-child{display:none}[data-skin=digest] #sheet{border-radius:20px 20px 0 0}}\n#quizDock{flex:0 1 auto;max-height:72%;overflow:auto;padding:10px 14px 14px;border-top:1px solid var(--line);background:var(--soft);overflow-wrap:anywhere}\n#quizDock h2{font-size:17px;line-height:1.28;margin:4px 0 12px}\n#quizDock .icon{height:30px;width:30px}\n#quizDock .answerRow,#quizDock .primary,#quizDock input{width:100%;min-height:40px;padding:9px 12px;white-space:normal}\n#quizDock .answerRow{border:1px solid var(--line);background:var(--paper);margin-top:6px;justify-content:flex-start;text-align:left;font-weight:500}\n#quizDock .answerRow span{width:15px;height:15px;border-radius:50%;border:1px solid var(--edge);flex-shrink:0}\n#quizDock .answerRow:hover,#quizDock .answerRow[aria-pressed=true]{border-color:var(--action);background:var(--hover)}\n#quizDock .answerRow[aria-pressed=true] span{box-shadow:inset 0 0 0 3px var(--paper);background:var(--action)}\n#quizDock .editChoice{white-space:normal;text-align:left;padding:5px 0 10px}\n#quizDock .returnQuiz{width:100%}\n#quizDock form{display:grid;gap:8px}\n#quizDock input{color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:9px}\naside .feed{min-height:62px}\naside .composer{flex:none}\n[data-skin=digest] #quizDock{background:var(--pane);box-shadow:var(--rim)}\n[data-skin=digest] #quizDock strong{color:var(--muted)}\n@media(max-width:760px){#quizDock{max-height:285px}.overlay #quizDock{max-height:125px}.overlay .feed{min-height:20px}}\n#remaining,#clock{font-variant-numeric:tabular-nums;font-size:16px}\n#quizDock form{margin-top:10px}\n#quizDock[hidden],#composer[hidden]{display:none!important}\n#quizDock .answerRow{flex-shrink:0}\n#quizDock form{position:sticky;bottom:0;background:var(--soft);padding:4px 0}\n#quizDock{max-height:min(62vh,440px);overscroll-behavior:contain}\naside .feed{min-height:70px}\n.below #quizDock{max-height:65%}\n#toast{pointer-events:none;bottom:84px;z-index:15}\n#won{font-weight:600;padding:12px;background:var(--action);color:var(--inverse);text-align:center;overflow-wrap:anywhere}\n#roomVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050507}\n#profile .name{max-width:25vw;overflow:hidden;text-overflow:ellipsis}\n@media(max-width:760px){.overlay #quizDock{max-height:175px}.overlay .feed{min-height:32px}}\n#profile img,.msg img{object-fit:cover;border-radius:50%;width:100%;height:100%;display:block}\n#profile img{width:32px;height:32px}\n#profile{display:flex;align-items:center;gap:8px;max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#volume{width:70px;accent-color:currentColor}\n@media(max-width:760px){#volume{width:48px}#timer{display:none}}\n@media(max-width:440px){#volume{display:none}}\n\n#quizJump{display:none;font-variant-numeric:tabular-nums;padding:5px 10px;border:1px solid #fff6;background:#21144c;color:white}\n.expanded #quizJump,.closed #quizJump,.below #quizJump{display:inline-flex}\n/* Keep the gradient flush with the clipped player; only the controls are inset. */\n:is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar{\n --ink:white;--muted:#f0edff;--hover:#ffffff24;\n --pad:clamp(9px,1.5vw,18px);\n inset:auto 0 0;border:0;border-radius:0;color:white;padding:12px var(--pad) 10px;\n background:linear-gradient(to top,rgb(var(--controls-shade,0 0 0) / .72),rgb(var(--controls-shade,0 0 0) / .46) 35%,rgb(var(--controls-shade,0 0 0) / .12) 74%,transparent);\n background-origin:border-box;border-top:38px solid transparent;\n pointer-events:none\n}\n.bar>.row{pointer-events:auto}\n.player .bar button:disabled{background:transparent;opacity:.7}\n:is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar::before{\n content:\"\";position:absolute;inset:0 var(--pad) auto;height:2px;background:#ffffff5c;border-radius:2px\n}\n@media(max-width:760px){\n :is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar{\n  border-top-width:22px;padding-block:5px 4px\n }\n}\n#profile img{flex:none}\n#quizDock .answerRow{overflow-wrap:anywhere;min-width:0}\n#quizDock h2,.meta h1{overflow-wrap:anywhere}\n@media(max-width:400px){.bar #reopen{font-size:0;gap:0}.bar #reopen svg{width:18px}.bar .row{gap:0}.bar button{padding-inline:5px}}\nspan.count{cursor:default;white-space:nowrap}\n\n.emptyChat{display:grid;justify-items:center;align-content:center;min-height:100%;gap:5px;color:var(--muted);text-align:center;font-size:13px}\n.emptyChat b{color:var(--ink);font-size:15px}\n.emptyChat svg{width:27px;height:27px;margin-bottom:5px}\nhtml[data-chat-only],html[data-chat-only] body{height:100%;min-height:0;overflow:hidden;padding:0}\n[data-chat-only] main{display:block!important;width:100%;height:100%;max-width:none;margin:0;padding:0}\n[data-chat-only] main section,[data-chat-only] aside .tabs{display:none!important}\n[data-chat-only] main aside{display:flex!important;position:static;width:100%;min-height:0;height:100%!important;margin:0!important;border:0;border-radius:10px}\n[data-chat-only] main aside .scroll{padding:12px}\n[data-chat-only] #quizDock{max-height:74%}\n[data-chat-only] .composer{padding:10px}\n#profile .avatar,.msg .avatar{overflow:hidden;background:linear-gradient(145deg,#a47aff,#5032bd);color:white;line-height:1}\n.msg .avatar img{display:block;width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}\n.bar button svg,.composer button svg,.tabs button svg,.meta button svg{display:block;flex:none}\n/* Metadata belongs to the second row. The chat's contents never size the first. */\n@media(min-width:1025px){\n html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch}\n html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}\n main.side:not(.closed):not(.theater) .player{grid-area:1/1;max-height:calc(100dvh - 156px);min-height:325px}\n main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}\n html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{\n  grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0\n }\n}\n#chatGrip,.heightGrip{display:none}\n[data-floating=on] main section.expanded .player{height:100dvh!important;min-height:0!important;max-height:none!important;width:100%;border:0;border-radius:0}\n[data-floating=on] .expanded #reopen:not([hidden]){display:inline-flex}\n[data-floating=on] main:not(.closed) aside{\n position:fixed!important;z-index:11;inset:auto;top:var(--float-top);left:var(--float-left);\n width:var(--float-width);height:var(--float-height)!important;min-height:0;max-height:none;\n margin:0!important;display:flex;flex-direction:column;border:1px solid var(--edge);\n border-radius:18px;box-shadow:0 12px 40px #0004,0 2px 6px #0002;\n background:var(--paper);background:color-mix(in srgb,var(--paper) 93%,transparent);\n backdrop-filter:blur(14px);isolation:isolate\n}\n[data-floating=on][data-skin=digest] main:not(.closed) aside{background:var(--pane);box-shadow:var(--rim),0 14px 38px #05032566}\n[data-floating=on] main.closed aside{display:none}\n[data-floating=on] aside .tabs{height:50px;gap:10px;padding:4px 14px 0;cursor:grab;touch-action:none;user-select:none}\n[data-floating=on] aside.adjusting .tabs{cursor:grabbing}\n[data-floating=on] aside #feed{padding:10px 14px}\n[data-floating=on] #feed .msg:last-child{margin-bottom:0}\n[data-floating=on] aside .composer{padding:9px 12px 3px}\n[data-floating=on] aside .feed{min-height:16px}\n[data-floating=on] aside #quizDock{max-height:calc(100% - 84px);padding:10px 12px 2px}\n[data-floating=on] aside #quizDock form{position:static}\n[data-floating=on] #chatGrip{display:inline-flex;cursor:grab;gap:0;width:20px;border:0;align-items:center}\n[data-floating=on] .heightGrip{display:flex;flex:none;cursor:ns-resize;touch-action:none;user-select:none;align-items:center;justify-content:center;align-self:center;width:100%;height:18px;padding:0;border:0;color:var(--muted);background:none}\n[data-floating=on] .heightGrip:after{content:\"\";height:4px;width:44px;background:currentColor;opacity:.55;border-radius:4px}\n[data-floating=on] #chatTop{position:absolute;top:0;left:20%;width:60%;height:14px}\n[data-floating=on] .heightGrip:hover:after,[data-floating=on] .heightGrip:focus-visible:after{opacity:1}\n[data-floating=on] main:not(.closed) .expanded #quizJump{display:none}\n[data-floating=on] main.closed .expanded #quizJump:not([hidden]){display:inline-flex}\n[data-floating=on] aside:has(#quizDock:not([hidden])) #latest{display:none}\n[data-floating=on] .tabs .icon{touch-action:manipulation}\n@media(max-height:300px){\n [data-floating=on] aside .tabs{height:38px}\n [data-floating=on] aside .feed{min-height:0}\n [data-floating=on] aside #quizDock{max-height:calc(100% - 60px)}\n}\n/* Translate the centre of each icon up to one quarter of the video height. */\n.player .flights{inset:auto 0 0;height:25%;overflow:visible;z-index:3}\n.player .flights .flight{\n bottom:0;height:100%;display:flex;align-items:center;line-height:1;\n filter:none;text-shadow:0 2px 5px #0003;will-change:transform,opacity;\n animation:floatUp 1.65s cubic-bezier(.22,.34,.41,.94) both, dissolve 1.65s linear both;\n animation-delay:var(--delay,0ms)\n}\n@keyframes floatUp{\n from{transform:translate3d(-50%,clamp(4%,calc(50% - 46px),40%),0)}\n to{transform:translate3d(calc(-50% + var(--drift)),-50%,0)}\n}\n@keyframes dissolve{0%,100%{opacity:0}12%,58%{opacity:1}}\n@media(prefers-reduced-motion:reduce){\n .player .flights .flight{animation-name:dissolve;animation-duration:1s;transform:translate3d(-50%,-18%,0)}\n}\n/* One optical size across the host and the embedded room. The wordmark is artwork. */\n:root{--icon-size:20px;--icon-stroke:1.75px}\n:root svg:not(.brand svg,.logo svg){\n width:var(--icon-size)!important;height:var(--icon-size)!important;\n flex:none;vertical-align:middle;fill:none;stroke:currentColor;\n stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round\n}\n:root svg:not(.brand svg,.logo svg) :is(path,line,circle,rect,polyline){\n vector-effect:non-scaling-stroke;stroke-width:var(--icon-stroke)\n}\n#full:is(:hover,:focus-visible) svg,.expanded #full:hover svg,#reactionTrigger:hover svg{transform:none}\n.bar button,.composer button{min-width:35px;min-height:35px}\n#adjust button{display:inline-flex;align-items:center;justify-content:center;gap:5px}\n.selectWrap{display:inline-grid;position:relative;align-items:center;max-width:100%}\n.selectWrap>svg{position:absolute;right:9px;pointer-events:none}\n#siteNav .selectWrap select,.selectWrap select{appearance:none;padding-inline-end:34px}\n/* Shared interaction states for the desk, room and both preview frames. */\n:root{\n --focus-ring:#134dbe;--inactive-bg:#e6e9ef;--inactive-ink:#495362;\n --pressed-bg:#cdd6e4;--button-edge:#737d8e;--action-down:#101217\n}\n:root[data-theme=dark]{\n --focus-ring:#a7cfff;--inactive-bg:#313641;--inactive-ink:#c5ccda;\n --pressed-bg:#474f5e;--button-edge:#8993a6;--action-down:#b9c4d7\n}\n:root[data-skin=digest][data-theme=dark]{\n --focus-ring:#d8c7ff;--inactive-bg:#333469;--inactive-ink:#d0d0ef;\n --pressed-bg:#494591;--button-edge:#9994da;--action-down:#c3a9fd\n}\n:root[data-skin=digest][data-theme=light]{\n --focus-ring:#5021ae;--inactive-bg:#e4dff4;--inactive-ink:#51496d;\n --pressed-bg:#cbbcf8;--button-edge:#7869a1;--action-down:#271663\n}\n:root[data-skin=standard][data-theme=light] body.studio{\n --paper:#fff;--ink:#17191c;--muted:#474b52;--soft:#eef0f4;--hover:#dee4ec;\n --action:#212224;--inverse:#fff;--action-hover:#414348\n}\n:root[data-skin=standard][data-theme=dark] body.studio{--action-hover:#d4d7df}\n:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)){\n color:var(--ink);background:var(--soft);border-color:var(--button-edge)\n}\n:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)):enabled:hover{\n color:var(--ink);background:var(--hover)\n}\n:root #chatChannels button[aria-pressed=false]{color:var(--ink);background:transparent}\n:root #chatChannels button[aria-pressed=false]:hover{color:var(--ink);background:var(--hover)}\n:root #chatChannels button[aria-pressed=true],\n:root #chatChannels button[aria-pressed=true]:hover{\n color:var(--inverse);background:var(--action);font-weight:650\n}\n:root #chatChannels button[aria-pressed=true]:hover{background:var(--action-hover)}\n:root #siteNav #lightSwitch{color:var(--ink);background:transparent}\n:root #siteNav #lightSwitch:hover{color:var(--ink);background:var(--hover)}\n:root #profileButton:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}\n:root #siteNav #logoutForm button{color:var(--ink);background:transparent}\n:root .studio button.live{color:white;background:#b22143}\n:root .studio button.live:enabled:hover{color:white;background:#931a37}\n:root .studio button.live:enabled:active{background:#70132d}\n:root button.primary:enabled,:root #loginLink,:root #verify #approve{background:var(--action);color:var(--inverse)}\n:root button.primary:enabled:hover,:root #loginLink:hover,:root #verify #approve:hover{background:var(--action-hover);color:var(--inverse)}\n:root button.primary:enabled:active,:root #loginLink:active,:root #verify #approve:active{background:var(--action-down);color:var(--inverse)}\n:root #verify #reject:hover{background:var(--hover);color:var(--ink)}\n:root .studio button[data-action=removeDraft]{color:#a41b36;background:#fff1f3;border-color:#b74760}\n:root .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#a41b36}\n:root[data-theme=dark] .studio button[data-action=removeDraft]{color:#ffc6d1;background:#542233}\n:root[data-theme=dark] .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#aa2442}\n:root .studio .choices button[aria-pressed=true]{outline-color:var(--ink)}\n:root .studio #pauseRoom[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}\n:root #quizDock .answerRow{border-color:var(--button-edge)}\n:root #quizDock .answerRow span{border-color:var(--button-edge)}\n:root #quizDock .answerRow:enabled:hover{background:var(--hover);color:var(--ink);border-color:var(--ink)}\n:root #quizDock .answerRow[aria-pressed=true]{background:var(--hover);color:var(--ink);border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}\n:root .likes button[aria-pressed=true],:root #messagePicker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}\n:root .likes button:hover,:root .tabs button:hover,:root .msg button:hover{color:var(--ink);background:var(--hover)}\n:root .bar button[aria-pressed=true],:root .bar button[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}\n:root .bar button:enabled:hover{color:var(--ink);background:var(--hover)}\n:root .player .bar #reactionTrigger:is(:hover,[aria-expanded=true]){color:var(--ink);background:var(--hover)}\n:root button:enabled:active,:root #loginLink:active,:root summary:active{\n box-shadow:inset 0 0 0 2px currentColor;filter:brightness(.91)\n}\n:root #chatChannels button:enabled:active,:root #quizDock .answerRow:enabled:active{\n background:var(--pressed-bg);color:var(--ink)\n}\n:root :is(button,summary,select,#studioLink,#loginLink):focus-visible{\n outline:3px solid var(--focus-ring)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--paper)\n}\n:root .bar button:focus-visible{outline-color:currentColor!important}\n:root :is(#chatTop,#chatBottom,.tabs button,#emojis button,#messagePicker button):focus-visible{outline-offset:-3px}\n:root button:disabled,:root select:disabled{\n background:var(--inactive-bg)!important;color:var(--inactive-ink)!important;\n border-color:transparent!important;opacity:1!important;cursor:not-allowed;\n box-shadow:none!important;filter:none\n}\n:root .player .bar button:disabled{\n background:transparent!important;color:var(--muted)!important;opacity:.8!important\n}\n:root button[aria-busy=true]{cursor:progress;background:var(--soft)!important;color:var(--ink)!important}\n:root button[aria-busy=true]::after{\n content:\"\";display:inline-block;width:12px;height:12px;vertical-align:middle;margin-inline-start:6px;\n border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:waiting .8s linear infinite\n}\n:root button.icon[aria-busy=true] svg{display:none}\n:root button.icon[aria-busy=true]::after{margin:0}\n@keyframes waiting{to{transform:rotate(1turn)}}\n@media(prefers-reduced-motion:reduce){:root button[aria-busy=true]::after{animation:none}}\n@media(forced-colors:active){:root button[aria-pressed=true]{outline:2px solid Highlight}}\n:root #quizDock .answerRow[aria-pressed=true]:enabled:hover{background:var(--pressed-bg);color:var(--ink)}\n:root .player .bar button:enabled:active{box-shadow:inset 0 0 0 2px currentColor}\n:root #profileButton[aria-expanded=true]{outline-color:var(--ink)}\n:root #siteNav #profileButton{background:linear-gradient(145deg,#8053d2,#4626a1)}\n:root #studioLink:hover,:root summary:hover{text-decoration:underline;text-underline-offset:3px}\n:root .composer button:disabled:not([aria-busy=true]){background:transparent!important;color:var(--muted)!important}\n.studio :is(input,textarea)::placeholder{color:var(--muted,#555e6b);opacity:1}\n.studio :is(input,textarea,select):focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}\n:root .player:has(#roomVideo:not([hidden])) .bar{\n --hover:#0006;\n text-shadow:0 1px 3px #000\n}\n.player:has(#roomVideo:not([hidden])) .bar button svg{filter:drop-shadow(0 1px 2px #000b)}\n\nfooter,.version{display:none!important}@media(max-width:470px){.account .outline{font-size:12px;padding:6px}.logo span{display:none}}body{padding-bottom:0}#invite{bottom:20px}\u003c/style>\n\u003cheader>\u003cdiv class=\"logo row\">\u003ci data-i=\"wave\">\u003c/i>WFMT \u003cspan>Live\u003c/span>\u003c/div>\u003cdiv class=\"row account\">\u003cbutton id=\"theme\" class=\"icon\" onclick=\"setTheme(!dark)\">\u003c/button>\u003cdiv id=\"profile\">\u003c/div>\u003c/div>\u003c/header>\n\u003cmain>\u003csection>\u003cdiv class=\"player\">\u003cdiv class=\"status row\">\u003cspan class=\"badge\">В эфире\u003c/span>\u003cbutton type=\"button\" id=\"quizJump\" onclick=\"jumpToQuiz()\" hidden>К квизу\u003c/button>\u003c/div>\n\u003cdiv class=\"center\" id=\"screen\">\u003c/div>\u003cdiv class=\"flights\" aria-hidden=\"true\">\u003c/div>\u003cdiv class=\"bar\">\u003cdiv class=\"row\">\u003cbutton id=\"play\" onclick=\"playing=!playing;player()\">\u003c/button>\u003cbutton id=\"sound\" onclick=\"muted=!muted;player()\">\u003c/button>\u003cspan id=\"timer\">00:18:42\u003c/span>\u003c/div>\u003cdiv class=\"row\">\u003cbutton id=\"reopen\" hidden onclick=\"togglePanel()\" title=\"Показать чат\">\u003ci data-i=\"chat\">\u003c/i>Чат\u003c/button>\u003cdiv id=\"playerSlot\">\u003c/div>\u003cbutton id=\"wide\" title=\"Кинотеатр\" aria-label=\"Кинотеатр\" aria-pressed=\"false\" onclick=\"theater()\">\u003csvg viewBox=\"0 0 24 24\">\u003crect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/>\u003c/svg>\u003c/button>\u003cbutton id=\"full\" title=\"На весь экран\" aria-label=\"На весь экран\" onclick=\"expand()\">\u003ci data-i=\"full\">\u003c/i>\u003c/button>\u003c/div>\u003c/div>\u003c/div>\n\u003cdiv class=\"meta\">\u003cdiv>\u003ch1>Новогодний дайджест\u003c/h1>\u003c/div>\u003cdiv class=\"row\" id=\"actions\">\u003cspan class=\"count row\" aria-label=\"Сейчас смотрят\">\u003ci data-i=\"eye\">\u003c/i>1 248\u003c/span>\u003cdiv id=\"reactionDock\">\n\u003cbutton id=\"reactionTrigger\" aria-expanded=\"false\" aria-controls=\"palette\" aria-label=\"Отправить реакцию\">\u003ci data-i=\"heart\">\u003c/i>\u003c/button>\n\u003cdiv id=\"palette\" hidden>\u003cdiv id=\"emojis\" role=\"group\" aria-label=\"Реакции на эфир\">\u003c/div>\u003c/div>\n\u003c/div>\u003c/div>\u003c/div>\n\u003c/section>\n\u003caside>\u003cbutton type=\"button\" id=\"chatTop\" class=\"heightGrip\" aria-label=\"Высота чата, верхний край\" title=\"Потяните верхний край или используйте стрелки вверх и вниз\">\u003c/button>\u003cdiv class=\"tabs\">\u003cbutton type=\"button\" id=\"chatGrip\" aria-label=\"Переместить чат стрелками. Нажать для сброса\" title=\"Перетащите за шапку или используйте стрелки. Нажмите для сброса\">\u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1\"/>\u003c/svg>\u003c/button>\u003cstrong class=\"row\">\u003ci data-i=\"chat\">\u003c/i>Чат\u003c/strong>\u003cbutton class=\"icon\" title=\"Скрыть панель\" onclick=\"togglePanel()\">\u003ci data-i=\"close\">\u003c/i>\u003c/button>\u003c/div>\u003cdiv class=\"feed\">\u003cdiv class=\"scroll\" id=\"feed\">\u003c/div>\u003c/div>\u003cdiv id=\"quizDock\" aria-live=\"polite\" hidden>\u003c/div>\u003cdiv class=\"composer\" id=\"composer\">\u003c/div>\u003cbutton type=\"button\" id=\"chatBottom\" class=\"heightGrip\" aria-label=\"Высота чата, нижний край\" title=\"Потяните нижний край или используйте стрелки вверх и вниз\">\u003c/button>\u003c/aside>\u003c/main>\n\u003cfooter>\u003csmall>Вайрфрейм\u003c/small>\u003cdiv class=\"tools\">\u003cbutton onclick=\"layout(-1)\">Авто\u003c/button>\u003cbutton onclick=\"layout(0)\">\u003ci data-i=\"side\">\u003c/i>Справа\u003c/button>\u003cbutton onclick=\"layout(1)\">\u003ci data-i=\"over\">\u003c/i>Поверх\u003c/button>\u003cbutton onclick=\"layout(2)\">\u003ci data-i=\"below\">\u003c/i>Снизу\u003c/button>\u003c/div>\u003cselect aria-label=\"Сценарий\" id=\"scene\" onchange=\"scenario(this.value);this.selectedIndex=0\">\u003coption disabled selected>Сценарии демо\u003c/option>\u003coption value=\"open\">Чат открыт\u003c/option>\u003coption value=\"stop\">Чат на паузе\u003c/option>\u003coption value=\"0\">Запустить квиз · выбор\u003c/option>\u003coption value=\"1\">Запустить квиз · текст\u003c/option>\u003coption value=\"2\">Запустить квиз · число\u003c/option>\u003coption value=\"off\">Завершить квиз\u003c/option>\u003c/select>\u003cbutton title=\"Сбросить демо\" onclick=\"location.reload()\">\u003ci data-i=\"reset\">\u003c/i>Сбросить\u003c/button>\u003c/footer>\n\u003cdiv id=\"invite\" role=\"status\" hidden>\u003ci data-i=\"quiz\">\u003c/i>\u003cstrong>Ведущий запустил квиз\u003c/strong>\u003cbutton class=\"primary\" id=\"join\" onclick=\"joinQuiz()\">Участвовать\u003c/button>\u003cbutton class=\"icon\" aria-label=\"Свернуть приглашение\" onclick=\"minimizeQuiz()\">\u003ci data-i=\"close\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv id=\"messagePicker\" role=\"group\" aria-label=\"Реакции на сообщение\" hidden>\u003c/div>\u003cdialog>\u003c/dialog>\u003cdialog id=\"sheet\" aria-label=\"Квиз\">\u003cdiv class=\"row spread\">\u003cstrong>Квиз\u003c/strong>\u003cbutton class=\"icon\" title=\"Закрыть\" onclick=\"closeQuiz()\">\u003ci data-i=\"close\">\u003c/i>\u003c/button>\u003c/div>\u003cdiv id=\"questionBody\">\u003c/div>\u003c/dialog>\u003cdiv id=\"toast\" hidden role=\"status\">\u003c/div>\n\u003cscript>\nconst connected=false;let fly,posting=false;const $=s=>document.querySelector(s),paths={\nwave:'M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',chat:'M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4Z',quiz:'M4 4h16v16H4zM8 9h8m-8 4h5m-5 4h3',close:'M5 5l14 14M19 5L5 19',full:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8Z',video:'M2 5h13v14H2zM15 10l7-4v12l-7-4',sound:'M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12',mute:'M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m0-5-5 5',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',user:'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',heart:'M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8Q22 13 12 21Z',fire:'M12 2Q13 8 7 12L6 8C-3 25 23 26 20 13Q19 7 12 2ZM12 21Q6 19 13 13Q19 20 12 21Z',like:'M3 10h4v11H3zM7 10q5-4 5-8 5 0 3 7h5q2 0 1 4l-2 7H7',send:'M2 3l20 9-20 9 3-9ZM5 12h16',side:'M2 4h20v16H2ZM15 4v16',over:'M2 4h20v16H2ZM12 9h7v8h-7Z',below:'M2 4h20v16H2ZM2 14h20'}\nconst icon=k=>'\u003csvg aria-hidden=\"true\" viewBox=\"0 0 24 24\">\u003cpath d=\"'+paths[k]+'\"/>\u003c/svg>',esc=t=>t.replaceAll('&','&amp;').replaceAll('\u003c','&lt;').replaceAll('>','&gt;')\ndocument.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))\nlet logged=false,playing=true,muted=true,sec=1122,paused=false,q=-1,answers=[],draft='',timeout\nlet dark=false\nfunction setTheme(value){\n dark=value\n document.documentElement.dataset.theme=dark?'dark':'light'\n const button=$('#theme')\n button.title=dark?'Включить светлую тему':'Включить тёмную тему'\n button.setAttribute('aria-label',button.title)\n button.innerHTML=dark?'\u003csvg viewBox=\"0 0 24 24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003cpath d=\"M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2\"/>\u003c/svg>':'\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z\"/>\u003c/svg>'\n try{localStorage.setItem('wfmt-theme',dark?'dark':'light')}catch{}\n}\ntry{dark=localStorage.getItem('wfmt-theme')==='dark'}catch{}\nsetTheme(dark)\nconst messages=[['Анна Морозова','Всем привет! Как меня слышно?', '15:14',6],['Илья Волков','Звук отличный 👍','15:14',0],['Мария Орлова','Привет из Казани!','15:15',3],['Никита Лебедев','А запись встречи будет?','15:16',2],['Анна Морозова','Да, после эфира отправим ссылку в Lark.','15:17',8],['Елена Белова','Спасибо! Жду квиз 🙌','15:18',0]]\nconst reactions=[['❤️','Сердце'],['🔥','Огонь'],['👏','Аплодисменты'],['😂','Смешно'],['👍','Класс'],['😍','В восторге'],['😮','Удивлён'],['🎉','Празднуем'],['💯','Согласен'],['🚀','Вперёд']]\nfunction notify(t){clearTimeout(timeout);$('#toast').textContent=t;$('#toast').hidden=false;timeout=setTimeout(()=>$('#toast').hidden=true,2300)}\nfunction modal(title,body){$('dialog').innerHTML='\u003cdiv class=\"row spread\">\u003ch2>'+title+'\u003c/h2>\u003cbutton class=\"icon\" aria-label=\"Закрыть\" onclick=\"dismiss()\">'+icon('close')+'\u003c/button>\u003c/div>'+body;$('dialog').showModal()}\nfunction dismiss(){$('dialog').close()}\nfunction auth(){}\nfunction profile(){$('#profile').innerHTML='\u003cspan class=\"avatar\">А\u003c/span>'}\nfunction player(){$('#play').innerHTML=icon(playing?'pause':'play');$('#play').title=playing?'Пауза':'Продолжить';$('#screen').innerHTML=icon(playing?'video':'pause')+(playing?'Видеопоток OBS':'На паузе');$('#sound').innerHTML=icon(muted?'mute':'sound');$('#sound').title=muted?'Включить звук':'Выключить звук'}\nsetInterval(()=>{if(playing)$('#timer').textContent=new Date(++sec*1000).toISOString().slice(11,19)},1000)\nfunction positionDock(){\n const onVideo=$('section').classList.contains('expanded')||($('main').classList.contains('theater')&&innerWidth>760)\n $('#palette').hidden=true\n $('#reactionTrigger').setAttribute('aria-expanded','false')\n $(onVideo?'#playerSlot':'#actions').append($('#reactionDock'))\n}\nwindow.addEventListener('resize',positionDock)\nfunction theater(){\n const active=$('main').classList.toggle('theater')\n positionDock()\n $('#wide').setAttribute('aria-pressed',active)\n $('#wide').title=active?'Обычный режим':'Кинотеатр'\n $('#wide').setAttribute('aria-label',$('#wide').title)\n window.scrollTo(0,0)\n}\nonkeydown=e=>{\n if(e.key!=='Escape'||$('dialog[open]'))return\n if($('section').classList.contains('expanded'))expand()\n else if($('main').classList.contains('theater'))theater()\n}\nconst narrow=matchMedia('(max-width: 1024px)')\nlet automatic=true\nnarrow.addEventListener('change',()=>{if(automatic)layout(-1)})\nfunction layout(n){const keepClosed=$('section').classList.contains('expanded')&&$('main').classList.contains('closed');automatic=n===-1;const mode=automatic?(narrow.matches?2:0):n;if($('main').classList.contains('theater'))theater();$('main').className=['side','overlay','below'][mode];if(keepClosed)$('main').classList.add('closed');$('#reopen').hidden=!keepClosed;document.querySelectorAll('.tools button').forEach((b,i)=>{b.classList.toggle('active',n+1===i);b.setAttribute('aria-pressed',n+1===i)});if(false)history.replaceState(null,'',automatic?'#auto':'#'+['side','overlay','below'][mode]);window.scrollTo(0,0)}\nfunction togglePanel(){hidePicker();$('#reopen').hidden=!$('main').classList.toggle('closed');if($('#reopen').hidden)floatingChat.resize()}\nfunction setupReactions(){\n const dock=$('#reactionDock'),trigger=$('#reactionTrigger'),palette=$('#palette'),layer=$('.flights')\n let delay\n function show(open){\n  clearTimeout(delay)\n  palette.hidden=!open\n  trigger.setAttribute('aria-expanded',String(open))\n }\n fly=sendEmoji;function sendEmoji(emoji,delay=0){\n  const item=document.createElement('span')\n  item.className='flight';item.style.setProperty('--delay',delay+'ms')\n  item.textContent=emoji\n  item.style.left=(59+Math.random()*25)+'%'\n  item.style.setProperty('--drift',(Math.random()*42-21)+'px')\n  item.addEventListener('animationend',()=>item.remove(),{once:true})\n  layer.append(item)\n  setTimeout(()=>item.remove(),3000)\n }\n for(const [emoji,name] of reactions){\n  const btn=document.createElement('button')\n  btn.textContent=emoji\n  btn.setAttribute('aria-label',name)\n  btn.onclick=()=>{\n   const keyboard=document.activeElement===btn&&btn.matches(':focus-visible')\n   show(false)\n   if(keyboard)trigger.focus({preventScroll:true})\n   if(connected)post({action:'emoji',room:room.room,emoji:reactions.findIndex(r=>r[0]===emoji)});else sendEmoji(emoji)\n  }\n  $('#emojis').append(btn)\n }\n dock.onpointerenter=e=>{if(e.pointerType==='mouse')show(true)}\n dock.onpointerleave=e=>{if(e.pointerType==='mouse'&&!dock.querySelector(':focus-visible'))delay=setTimeout(()=>show(false),200)}\n trigger.onclick=e=>{\n  show(e.detail&&(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(hover:hover)').matches))?true:palette.hidden)\n  if(!e.detail&&!palette.hidden)$('#emojis').firstElementChild.focus()\n }\n document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))show(false)})\n document.addEventListener('focusin',e=>{if(!dock.contains(e.target))show(false)})\n document.addEventListener('keydown',e=>{\n  if(e.key==='Escape'&&!palette.hidden){e.stopImmediatePropagation();show(false);trigger.focus()}\n },true)\n}\nconst chosen=new Map(),picker=$('#messagePicker')\nlet targetMessage=-1\nfunction hidePicker(){picker.hidden=true;targetMessage=-1}\nfunction pickMessage(i,button){\n if(targetMessage===i)return hidePicker()\n targetMessage=i\n picker.innerHTML=reactions.map(([emoji,label],j)=>'\u003cbutton aria-label=\"'+label+'\" aria-pressed=\"'+Boolean(chosen.get(i)?.has(j))+'\" onclick=\"toggleEmoji('+i+','+j+')\">'+emoji+'\u003c/button>').join('')\n picker.hidden=false\n const r=button.getBoundingClientRect()\n picker.style.left=Math.max(6,Math.min(innerWidth-picker.offsetWidth-6,r.right-picker.offsetWidth))+'px'\n picker.style.top=(r.top>picker.offsetHeight+12?r.top-picker.offsetHeight-5:r.bottom+5)+'px'\n if(button.matches(':focus-visible'))picker.firstElementChild.focus({preventScroll:true})\n}\nfunction toggleEmoji(i,j){\n const set=chosen.get(i)||new Set()\n if(set.has(j))set.delete(j);else set.add(j)\n chosen.set(i,set)\n hidePicker()\n const y=$('#feed').scrollTop\n chat()\n $('#feed').scrollTop=y\n}\nfunction chips(i,c){\n const mine=chosen.get(i),seed=[0,0,7,4,2,0][i]||0\n return reactions.map(([emoji,label],j)=>{\n   const active=!!mine?.has(j),count=(seed===j?c:0)+Number(active)\n   return count?'\u003cbutton class=\"'+(active?'picked':'')+'\" aria-pressed=\"'+active+'\" aria-label=\"'+label+' · '+count+'\" onclick=\"toggleEmoji('+i+','+j+')\">'+emoji+' '+count+'\u003c/button>':''\n }).join('')\n}\ndocument.addEventListener('pointerdown',e=>{if(!picker.hidden&&!picker.contains(e.target)&&!e.target.closest('.addEmoji'))hidePicker()})\ndocument.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.hidden){e.stopImmediatePropagation();hidePicker()}},true)\ndocument.addEventListener('scroll',hidePicker,true)\nwindow.addEventListener('resize',hidePicker)\nfunction chat(){\n $('#feed').innerHTML=messages.map(([n,t,time,c],i)=>'\u003cdiv class=\"msg\">\u003cdiv class=\"avatar\">'+esc(Array.from(n.trim())[0]?.toLocaleUpperCase('ru')||'')+'\u003c/div>\u003cdiv class=\"messageText\">\u003cb>'+esc(n)+'\u003c/b>\u003ctime>'+time+'\u003c/time>\u003cp>'+esc(t)+'\u003c/p>\u003cdiv class=\"likes\">'+chips(i,c)+'\u003c/div>\u003c/div>\u003cbutton class=\"icon addEmoji\" title=\"Добавить реакцию\" aria-label=\"Реакция на сообщение от '+esc(n).replaceAll('\"','&quot;')+'\" onclick=\"pickMessage('+i+',this)\">\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M14 3a9 9 0 1 0 7 7M18 4h5M20.5 1.5v5M8 14q4 5 8 0M9 10v.5m6-.5v.5\"/>\u003c/svg>\u003c/button>\u003c/div>').join('')\n}\nfunction send(e){e.preventDefault();if(blocked()||paused||!logged||!draft.trim())return;messages.push(['Алексей Смирнов',draft.trim(),new Date().toTimeString().slice(0,5),0]);draft='';$('#message').value='';syncSendButton();chat();$('#feed').scrollTop=$('#feed').scrollHeight;$('#message').focus()}\nfunction renderChat(){\nchat();$('#composer').innerHTML=paused?'\u003csmall>Ведущий приостановил чат\u003c/small>Чтение доступно':logged?'\u003cform onsubmit=\"send(event)\">\u003cinput id=\"message\" maxlength=\"500\" aria-label=\"Сообщение\" placeholder=\"Написать сообщение…\" oninput=\"draft=this.value;syncSendButton()\">\u003cbutton class=\"primary icon\" title=\"Отправить\">'+icon('send')+'\u003c/button>\u003c/form>':'\u003cform onsubmit=\"event.preventDefault();auth()\">\u003cinput readonly onclick=\"auth()\" aria-label=\"Войти для отправки\" placeholder=\"Войдите, чтобы писать\">\u003cbutton class=\"primary icon\" title=\"Войти через Lark\">'+icon('send')+'\u003c/button>\u003c/form>'\nif($('#message'))$('#message').value=draft;syncSendButton()}\nconst questions=['Сколько городов участвовало в нашей конференции?','Какую тему обсудим в следующий раз?','Сколько было участников?']\n const optionsList=['8 городов','12 городов','16 городов']\n function syncSendButton(){\n const button=$('#composer button')\n if(button&&$('#message'))button.disabled=!draft.trim()||(connected&&posting)\n}\n// The chat input stays mounted for drafts, but is inaccessible until a successful answer or round end.\nlet phase='idle',choice='',typed='',restoreFocus=false,roundId=null,deadline=null,skew=0\nconst dock=$('#quizDock'),composer=$('#composer')\nfunction blocked(){return phase!=='idle'}\nfunction jumpToQuiz(){\n if(!blocked())return\n if($('main').classList.contains('closed'))togglePanel()\n if(!$('section').classList.contains('expanded'))dock.scrollIntoView({block:'nearest'})\n dock.querySelector('input,.answerRow')?.focus({preventScroll:true})\n}\nfunction drawClock(){\n if(!blocked()||deadline==null)return\n const seconds=Math.max(0,Math.ceil((deadline-Date.now()-skew)/1000))\n if(!seconds){endRound();notify('Время на ответ истекло');return}\n const timer=$('#remaining')\n const text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')\n if(timer&&timer.textContent!==text){\n  timer.textContent=text\n  $('#quizJump').textContent='К квизу · '+text\n }\n}\nsetInterval(drawClock,250)\nfunction renderDock(){\n const feed=$('#feed'),atEnd=feed.scrollTop+feed.clientHeight>=feed.scrollHeight-5\n composer.hidden=blocked()\n dock.hidden=!blocked()\n $('#quizJump').hidden=!blocked()\n let content=''\n if(blocked()){\n  content='\u003cdiv class=\"row spread\">\u003cstrong>Квиз\u003c/strong>\u003cb id=\"remaining\" role=\"timer\">\u003c/b>\u003c/div>\u003ch2>'+esc(questions[q])+'\u003c/h2>'\n  content+='\u003csmall>'+(q===0?'Выберите один вариант':q===2?'Введите число':'Напишите ответ')+'. Чат вернётся после отправки или окончания квиза.\u003c/small>'\n  if(q===0)content+=optionsList.map((v,i)=>'\u003cbutton type=\"button\" class=\"answerRow\" '+(phase==='sending'?'disabled ':'')+'aria-pressed=\"'+(choice===v)+'\" onclick=\"choose('+i+')\">\u003cspan>\u003c/span>'+esc(v)+'\u003c/button>').join('')\n  content+='\u003cform onsubmit=\"event.preventDefault();recordAnswer(q===0?choice:typed)\">'+\n    (q===0?'':'\u003cinput required name=\"response\" maxlength=\"250\" aria-label=\"Ваш ответ\" placeholder=\"Ваш ответ\" '+(q===2?'inputmode=\"decimal\"':'')+'>')+\n    '\u003cbutton id=\"replyQuiz\" class=\"primary\" aria-busy=\"'+(phase==='sending')+'\" '+(phase==='sending'||!(q===0?choice:typed.trim())?'disabled':'')+'>'+(phase==='sending'?'Отправляем…':'Отправить ответ')+'\u003c/button>\u003c/form>'\n }\n dock.innerHTML=content\n if(blocked()&&q>0){\n  const input=dock.querySelector('input')\n  input.value=typed;input.disabled=phase==='sending';input.oninput=()=>{typed=input.value;$('#replyQuiz').disabled=!typed.trim()}\n }\n if(atEnd)feed.scrollTop=feed.scrollHeight\n if(!blocked()&&restoreFocus&&$('#message')&&!paused){$('#message').focus({preventScroll:true});restoreFocus=false}\n drawClock()\n}\nfunction endRound(){\n phase='idle';choice=typed='';q=-1;roundId=deadline=null;renderDock()\n}\nfunction choose(i){\n if(phase!=='asking'||!logged||q!==0||!optionsList[i])return\n choice=optionsList[i]\n dock.querySelectorAll('.answerRow').forEach((button,j)=>button.setAttribute('aria-pressed',i===j))\n $('#replyQuiz').disabled=false\n}\nfunction accepted(){\n endRound()\n notify('✓ Ответ принят')\n}\nfunction recordAnswer(value){\n if(!logged||q\u003c0||phase!=='asking')return\n if(deadline!=null&&Date.now()+skew>=deadline)return endRound()\n if(!value.trim())return notify('Введите ответ')\n if(q===2&&!/^-?\\d+([.,]\\d+)?$/.test(value.trim()))return notify('Введите число')\n if(connected){\n  phase='sending';renderDock()\n  post({action:'answer',round:roundId,value:value.trim()})\n }else{\n  answers[q]=value.trim();accepted()\n }\n}\nfunction scenario(s,until=Date.now()+60000,id='example'){\n if(['open','stop'].includes(s)){paused=s==='stop';renderChat();renderDock();return}\n if(s==='off')return endRound()\n q=Number(s);roundId=id;deadline=until\n choice=typed=''\n delete answers[q]\n if($('main').classList.contains('closed'))togglePanel()\n restoreFocus=document.activeElement===$('#message')\n phase='asking';renderDock()\n}\nfunction login(v){\n dismiss();logged=v;draft='';profile();renderChat()\n if(!v)endRound()\n}\n\n // The whole document enters fullscreen so the video, chat and popovers stay together.\nconst floatingChat=(()=>{\n const panel=$('aside'),head=$('.tabs'),grip=$('#chatGrip')\n const upper=$('#chatTop'),lower=$('#chatBottom')\n const active=()=>$('section').classList.contains('expanded')\n let phone=false\n let drag=null,position=null,wasClosed=false,moved=false\n const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))\n const log=$('#feed')\n function minimumHeight(){\n  const last=log.lastElementChild\n  if(!active()||!last?.classList.contains('msg')||!log.clientHeight)return 222\n  const css=getComputedStyle(log)\n  const padding=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)\n  const chrome=panel.getBoundingClientRect().height-log.getBoundingClientRect().height\n  return Math.max(222,Math.ceil(chrome+last.getBoundingClientRect().height+padding))\n }\n function bounds(){\n  const viewport=window.visualViewport\n  const width=viewport?.width||innerWidth,height=viewport?.height||innerHeight\n  const margin=width\u003c600||height\u003c440?6:14\n  const left=(viewport?.offsetLeft||0)+margin,top=(viewport?.offsetTop||0)+margin\n  const w=Math.min(width-2*margin,clamp(width*.78,272,356))\n  const maxH=Math.max(1,height-2*margin)\n  return {left,top,right:left+width-2*margin-w,bottom:top+maxH,w,maxH,minH:Math.min(minimumHeight(),maxH)}\n }\n function fit(){\n  const b=bounds()\n  const h=clamp(position?.height??Math.min(b.maxH-62,Math.max(380,b.maxH*.71),610),b.minH,b.maxH)\n  return {x:b.left+(position?.x??1)*(b.right-b.left),y:b.top+(position?.y??0)*(b.maxH-h),h}\n }\n function paint(box=fit()){\n  if(!active())return\n  const b=bounds(),feed=$('#feed')\n  const bottom=feed.scrollHeight-feed.clientHeight-feed.scrollTop\u003c30\n  for(const [key,n] of Object.entries({left:box.x,top:box.y,width:b.w,height:box.h}))\n   panel.style.setProperty('--float-'+key,Math.round(n)+'px')\n  if(bottom)feed.scrollTop=feed.scrollHeight\n }\n function change(start,mode,dx,dy){\n  const b=bounds()\n  let {x,y,h}=start\n  if(mode==='move'){\n   x=clamp(x+dx,b.left,b.right)\n   y=clamp(y+dy,b.top,b.bottom-h)\n  }else if(mode==='top'){\n   const end=y+h\n   y=clamp(y+dy,b.top,end-b.minH)\n   h=end-y\n  }else h=clamp(h+dy,b.minH,b.bottom-y)\n  position={x:b.right===b.left?1:(x-b.left)/(b.right-b.left),y:b.maxH===h?0:(y-b.top)/(b.maxH-h),height:h}\n  paint({x,y,h})\n }\n function stop(e){\n  if(!drag||(e&&e.pointerId!==drag.id))return\n  const {node,id}=drag\n  drag=null\n  panel.classList.remove('adjusting')\n  if(node.hasPointerCapture?.(id))node.releasePointerCapture(id)\n }\n function attach(node,mode,keyTarget=node){\n  node.addEventListener('pointerdown',e=>{\n   if(!active()||drag||e.button!==0||e.isPrimary===false||e.target.closest('.icon'))return\n   e.preventDefault()\n   hidePicker()\n   moved=false\n   drag={node,id:e.pointerId,x:e.clientX,y:e.clientY,box:fit()}\n   node.setPointerCapture(e.pointerId)\n   panel.classList.add('adjusting')\n  })\n  node.addEventListener('pointermove',e=>{\n   if(drag?.node!==node||drag.id!==e.pointerId)return\n   const dx=e.clientX-drag.x,dy=e.clientY-drag.y\n   if(!moved&&Math.abs(dx)+Math.abs(dy)\u003c3)return\n   moved=true\n   change(drag.box,mode,dx,dy)\n  })\n  for(const name of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(name,stop)\n  keyTarget.addEventListener('keydown',e=>{\n   if(!active())return\n   const step=e.shiftKey?40:10\n   const dx=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0\n   const dy=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0\n   if(!dy&&(!dx||mode!=='move'))return\n   e.preventDefault()\n   change(fit(),mode,dx,dy)\n  })\n }\n attach(head,'move',grip)\n attach(upper,'top')\n attach(lower,'bottom')\n grip.onclick=e=>{if(e.detail&&moved)return;position=null;paint()}\n function set(on){\n  if(on===active())return\n  stop()\n  hidePicker()\n  const main=$('main')\n  if(on)wasClosed=main.classList.contains('closed')\n  $('section').classList.toggle('expanded',on)\n  document.documentElement.dataset.floating=on?'on':'off'\n  main.classList.toggle('closed',!on&&wasClosed)\n  $('#reopen').hidden=on||!wasClosed\n  positionDock()\n  const button=$('#full')\n  button.title=on?'Выйти из полноэкранного режима':'На весь экран'\n  button.setAttribute('aria-label',button.title)\n  button.setAttribute('aria-pressed',String(on))\n  if(on)phone=connected&&matchMedia('(pointer: coarse), (hover: none) and (any-pointer: coarse)').matches\n  if(connected)post({action:'expanded',on,phone})\n  if(on)paint()\n }\n function toggle(){\n  if(document.documentElement.dataset.chatOnly)return\n  const on=!active()\n  set(on)\n  // Embedded browsers can decline fullscreen. The fixed layout remains usable.\n  if(phone)return // The host rotates the entire frame, including the chat.\n  if(on&&document.fullscreenEnabled){\n   document.documentElement.requestFullscreen().catch(()=>{})\n  }else if(!on&&document.fullscreenElement){\n   document.exitFullscreen().catch(()=>{})\n  }\n }\n document.addEventListener('fullscreenchange',()=>{\n  if(!document.fullscreenElement)set(false)\n  else if(active())paint()\n })\n const resize=()=>{if(active()){stop();paint()}}\n window.addEventListener('resize',resize)\n window.visualViewport?.addEventListener('resize',resize)\n window.visualViewport?.addEventListener('scroll',resize)\n // Track wrapping, added reactions and the composer changing into a quiz.\n if(typeof ResizeObserver!=='undefined'&&typeof MutationObserver!=='undefined'){\n  const sizes=new ResizeObserver(()=>{\n   if(!active()||!log.clientHeight)return\n   if(panel.offsetHeight\u003cbounds().minH)paint()\n   log.scrollTop=log.scrollHeight\n  })\n  const followLast=()=>{\n   sizes.disconnect()\n   sizes.observe(log)\n   if(log.lastElementChild)sizes.observe(log.lastElementChild)\n  }\n  new MutationObserver(followLast).observe(log,{childList:true})\n  followLast()\n }\n return {toggle,resize,exit:()=>set(false)}\n})()\nfunction expand(){floatingChat.toggle()}\n\nlayout(({'#side':0,'#overlay':1,'#below':2})[location.hash] ?? -1);profile();setupReactions();player();renderChat()\n\nlogged=true;profile();renderChat();setTheme(true)\nconst originalPlayer=player\nplayer=function(){\n originalPlayer()\n if(playing&&document.documentElement.dataset.skin==='digest'){\n $('#screen').innerHTML='\u003cdiv class=\"agenda\">\u003cb>Сегодня\u003cbr>разберём\u003c/b>\u003cspan>Показатели ASO\u003c/span>\u003cspan>Метрики продукта\u003c/span>\u003cspan>Главные релизы за осень\u003c/span>\u003cspan>Новости маркетинга\u003c/span>\u003c/div>'\n }\n}\nplayer()\nlet hlsLoader\nfunction releaseMedia(video){\n video._generation=(video._generation||0)+1\n video._source=''\n video._hls?.destroy()\n video._hls=null\n video.pause()\n video.removeAttribute('src')\n video.load()\n}\nfunction loadMedia(video,src,autoplay,report){\n if(video._source===src)return\n releaseMedia(video)\n const current=()=>video._generation===generation&&video._source===src\n const generation=video._generation\n video._source=src\n const start=()=>{if(autoplay&&current())video.play().catch(()=>report('Нажмите «Воспроизвести» для начала просмотра'))}\n if(!/\\.m3u8(?:[?#]|$)/i.test(src)||video.canPlayType('application/vnd.apple.mpegurl')){\n  video.src=src\n  start()\n  return\n }\n if(!hlsLoader)hlsLoader=new Promise((resolve,reject)=>{\n  const script=document.createElement('script')\n  script.src='/assets/hls.min.js'\n  script.onload=()=>window.Hls?.isSupported()?resolve(window.Hls):reject()\n  script.onerror=reject\n  document.head.appendChild(script)\n })\n hlsLoader.then(Hls=>{\n  if(!current())return\n  const hls=video._hls=new Hls({enableWorker:false})\n  hls.on(Hls.Events.ERROR,(_,event)=>{\n   if(current()&&event.fatal){report('Поток недоступен. Проверьте адрес и доступ к HLS.');releaseMedia(video)}\n  })\n  hls.on(Hls.Events.MANIFEST_PARSED,start)\n  hls.loadSource(src)\n  hls.attachMedia(video)\n }).catch(()=>{hlsLoader=null;if(!current())return;releaseMedia(video);report('HLS недоступен. Проверьте установку hls.js на сервере.')})\n}\n\n// Runs inside the viewer. Only the parent page talks to the studio API.\nconst post=b=>parent.postMessage({kind:'room-action',body:b},'*')\nlet room,roomKey,profileKey,lastFlight=0,mediaKey\nfunction attachRoom(){\n document.body.hidden=true\n document.title='WFMT Live'\n const themeToggle=$('#theme')\n themeToggle.onclick=()=>{setTheme(!dark);post({action:'brightness',dark})}\n const won=document.createElement('div');won.id='won';won.hidden=true;won.setAttribute('role','status')\n $('header').after(won)\n $('header').hidden=true\n const video=document.createElement('video');video.id='roomVideo';video.hidden=true;video.playsInline=true;video.muted=true\n $('.player').prepend(video)\n const volume=document.createElement('input')\n Object.assign(volume,{id:'volume',type:'range',min:'0',max:'100',value:'0'})\n volume.setAttribute('aria-label','Громкость')\n $('#sound').after(volume)\n volume.oninput=()=>{\n  const v=Number(volume.value)\n  if(v>0)video.volume=v/100\n  muted=video.muted=!v\n  player()\n }\n const previewPlayer=player\n player=function(){\n  if(!room)return\n  if(!video.hidden){\n   $('#play').innerHTML=icon(video.paused?'play':'pause')\n   $('#play').title=video.paused?'Воспроизвести':'Пауза'\n   $('#sound').innerHTML=icon(video.muted?'mute':'sound')\n   $('#sound').title=video.muted?'Включить звук':'Выключить звук'\n   return\n  }\n  previewPlayer()\n  if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'\n  else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'\n }\n $('#play').onclick=()=>{\n  if(video.hidden){playing=!playing;player();return}\n  if(!video._source&&room.source){loadMedia(video,room.source,true,notify);return}\n  if(video.paused)video.play().catch(()=>notify('Не удалось воспроизвести видео'))\n  else video.pause()\n }\n $('#sound').onclick=()=>{muted=video.muted=!video.muted;volume.value=muted?0:Math.round(video.volume*100);player()}\n video.onplay=video.onpause=player\n video.ontimeupdate=()=>{$('#timer').textContent=new Date(1000*video.currentTime).toISOString().slice(11,19)}\n video.onerror=()=>{if(video.hasAttribute('src'))notify('Видеопоток недоступен')}\n const feed=$('#feed')\n feed.setAttribute('role','log')\n feed.setAttribute('aria-label','Чат трансляции')\n const showNewest=()=>{feed.scrollTop=feed.scrollHeight}\n // Reopening the panel or showing a quiz changes the available log height.\n if(typeof ResizeObserver!=='undefined')new ResizeObserver(showNewest).observe(feed)\n function setPosting(on){\n  posting=on\n  const button=$('#composer button')\n  if(button)button.setAttribute('aria-busy',String(on))\n  syncSendButton()\n }\n send=e=>{\n  e.preventDefault()\n  if(!logged||!draft.trim()||blocked()||posting)return\n  setPosting(true);post({action:'chat',room:room.room,text:draft})\n }\n toggleEmoji=(i,j)=>{\n  hidePicker()\n  if(!logged)return auth()\n  if(room.chat[i])post({action:'react',room:room.room,message:room.chat[i].id,emoji:j})\n }\n chips=i=>reactions.map(([symbol,label],j)=>{\n  const m=room.chat[i],n=m?.counts[j]\n  return n?'\u003cbutton aria-pressed=\"'+m.mine[j]+'\" class=\"'+(m.mine[j]?'picked':'')+'\" onclick=\"toggleEmoji('+i+','+j+')\" aria-label=\"'+label+' · '+n+'\">'+symbol+' '+n+'\u003c/button>':''\n }).join('')\n window.addEventListener('message',e=>{\n  if(e.source!==parent)return\n  if(e.data?.kind==='exit-phone')return floatingChat.exit()\n  if(e.data?.kind!=='room-state')return\n  const {data:s,error,ack}=e.data\n  if(error){\n   if(ack.action==='answer'&&ack.round===roundId){phase='asking';renderDock()}\n   if(ack.action==='chat')setPosting(false)\n   notify(error);return\n  }\n  const lastMessage=room?.chat.at(-1)?.id\n  const changed=profileKey!==s.profileKey||roomKey!==s.room\n  const refresh=changed||JSON.stringify(room?.chat)!==JSON.stringify(s.chat)\n  const changePause=paused!==!!s.chatPaused\n  paused=!!s.chatPaused\n  room=s;skew=s.now-Date.now()\n  if(changed){\n   endRound();draft='';posting=false;hidePicker();dismiss()\n   profileKey=s.profileKey;roomKey=s.room;logged=s.role!=='guest'\n   lastFlight=s.flights.at(-1)?.id||0\n   $('#profile').textContent=''\n   $('#toast').hidden=true\n   renderChat()\n  }\n  if(changePause&&!changed)renderChat()\n  if(dark!==s.dark)setTheme(s.dark)\n  document.body.hidden=false\n  document.documentElement.dataset.skin=s.theme\n  $('h1').textContent=s.title||'WFMT Live'\n  const count=$('.count'),total=s.online\n  count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)\n  won.hidden=!s.winner;won.textContent=s.winner?'Победитель квиза · '+s.winner:''\n  const nextMedia=JSON.stringify([s.source,s.ended,s.theme,s.room,e.data.watching])\n  if(nextMedia!==mediaKey){\n   mediaKey=nextMedia\n   const real=s.source&&s.source!=='https://demo.invalid/'\n   $('.badge').textContent=s.live?'В эфире':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'\n   $('#screen').hidden=!!real;video.hidden=!real\n   if(real&&e.data.watching){\n    playing=false;loadMedia(video,s.source,true,notify)\n   }else{\n    if(video._source)releaseMedia(video)\n    playing=!real&&!!s.source;sec=0;$('#timer').textContent='00:00:00'\n   }\n   $('#play').disabled=$('#sound').disabled=!s.source\n   player()\n  }\n  if(refresh||changePause){\n   const bottom=feed.scrollHeight-feed.clientHeight-feed.scrollTop\u003c40\n   messages.length=0;chosen.clear();hidePicker()\n   s.chat.forEach((m,i)=>{\n    messages.push([m.name,m.text,new Date(m.time).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}),0])\n    chosen.set(i,new Set(m.mine.flatMap((v,k)=>v?[k]:[])))\n   })\n   chat()\n   if(!s.chat.length)feed.innerHTML='\u003cdiv class=\"emptyChat\">'+icon('chat')+'\u003cb>Начните разговор\u003c/b>\u003cspan>Здесь появятся сообщения зрителей\u003c/span>\u003c/div>'\n   document.querySelectorAll('.msg .avatar').forEach((node,i)=>{\n    const src=s.chat[i]?.avatar\n    if(!src)return\n    const photo=document.createElement('img')\n    const initial=node.textContent\n    photo.onerror=()=>{node.textContent=initial}\n    photo.alt='';photo.referrerPolicy='no-referrer';photo.src=src\n    node.replaceChildren(photo)\n   })\n   if(bottom||changed||lastMessage!==s.chat.at(-1)?.id)showNewest()\n  }\n  if(ack?.action==='chat'){\n   showNewest()\n   setPosting(false)\n   if(draft===ack.text){draft='';if($('#message'))$('#message').value=''}\n   syncSendButton()\n  }\n  const incoming=s.flights.filter(f=>f.id>lastFlight)\n  const spacing=Math.min(85,800/Math.max(1,incoming.length-1))\n  incoming.forEach((f,i)=>{\n   lastFlight=f.id\n   if(e.data.watching)fly(reactions[f.emoji][0],Math.round(i*spacing))\n  })\n  const a=s.quiz\n  if(!a){if(blocked()){endRound();notify('Приём ответов завершён')}}\n  else if(a.answer!=null){\n   if(phase==='sending'&&roundId===a.id)accepted()\n   else if(blocked())endRound()\n  }else if(a.id!==roundId){\n   const n=['choice','text','number'].indexOf(a.type)\n   questions[n]=a.title;optionsList.splice(0,optionsList.length,...a.options)\n   scenario(String(n),a.endsAt,a.id)\n  }\n })\n post({action:'ready'})\n}\n\nif(connected)attachRoom()\n/*START_TEST*/\nif(!connected){\n const previewLog=$('#feed')\n const showLastPreview=()=>{previewLog.scrollTop=previewLog.scrollHeight}\n showLastPreview()\n if(typeof ResizeObserver!=='undefined')new ResizeObserver(showLastPreview).observe(previewLog)\n}\n\u003c/script>\u003c/html>\n";
+function createStudio(owner,themes=require('./themes.json')){
+  const validTheme=id=>themes.some(t=>t.id===id)
+  const currentTheme=s=>validTheme(s.theme)?s.theme:'standard'
+  function check(ok,message='Нет прав'){if(!ok)throw Error(message)}
+  check(typeof owner==='string' && owner.trim())
+  const initial=()=>({theme:"standard",live:false,source:'',editors:[],users:[],drafts:[],rounds:[],version:0})
+  const role=(s,id)=>id===owner?'owner':s.editors.includes(id)?'editor':id?'member':'guest'
+  const manager=(s,id)=>['owner','editor'].includes(role(s,id))
+  const current=s=>s.rounds.at(-1)
+  const clean=(v,max=250)=>{check(typeof v==='string'&&v.trim()&&v.trim().length<=max,'Проверьте заполнение полей');return v.trim()}
+  function question(b){
+    check(['choice','text','number'].includes(b.type),'Неизвестный тип')
+    let options=[],correct=[]
+    if(b.type==='choice'){
+      check(Array.isArray(b.options)&&b.options.length>=2&&b.options.length<=10,'Нужно 2–10 вариантов')
+      options=b.options.map(v=>clean(v))
+      check(new Set(options.map(v=>v.toLowerCase())).size===options.length,'Варианты должны отличаться')
+      check(Array.isArray(b.correct),'Отметьте верный ответ')
+      correct=options.filter((v,i)=>b.correct.includes(i))
+      check(correct.length,'Отметьте верный ответ')
+    }
+    const duration=b.duration===undefined?60:Number(b.duration)
+    check(Number.isInteger(duration)&&duration>=5&&duration<=3600,'Укажите от 5 до 3600 секунд')
+    return {title:clean(b.title),type:b.type,options,correct,duration}
+  }
+  function startRound(s,{id:draftId,title,type,options,correct,duration=60},now){
+    for(const r of s.rounds)r.announced=false
+    s.rounds.push({id:s.rounds.length+1,session:s.session,draftId,title,type,options,correct,duration,endsAt:now+duration*1000,open:true,live:s.live,answers:[],history:[],announced:false})
+  }
+  function expired(round,now){
+    return round?.open&&round.endsAt!=null&&now>=round.endsAt
+  }
+  function roomKey(s,id){
+    return s.live?'broadcast':manager(s,id)?'rehearsal':'lobby'
+  }
+  function messagesFor(s,id,room){
+    return (s[room]??[]).map(m=>({
+      id:m.id,name:m.name,avatar:m.avatar,text:m.text,time:m.time,
+      counts:m.votes.map(v=>v.length),mine:m.votes.map(v=>v.includes(id))
+    }))
+  }
+  function view(s,id,now=Date.now(),includeStudio=true){
+    if(expired(current(s),now)){
+      s={...s,rounds:[...s.rounds.slice(0,-1),{...current(s),open:false}]}
+    }
+    const room=roomKey(s,id)
+    const online=s.users.filter(u=>now-u.seen<45000&&roomKey(s,u.id)===room)
+    const chat=messagesFor(s,id,room)
+    const admin=manager(s,id), q=current(s)
+    const active=q&&q.live===s.live&&(s.live||admin)
+    const shown=(s.live||admin)&&s.rounds.find(r=>r.live===s.live&&!r.archived&&r.announced)
+    const mine=active&&q.answers.find(a=>a.id===id)
+    return {now,room,chat,chatPaused:!!s.pauses?.[room],title:s.title||'WFMT Live',online:online.length,profile:s.users.find(u=>u.id===id)?.name,
+      flights:(s.flights??[]).filter(f=>f.room===room&&now-f.time<5000),
+      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',
+      ...(admin&&includeStudio?{
+        ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
+        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
+      quiz:active&&q.open&&id?{id:q.id,endsAt:q.endsAt,title:q.title,type:q.type,options:q.options,answer:mine?.value}:null,
+      winner:shown?(shown.history.find(w=>w.id===shown.announcedId)||shown.history.at(-1))?.name:null}
+  }
+  function apply(state,user,b,now=Date.now()){
+    const id=user?.id
+    check(typeof id==='string'&&id.trim())
+    const s=structuredClone(state)
+    let q=current(s)
+    if(expired(q,now))q.open=false
+    const known=s.users.find(u=>u.id===id)
+    const name=clean(user.name,120)
+    const avatar=typeof user.avatar==='string'&&user.avatar.startsWith('https://')?user.avatar:''
+    const visitor={id,name,avatar,seen:now}
+    if(known)Object.assign(known,visitor)
+    else s.users.push(visitor)
+    if(b.action==='presence')return s
+    if(['chat','react','emoji'].includes(b.action)){
+      const room=!s.live&&manager(s,id)&&b.room==='lobby'&&b.action!=='emoji'?'lobby':roomKey(s,id)
+      check(b.room===room,'Режим эфира изменился')
+      const messages=s[room]??=[]
+      if(b.action==='chat'){
+        check(!s.pauses?.[room],'Чат приостановлен ведущим')
+        check(!q?.open||q.live!==s.live||room==='lobby'||q.answers.some(a=>a.id===id),'Сначала отправьте ответ на квиз')
+        s.serial=(s.serial||0)+1
+        messages.push({id:s.serial,name,avatar,text:clean(b.text,500),time:now,votes:Array.from({length:10},()=>[])})
+        if(messages.length>100)messages.shift()
+      }else{
+        check(Number.isInteger(b.emoji)&&b.emoji>=0&&b.emoji<10,'Неизвестная реакция')
+        if(b.action==='react'){
+          const msg=messages.find(m=>m.id===b.message)
+          check(msg,'Сообщение недоступно')
+          const list=msg.votes[b.emoji],i=list.indexOf(id)
+          if(i===-1)list.push(id)
+          else list.splice(i,1)
+        }else{
+          s.serial=(s.serial||0)+1
+          s.flights=[...(s.flights??[]).slice(-49),{id:s.serial,emoji:b.emoji,time:now,room}]
+        }
+      }
+      return s
+    }
+    if(b.action==='answer'){
+      check(q?.open&&q.id===b.round&&q.live===s.live&&(s.live||manager(s,id)),'Приём ответов закрыт')
+      const value=clean(b.value)
+      if(q.type==='choice')check(q.options.includes(value),'Выберите вариант')
+      if(q.type==='number')check(/^-?\d+([.,]\d+)?$/.test(value)&&Number.isFinite(Number(value.replace(',','.'))),'Введите число')
+      const old=q.answers.find(a=>a.id===id)
+      if(old?.value===value)return s
+      const answer={id,name,avatar,value,time:now,eligible:q.type==='choice'?q.correct.includes(value):null}
+      if(old)Object.assign(old,answer)
+      else q.answers.push(answer)
+      return s
+    }
+    check(manager(s,id))
+    check(b.version===s.version,'Данные изменились. Проверьте состояние и повторите действие')
+    s.version++
+    if(b.action==='pauseChat'){
+      check(typeof b.paused==='boolean')
+      s.pauses??={}
+      const room=b.room??roomKey(s,id)
+      check(room===roomKey(s,id)||(!s.live&&room==='lobby'),'Режим эфира изменился')
+      s.pauses[room]=b.paused
+    }else if(b.action==='theme'){
+      check(validTheme(b.theme),'Неизвестное оформление')
+      s.theme=b.theme
+    }else if(b.action==='role'){
+      check(id===owner&&b.target!==owner&&s.users.some(u=>u.id===b.target))
+      check(['member','editor'].includes(b.role))
+      s.editors=s.editors.filter(x=>x!==b.target)
+      if(b.role==='editor')s.editors.push(b.target)
+    }else if(b.action==='source'){
+      check(!s.live,'Сначала вернитесь в репетицию')
+      const url=new URL(clean(b.url,2000))
+      check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
+      if(b.title!==undefined)s.title=clean(b.title,120)
+      s.source=url.href
+    }else if(b.action==='mode'){
+      check(typeof b.live==='boolean'&&s.live!==b.live)
+      if(b.live)check(s.source&&!q?.open,'Укажите источник и закройте тестовый квиз')
+      for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
+      if(b.live)s.session=s.version
+      s.ended=!b.live
+      s.live=b.live
+    }else if(b.action==='prepare'){
+      check(!s.live&&s.ended,'Эфир уже подготовлен')
+      s.ended=false
+    }else if(b.action==='start'){
+      check(!q?.open,'Сначала закройте предыдущий вопрос')
+      startRound(s,question(b),now)
+    }else if(['saveDraft','removeDraft','launchDraft'].includes(b.action)){
+      s.drafts??=[]
+      if(b.action==='saveDraft'&&b.draftId==null){
+        const saved={...question(b),id:s.version,revision:s.version}
+        if(b.rehearse){
+          check(!s.live&&!q?.open,'Для пробного запуска нужна свободная репетиция')
+          startRound(s,saved,now)
+        }
+        s.drafts.push(saved)
+        return s
+      }
+      const index=s.drafts.findIndex(d=>d.id===b.draftId)
+      check(index>=0,'Этот черновик уже запущен или удалён')
+      const draft=s.drafts[index]
+      check(draft.revision===b.revision,'Черновик изменён. Откройте его заново')
+      if(b.action==='saveDraft'){
+        s.drafts[index]={...question(b),id:draft.id,revision:s.version}
+      }else{
+        if(b.action==='launchDraft'){
+          check(!q?.open,'Сначала закройте приём ответов на текущий вопрос')
+          startRound(s,draft,now)
+          if(!s.live)return s
+        }
+        s.drafts.splice(index,1)
+      }
+    }else{
+      if(b.action!=='stop')q=s.rounds.find(r=>r.id===b.round)
+      const lastArchive=s.rounds.findLastIndex(r=>r.archived)
+      check(q&&s.rounds.indexOf(q)>lastArchive&&b.round===q.id&&q.live===s.live,'Раунд завершён')
+      if(b.action==='stop'){check(q.open);q.open=false;return s}
+      check(!q.open,'Закройте приём ответов')
+      const pool=q.answers.filter(a=>a.eligible&&!q.history.some(w=>w.id===a.id))
+      if(b.action==='mark'){
+        const a=q.answers.find(a=>a.id===b.target)
+        check(a&&typeof b.eligible==='boolean'&&!q.history.some(w=>w.id===a.id))
+        a.eligible=b.eligible
+      }else if(['pick','draw'].includes(b.action)){
+        check(pool.length,'Нет доступных участников')
+        const count=b.action==='draw'?(b.count??1):1
+        check(Number.isInteger(count)&&count>=1&&count<=pool.length,'Проверьте число победителей')
+        for(let i=0;i<count;i++){
+          let winner
+          if(b.action==='pick')winner=pool.find(a=>a.id===b.target)
+          else{
+            const limit=2**32-(2**32%pool.length)
+            let n
+            do{n=crypto.getRandomValues(new Uint32Array(1))[0]}while(n>=limit)
+            winner=pool[n%pool.length]
+          }
+          check(winner,'Участник недоступен')
+          q.history.push({id:winner.id,name:winner.name,method:b.action,by:id,time:now})
+          pool.splice(pool.indexOf(winner),1)
+        }
+        q.announced=false
+      }else if(b.action==='announce'){
+        check(q.history.length&&typeof b.show==='boolean')
+        if(b.show){
+          check(!current(s).open,'Дождитесь окончания текущего вопроса')
+          const winner=b.target===undefined?q.history.at(-1):q.history.find(w=>w.id===b.target)
+          check(winner,'Победитель не найден')
+          for(const r of s.rounds)r.announced=false
+          q.announcedId=winner.id
+        }
+        q.announced=b.show
+      }else throw Error('Неизвестное действие')
+    }
+    return s
+  }
+  return {initial,apply,view,manager,role}
+}
+if(typeof module!=='undefined')module.exports=createStudio
+
+const cast=[{id:'owner',name:'Владелец',fullName:'Волков Алексей'},{id:'a',name:'Анна Соколова'},{id:'b',name:'Илья Волков'},{id:'c',name:'Ольга Орлова'}]
+function seed(){
+ let s=game.initial()
+ s.source='https://demo.invalid/'
+ for(const u of cast.filter(Boolean))s=game.apply(s,u,{action:'presence'})
+ s=game.apply(s,cast[0],{action:'role',version:0,target:'a',role:'editor'})
+ return s
+}
+
+const game=createStudio('owner',themes),keyName='wfmt-sandbox-1'
+// Demo links select a seeded profile only. Stored permissions still apply.
+const demoProfile=typeof location==='undefined'?'':new URLSearchParams(location.search).get('demo')
+let actor=demoProfile==='editor'?1:demoProfile==='viewer'?2:0
+const demo=document.getElementById('demo')
+demo.removeAttribute('style');demo.hidden=false
+demo.innerHTML='<small>Демо</small><label>Профиль <span class="selectWrap"><select id="actor">'+cast.map((u,i)=>'<option value="'+i+'">'+u.name+'</option>').join('')+'</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><button id="blank">Сбросить</button>'
+document.getElementById('actor').value=String(actor)
+let memory=seed()
+function localStudio(b){
+ try{memory=JSON.parse(localStorage.getItem(keyName))||memory}catch{}
+ const u=cast[actor]
+ if(b){
+ memory=game.apply(memory,u,b)
+ try{localStorage.setItem(keyName,JSON.stringify(memory))}catch{demo.querySelector('small').textContent='Локальная репетиция · сохранение недоступно'}
+ }
+ if(u&&!b)memory=game.apply(memory,u,{action:'presence'})
+ const v=game.view(memory,u?.id)
+ const options=el('actor').options
+ if(options)cast.forEach((person,i)=>{
+  const label=person.name+' · '+roles[game.role(memory,person.id)]
+  if(options[i].textContent!==label)options[i].textContent=label
+ })
+ v.firstName=u.fullName?.split(' ').at(-1)||u.name.split(' ')[0]
+ v.fullName=u.fullName||u.name.split(' ').reverse().join(' ')
+ v.title=memory.title||'Новогодний дайджест'
+ return v
+}
+document.getElementById('actor').onchange=e=>{
+ screen="room";closeComposer();el('draftStatus').textContent='';actor=Number(e.target.value);state=null;screenKey=null;el('panel').replaceChildren();el('error').textContent='';update()
+}
+document.getElementById('blank').onclick=async()=>{
+ if(await verifyAction('Удалить только локальные тестовые раунды и настройки?')){
+ try{localStorage.removeItem(keyName)}catch{}
+ location.reload()
+ }
+}
+addEventListener('storage',e=>{if(e.key===keyName){if(e.newValue===null)memory=seed();refreshRoom()}})
+
+const el=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const roles={owner:'Администратор',editor:'Редактор',member:'Зритель'}
+const btn=(title,action,args={},cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-args="'+esc(JSON.stringify(args))+'" '+(disabled?'disabled':'')+'>'+title+'</button>'
+let state,screenKey,working=false,queue=Promise.resolve(),connectionError=''
+async function request(b){
+ if(typeof localStudio==='function')return localStudio(b)
+ const r=await fetch('/api/studio',{signal:AbortSignal.timeout(12000),cache:'no-store',...(b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{})})
+ const data=await r.json()
+ if(r.status===401){signInOnly(data.loginEnabled);return null}
+ if(data.studioDenied){signInOnly(false);location.replace('/');return null}
+ if(!r.ok)throw Error(data.error||'Проверьте доступ')
+ return data
+}
+function update(b){
+ if(!b&&working)return queue
+ working=true
+ const next=queue.then(()=>perform(b))
+ queue=next
+ next.finally(()=>{
+  if(queue!==next)return
+  working=false
+  if(pendingRefresh){pendingRefresh=false;refreshRoom()}
+ })
+ return next
+}
+async function perform(b){
+ try{
+  if(b)el('error').textContent=''
+  const s=await request(b)
+  if(!s)return false
+  connectLive()
+  if(connectionError&&el('error').textContent===connectionError)el('error').textContent=''
+  connectionError=''
+
+  if(b&&!['chat','react','emoji','answer'].includes(b.action))afterQuizAction(b,s)
+
+  clockOffset=s.now-Date.now()
+  const comparable=x=>JSON.stringify(x,(k,v)=>k==='seen'||k==='now'?undefined:v)
+  if(comparable(s)!==comparable(state)||b){state=s;render(s)}
+  return true
+ }catch(e){el('error').textContent=e.message;if(!b)connectionError=e.message;return false}
+}
+
+function verifyAction(text,button){
+ const box=el('verify')
+ if(typeof box.showModal!=='function')return confirm(text)
+ if(box.open)return false
+ el('confirmText').textContent=text
+ el('approve').textContent=button||'Подтвердить'
+ return new Promise(resolve=>{
+  box.oncancel=()=>resolve(false)
+  box.onclose=()=>resolve(false)
+  el('reject').onclick=()=>{resolve(false);box.close()}
+  el('approve').onclick=()=>{resolve(true);box.close()}
+  box.showModal()
+ })
+}
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-action]')
+ if(!a)return
+ const action=a.dataset.action,args=JSON.parse(a.dataset.args)
+ if(draftAction(action,args)||workspaceAction(action,args))return
+ const who=a.closest('article')?.querySelector('strong,b')?.firstChild?.textContent
+ const quiz=action==='launchDraft'||action==='removeDraft'?state.drafts.find(d=>d.id===args.draftId):null
+ const selectedRound=state.rounds?.find(r=>r.id===args.round)
+ if(action==='draw'){
+  const count=el('drawCount')
+  if(!count||!count.reportValidity())return
+  args.count=Number(count.value)
+ }
+ const prompt=action==='draw'?'Выбрать случайно: '+args.count+' · «'+selectedRound?.title+'»?':quiz?a.textContent+' «'+quiz.title+'»?':action==='mode'?(args.live?'Начать трансляцию для всех зрителей? Квиз запускается отдельно.':'Остановить показ для зрителей и завершить активный квиз?'):a.textContent+(who?' · '+who:'')+(selectedRound?' · №'+selectedRound.id+' «'+selectedRound.title+'»':'')+'?'
+ const command={action,version:state.version,round:state.rounds?.at(-1)?.id,...args}
+ if(['mode','draw','pick','stop','announce','launchDraft','removeDraft'].includes(action)&&!await verifyAction(prompt,a.textContent))return
+ if(state)runAction(a,command)
+})
+
+document.addEventListener('submit',async e=>{
+ if(e.target.id==='logoutForm'){
+  if(typeof localStudio==='function'){
+   e.preventDefault();signInOnly(false)
+   el('loginHint').textContent='Вы вышли из демо. Данные репетиции сохранены.'
+   el('resumeDemo').hidden=false
+   el('resumeDemo').onclick=()=>{signedOut=false;update()}
+  }
+  return
+ }
+ e.preventDefault()
+
+ const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
+ if(f===composer){
+  const immediate=e.submitter===el('startNow')&&!editing&&!state.rounds.at(-1)?.open
+  b.action=immediate&&state.live?'start':'saveDraft'
+  if(immediate&&!state.live)b.rehearse=true
+  if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить для всех'))return
+  if(editing){b.draftId=editing.id;b.revision=editing.revision}
+  b.options=d.getAll('opt')
+  b.correct=d.getAll('correct').map(Number)
+  if(b.type==='choice'&&!b.correct.length){
+   el('gradingHint').textContent='Отметьте хотя бы один верный ответ перед сохранением.'
+   el('opts').querySelector('[name=correct]')?.focus()
+   return
+  }
+ }
+ runAction(e.submitter,b)
+
+
+})
+
+async function runAction(button,command){
+ if(!button?.setAttribute)return update(command)
+ if(button.disabled)return false
+ button.disabled=true
+ button.setAttribute('aria-busy','true')
+ try{return await update(command)}
+ finally{
+  button.removeAttribute('aria-busy')
+  button.disabled=false
+ }
+}
+function buildChoices(n=2){
+ const o=el('opts')
+ if(!o)return
+ const active=el('type').value==='choice'
+ o.hidden=!active
+ while(o.children.length>n)o.lastElementChild.remove()
+ while(o.children.length<n){
+ const i=o.children.length
+ o.insertAdjacentHTML('beforeend','<div class="row"><input aria-label="Вариант '+(i+1)+'" style="flex:1;min-width:110px" maxlength="250" name="opt" placeholder="Вариант '+(i+1)+'"><label><input type="checkbox" aria-label="Верный вариант '+(i+1)+'" name="correct" value="'+i+'"> Верный</label></div>')
+ }
+ el('gradingHint').textContent=active?'Зритель выбирает один вариант. Отметьте все ответы, которые можно засчитать автоматически.':'После закрытия квиза проверьте ответы вручную. Нажмите «Засчитать» у тех, кто участвует в розыгрыше.'
+ el('adjust').hidden=!active
+ const adjust=el('adjust').querySelectorAll('button')
+ if(adjust.length===2){
+  adjust[0].disabled=n>=10
+  adjust[1].disabled=n<=2
+ }
+ el('error').textContent=''
+}
+
+let hlsLoader
+function releaseMedia(video){
+ video._generation=(video._generation||0)+1
+ video._source=''
+ video._hls?.destroy()
+ video._hls=null
+ video.pause()
+ video.removeAttribute('src')
+ video.load()
+}
+function loadMedia(video,src,autoplay,report){
+ if(video._source===src)return
+ releaseMedia(video)
+ const current=()=>video._generation===generation&&video._source===src
+ const generation=video._generation
+ video._source=src
+ const start=()=>{if(autoplay&&current())video.play().catch(()=>report('Нажмите «Воспроизвести» для начала просмотра'))}
+ if(!/\.m3u8(?:[?#]|$)/i.test(src)||video.canPlayType('application/vnd.apple.mpegurl')){
+  video.src=src
+  start()
+  return
+ }
+ if(!hlsLoader)hlsLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='/assets/hls.min.js'
+  script.onload=()=>window.Hls?.isSupported()?resolve(window.Hls):reject()
+  script.onerror=reject
+  document.head.appendChild(script)
+ })
+ hlsLoader.then(Hls=>{
+  if(!current())return
+  const hls=video._hls=new Hls({enableWorker:false})
+  hls.on(Hls.Events.ERROR,(_,event)=>{
+   if(current()&&event.fatal){report('Поток недоступен. Проверьте адрес и доступ к HLS.');releaseMedia(video)}
+  })
+  hls.on(Hls.Events.MANIFEST_PARSED,start)
+  hls.loadSource(src)
+  hls.attachMedia(video)
+ }).catch(()=>{hlsLoader=null;if(!current())return;releaseMedia(video);report('HLS недоступен. Проверьте установку hls.js на сервере.')})
+}
+
+let clockOffset=0,screen='room',ready=false,roomLoaded=false
+const frame=el('roomFrame')
+
+function navigate(to){
+ screen=state?.users&&to==='studio'?'studio':'room'
+ const watching=screen==='room'
+ el('desk').hidden=watching
+ frame.hidden=!watching
+ el('navStudio').hidden=!state?.users||!watching
+ el('navViewer').hidden=watching
+ el('demo').hidden=typeof localStudio!=='function'
+ document.body.classList.toggle('watching',watching)
+ const preview=el('player').querySelector('video')
+ if(preview&&watching&&preview._source)releaseMedia(preview)
+ if(preview&&!watching&&state.source)loadMedia(preview,state.source,false,msg=>{el('error').textContent=msg})
+ if(watching){
+  if(!roomLoaded){
+   roomLoaded=true
+   frame.srcdoc=viewerHTML.replace('const connected=false','const connected=true')
+  }
+ }
+ renderStudioChat()
+ syncRoom()
+}
+
+function syncRoom(ack,error){
+ if(!ready||!state)return
+ const {users,rounds,drafts,version,session,lobby,...data}=state
+ data.now=Date.now()+clockOffset
+ data.dark=skin.dataset.theme==='dark'
+ data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])
+ frame.contentWindow.postMessage({kind:'room-state',data,ack,error,watching:screen==='room'},'*')
+}
+// Fullscreen on the host keeps touch coordinates inside the rotated iframe.
+let phoneSession=null
+function endPhone(){
+ const session=phoneSession
+ if(!session)return
+ phoneSession=null
+ document.body.classList.toggle('phonePlayer',false)
+ if(session.locked)window.screen.orientation.unlock()
+ if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{})
+}
+async function startPhone(){
+ const session=phoneSession={locked:false}
+ document.body.classList.toggle('phonePlayer',true)
+ if(!document.fullscreenEnabled)return
+ try{
+  await document.documentElement.requestFullscreen()
+  if(phoneSession!==session||!document.fullscreenElement)return
+  const orientation=window.screen?.orientation
+  if(!orientation?.lock)return
+  await orientation.lock('landscape')
+  if(phoneSession===session)session.locked=true
+  else if(!phoneSession)orientation.unlock()
+ }catch{} // Portrait CSS handles embedded browsers and unavailable orientation lock.
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(phoneSession&&!document.fullscreenElement){
+  endPhone()
+  document.body.classList.toggle('immersive',false)
+  frame.contentWindow.postMessage({kind:'exit-phone'},'*')
+ }
+})
+window.addEventListener('message',async e=>{
+ if(e.data?.kind!=='room-action'||!state||!e.data.body)return
+ const b=e.data.body
+
+ if(chatLoaded&&e.source===studioFrame.contentWindow)return studioMessage(b)
+
+ if(e.source!==frame.contentWindow)return
+ if(b.action==='expanded'){
+  const expanded=screen==='room'&&b.on===true
+  document.body.classList.toggle('immersive',expanded)
+  if(!expanded)endPhone()
+  else if(b.phone&&!phoneSession)startPhone()
+  return
+ }
+ if(b.action==='brightness'){if(b.dark!==(skin.dataset.theme==='dark'))toggleLight();return}
+ if(b.action==='ready'){ready=true;syncRoom();return}
+ if(!['answer','chat','react','emoji'].includes(b.action))return
+ const ok=await update(b)
+ syncRoom(b,ok?null:el('error').textContent||'Повторите отправку')
+})
+function tick(){
+ const q=state?.rounds?.at(-1)
+ const deadline=q?.open?q.endsAt:state?.quiz?.endsAt
+ if(deadline==null)return
+ const seconds=Math.max(0,Math.ceil((deadline-Date.now()-clockOffset)/1000))
+ const clock=el('clock')
+ if(clock)clock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
+ if(seconds===0&&!working)update()
+}
+setInterval(tick,250)
+
+const account=el('account'),profileButton=el('profileButton'),profileMenu=el('profileMenu')
+let accountKey='',peopleKey='',signedOut=false,stream=null,onlineStream=false,pendingRefresh=false
+function menu(open){
+ profileMenu.hidden=!open
+ profileButton.setAttribute('aria-expanded',String(open))
+}
+profileButton.onclick=()=>menu(profileMenu.hidden)
+document.addEventListener('pointerdown',e=>{if(!account.contains(e.target))menu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!profileMenu.hidden){menu(false);profileButton.focus()}
+})
+document.addEventListener('focusin',e=>{if(!account.contains(e.target))menu(false)})
+window.addEventListener('blur',()=>{if(document.activeElement===frame)menu(false)})
+el('lightSwitch').onclick=toggleLight
+function renderAccount(s){
+ signedOut=false
+ el('loginScreen').hidden=true
+ el('siteNav').hidden=false
+ const key=JSON.stringify([s.firstName,s.fullName,s.profile,s.avatar,s.role])
+ const dark=skin.dataset.theme==='dark'
+ el('lightSwitch').title=dark?'Включить светлую тему':'Включить тёмную тему'
+ el('lightSwitch').setAttribute('aria-label',el('lightSwitch').title)
+ if(accountKey===key)return
+ menu(false)
+ accountKey=key
+ el('fullName').textContent=s.fullName||s.profile
+ el('myRole').textContent=roles[s.role]
+ el('profileInitial').textContent=Array.from((s.firstName||s.profile||'').trim())[0]?.toLocaleUpperCase('ru')||''
+ const image=el('userPhoto')
+ image.hidden=!s.avatar
+ image.onerror=()=>{image.hidden=true}
+ if(s.avatar)image.src=s.avatar
+ else image.removeAttribute('src')
+ profileButton.title='Мой профиль'
+}
+function signInOnly(enabled){
+ signedOut=true
+ stream?.close();stream=null;onlineStream=false
+ menu(false)
+ if(state){
+  state=null;accountKey=peopleKey='';screenKey=null;screen='room'
+  ready=roomLoaded=false
+  frame.removeAttribute('srcdoc')
+  for(const id of ['fullName','myRole','profileInitial'])el(id).replaceChildren()
+
+  clearStudioChat()
+  const media=el('player').querySelector('video')
+  if(media)releaseMedia(media)
+  for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','head','roleStatus'])el(id).replaceChildren()
+  el('winnerQuery').value=''
+  resetAudience()
+  closeComposer();el('look').close();el('verify').close()
+
+  el('userPhoto').removeAttribute('src')
+ }
+
+ el('desk').hidden=true
+
+ frame.hidden=el('siteNav').hidden=true
+ document.body.classList.toggle('watching',false)
+ document.body.classList.toggle('immersive',false)
+ el('loginScreen').hidden=false
+ el('loginLink').hidden=!enabled
+ el('loginHint').textContent=enabled?'Войдите с корпоративным аккаунтом, чтобы подключиться к трансляции.':'Вход через Lark пока не настроен. Обратитесь к организатору.'
+}
+
+const personControls=['personQuery','presenceFilter','roleFilter','peopleOrder']
+const pageSize=25
+let peoplePage=0
+function resetAudience(){
+ for(const id of personControls)el(id).value=''
+ peoplePage=0
+ peopleKey=''
+}
+function changePeoplePage(n){
+ peoplePage=n
+ renderPeople(state)
+}
+el('personQuery').oninput=()=>changePeoplePage(0)
+for(const id of personControls.slice(1))el(id).onchange=()=>changePeoplePage(0)
+el('resetPeople').onclick=()=>{resetAudience();renderPeople(state)}
+el('prevPeople').onclick=()=>changePeoplePage(peoplePage-1)
+el('nextPeople').onclick=()=>changePeoplePage(peoplePage+1)
+const normalizeName=value=>value.trim().toLocaleLowerCase('ru').replaceAll('ё','е')
+function renderPeople(s){
+ const list=el('people')
+ if(!s?.users){
+  resetAudience()
+  list.replaceChildren()
+  for(const id of ['roleStatus','peopleRange','audienceTotal'])el(id).textContent=''
+  return
+ }
+ const controls=personControls.map(id=>el(id).value)
+ const key=JSON.stringify([s.role,controls,peoplePage,s.users.map(u=>[u.id,u.name,u.avatar,u.role,u.online])])
+ if(key===peopleKey)return
+ peopleKey=key
+ const [term,presence,role,order]=controls
+ const words=normalizeName(term).split(/\s+/)
+ const rank={owner:0,editor:1,member:2}
+ const matching=s.users.filter(u=>(!presence||u.online===(presence==='online'))&&(!role||u.role===role)&&words.every(word=>normalizeName(u.name).includes(word)))
+ matching.sort((a,b)=>{
+  const priority=order==='role'?rank[a.role]-rank[b.role]:!order?Number(b.online)-Number(a.online):0
+  return priority||a.name.localeCompare(b.name,'ru',{numeric:true})*(order==='desc'?-1:1)
+ })
+ peoplePage=Math.max(0,Math.min(peoplePage,Math.ceil(matching.length/pageSize)-1))
+ const start=peoplePage*pageSize
+ el('audienceTotal').textContent='В сети '+s.users.filter(u=>u.online).length+' · Всего '+s.users.length
+ el('peopleRange').textContent=matching.length?(start+1)+'–'+Math.min(start+pageSize,matching.length)+' из '+matching.length:'Нет совпадений'
+ el('prevPeople').disabled=!peoplePage
+ el('nextPeople').disabled=start+pageSize>=matching.length
+ for(const id of ['prevPeople','nextPeople'])el(id).hidden=matching.length<=pageSize
+ el('resetPeople').disabled=!controls.some(Boolean)
+ const owner=s.role==='owner'
+ const rows=matching.slice(start,start+pageSize).map(u=>{
+  const select=owner&&u.role!=='owner'?
+   '<span class="selectWrap"><select aria-label="Роль · '+esc(u.name)+'" data-user="'+esc(u.id)+'">'+
+    ['member','editor'].map(r=>'<option value="'+r+'" '+(r===u.role?'selected':'')+'>'+roles[r]+'</option>').join('')+'</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>':
+   '<small>'+roles[u.role]+'</small>'
+  return '<article class="row">'+portrait(u)+'<strong>'+esc(u.name)+'<br><small>'+(u.online?'● В сети':'Не в сети')+'</small></strong>'+select+'</article>'
+ })
+ list.innerHTML=rows.join('')||'<p>Попробуйте другое имя или сбросьте фильтры.</p>'
+}
+el('people').onchange=async e=>{
+ const input=e.target,target=input.dataset.user
+ const user=state?.users?.find(u=>u.id===target)
+ if(!user||state.role!=='owner'||user.role==='owner'||user.role===input.value)return
+ const role=input.value
+ input.disabled=true
+ const status=el('roleStatus')
+ status.textContent='Сохраняем роль…'
+ const ok=await update({action:'role',target,role,version:state.version})
+ if(!ok){await update();if(state){peopleKey='';renderPeople(state)}}
+ if(state?.role==='owner')status.textContent=ok?user.name+' · '+roles[role]:'Роль не изменена. '+el('error').textContent
+}
+
+function refreshRoom(){
+ if(signedOut)return
+ if(working){pendingRefresh=true;return}
+ update()
+}
+function connectLive(){
+ if(stream||typeof EventSource==='undefined'||typeof localStudio==='function'||signedOut)return
+ const channel=stream=new EventSource('/api/events')
+ let scheduled=false
+ channel.onmessage=()=>{
+  if(channel!==stream)return
+  onlineStream=true
+  if(scheduled)return
+  scheduled=true
+  setTimeout(()=>{scheduled=false;if(stream===channel)refreshRoom()},65)
+ }
+ channel.onerror=()=>{
+  if(stream!==channel)return
+  onlineStream=false
+  if(channel.readyState===2){channel.close();stream=null}
+  refreshRoom()
+ }
+}
+
+// Reuse the viewer's chat and quiz composer without loading another video.
+const studioFrame=el('chatFrame')
+let chatReady=false,chatLoaded=false,showLobby=true,chatMode=null
+function clearStudioChat(){
+ chatReady=chatLoaded=false
+ chatMode=null
+ showLobby=true
+ studioFrame.removeAttribute('srcdoc')
+}
+function currentChat(){
+ return !state.live&&showLobby&&state.lobby?'lobby':state.room
+}
+function renderStudioChat(){
+ if(!state?.users){if(chatLoaded)clearStudioChat();return}
+ if(screen!=='studio')return
+ if(!chatLoaded){
+  chatLoaded=true
+  studioFrame.srcdoc=viewerHTML.replace('const connected=false','const connected=true')
+   .replace('<html lang="ru"','<html lang="ru" data-chat-only="true"')
+ }
+ if(chatMode!==state.live){showLobby=true;chatMode=state.live}
+ const lobby=currentChat()==='lobby'
+ el('chatChannels').hidden=state.live
+ el('lobbyTab').setAttribute('aria-pressed',String(lobby))
+ el('teamTab').setAttribute('aria-pressed',String(!lobby))
+ el('teamTab').textContent=!state.live&&state.quiz?'Команда · квиз':'Команда'
+ el('studioChatTitle').textContent=state.live?'Чат эфира':'Чат'
+ el('chatDescription').textContent=state.live?'Сообщения видят все участники эфира.':lobby?(state.ended?'Чат зрителей после завершения эфира.':'Сообщения видят зрители, ожидающие эфир.'):'Только для администратора и редакторов.'
+ const paused=lobby?state.lobby.chatPaused:state.chatPaused
+ el('pauseRoom').setAttribute('aria-pressed',String(!!paused))
+ el('pauseRoom').textContent=paused?'Возобновить чат':'Пауза чата'
+ sendStudioChat()
+}
+function sendStudioChat(ack,error){
+ if(!state?.users||!chatReady||screen!=='studio')return
+ const room=currentChat(),lobby=room==='lobby'
+ const channel=lobby?state.lobby:state
+ const {role,profile,theme,title,live,online}=state
+ const data={role,profile,theme,title,live,online,room,chat:channel.chat,chatPaused:channel.chatPaused,
+  source:'',flights:[],quiz:lobby?null:state.quiz,winner:null,now:Date.now()+clockOffset,
+  dark:skin.dataset.theme==='dark',profileKey:JSON.stringify([role,profile])}
+ studioFrame.contentWindow.postMessage({kind:'room-state',data,ack,error,watching:false},'*')
+}
+el('lobbyTab').onclick=()=>{showLobby=true;renderStudioChat()}
+el('teamTab').onclick=()=>{showLobby=false;renderStudioChat()}
+el('pauseRoom').onclick=()=>{
+ if(!state?.users)return
+ const room=currentChat()
+ const channel=room==='lobby'?state.lobby:state
+ runAction(el('pauseRoom'),{action:'pauseChat',room,paused:!channel.chatPaused,version:state.version})
+}
+async function studioMessage(b){
+ if(!state?.users)return
+ if(b.action==='ready'){chatReady=true;sendStudioChat();return}
+ if(screen!=='studio'||!['answer','chat','react'].includes(b.action))return
+ const room=currentChat()
+ if(b.action==='answer'?room==='lobby'||b.round!==state.quiz?.id:b.room!==room)return
+ const ok=await update(b)
+ if(state?.users&&currentChat()===room)sendStudioChat(b,ok?null:el('error').textContent||'Повторите отправку')
+}
+
+// The composer stays mounted while polling updates answers and round controls.
+const composer=el('composer'), draftList=el('draftList')
+const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
+let editing=null
+function closeComposer(){
+ parked=false
+ composer.hidden=true
+ composer.reset()
+ el('opts').replaceChildren()
+ editing=null
+ el('newQuiz').hidden=false
+ el('newQuiz').setAttribute('aria-expanded','false')
+}
+function openComposer(draft=null){
+ if(!state?.drafts||!composer.hidden)return
+ page='quiz'
+ quizDetail=true
+ editing=draft
+ el('newQuiz').hidden=true
+ el('newQuiz').setAttribute('aria-expanded','true')
+ composer.hidden=false
+ el('error').textContent=''
+ el('draftStatus').textContent=''
+ el('question').value=draft?.title||''
+ el('duration').value=draft?.duration??60
+ el('type').value=draft?.type||'choice'
+ buildChoices(Math.max(2,draft?.options.length||0))
+ if(draft)draft.options.forEach((v,i)=>{
+   const row=el('opts').children[i]
+   row.querySelector('[name=opt]').value=v
+   row.querySelector('[name=correct]').checked=draft.correct.includes(v)
+ })
+ renderDrafts(state);renderWorkspace(state)
+ el('question').focus()
+}
+function renderDrafts(s){
+ const box=el('quizTools')
+ box.hidden=!s.drafts
+ if(!s.drafts){
+  closeComposer()
+  updateBlock('draftList','')
+  el('draftStatus').textContent=''
+  return
+ }
+ const open=!!s.rounds.at(-1)?.open
+ const status=el('draftStatus')
+ if(!open && status.dataset.launch==='yes'){
+  status.textContent=''
+  delete status.dataset.launch
+ }
+ el('quizHint').textContent=open?'Идёт приём ответов. Можно сохранить следующие вопросы. Для запуска закройте текущий раунд.':
+   s.live?'Сохраните вопросы заранее. Нажмите «Запустить для всех» у нужного квиза, когда придёт время.':'Подготовьте квизы для эфира. Пробный запуск виден только в студии и сохраняет квиз в списке.'
+ el('startNow').hidden=open||!!editing
+ el('saveQuiz').textContent=editing?'Сохранить изменения':'Сохранить квиз'
+ el('saveQuiz').className='primary'
+ el('startNow').className=''
+ el('startNow').textContent=s.live?'Запустить для всех':'Пробный запуск'
+ const items=s.drafts.map(d=>{
+  const ref={draftId:d.id,revision:d.revision}
+  return '<article class="quizLine"><div><strong>'+esc(d.title)+'</strong><small>'+quizTypes[d.type]+' · '+d.duration+' с</small></div><div class="row">'+
+   btn('Просмотр','selectDraft',{draftId:d.id})+btn('Изменить','editDraft',ref,'',!composer.hidden)+
+   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',open||editing?.id===d.id)+'</div></article>'
+ })
+ const html=items.length?'<summary>Готовы к запуску · '+items.length+'</summary>'+items.join(''):''
+ el('firstQuiz').hidden=!!items.length||!!s.rounds.length
+ updateBlock('draftList',html)
+ draftList.hidden=!items.length
+}
+el('newQuiz').onclick=()=>{
+ if(!parked)return openComposer()
+ parked=false
+ quizDetail=true
+ renderWorkspace(state)
+ el('question').focus()
+}
+el('cancelQuiz').onclick=()=>{quizDetail=false;closeComposer();renderDrafts(state);renderWorkspace(state);el('error').textContent=''}
+function draftAction(action,args){
+ if(action==='editDraft'){
+  const draft=state.drafts.find(d=>d.id===args.draftId)
+  if(draft)openComposer(draft)
+  return true
+ }
+ return false
+}
+function afterQuizAction(b,s){
+ if(b.action==='saveDraft'&&!b.rehearse)selectQuiz('draft',b.draftId??s.drafts.at(-1).id)
+ if(['start','launchDraft'].includes(b.action)||b.rehearse)selectQuiz('round',s.rounds.at(-1).id)
+ if(b.action==='removeDraft'){selectQuiz(null,null);quizDetail=false}
+ if(['start','launchDraft','saveDraft'].includes(b.action)){
+  quizDetail=true
+  if(!s.live&&(b.rehearse||b.action==='launchDraft'))showLobby=false
+ }
+ if(b.action==='mode')quizDetail=false
+
+ if(['saveDraft','start'].includes(b.action))closeComposer()
+ if(b.action==='saveDraft')draftList.open=true
+ const feedback={saveDraft:'Квиз сохранён. Его можно запустить сейчас или позже.',removeDraft:'Квиз удалён',start:'Квиз запущен',launchDraft:'Квиз запущен',stop:'Приём ответов закрыт'}
+ el('draftStatus').dataset.launch=b.rehearse||['start','launchDraft'].includes(b.action)?'yes':'no'
+ el('draftStatus').textContent=b.rehearse?'Пробный квиз запущен и сохранён для эфира.':feedback[b.action]||''
+}
+
+const skin=document.documentElement
+let preferred='dark'
+try{preferred=localStorage.getItem('wfmt-studio-mode')||preferred}catch{}
+skin.dataset.theme=preferred
+
+function setSkin(s){
+ skin.dataset.skin=s.theme
+ const box=el('appearance')
+ box.hidden=!s.users
+ if(!s.users){box.replaceChildren();el('look').close();return}
+ if(box.dataset.selected===s.theme&&box.children.length)return
+ box.dataset.selected=s.theme
+ box.innerHTML='<h2>Оформление эфира</h2><div class="choices">'+themes.map(t=>'<button type="button" aria-pressed="'+(t.id===s.theme)+'" data-style="'+t.id+'"><span style="background:'+esc(t.swatch)+'">'+(t.id==='digest'?'✦　 ˚　✧':'Aa')+'</span>'+esc(t.name)+(t.id===s.theme?' ✓':'')+'</button>').join('')+'</div><p><small>Выберите тему, чтобы посмотреть её перед применением.</small></p>'
+ for(const button of box.querySelectorAll('button'))button.onclick=()=>openLook(button.dataset.style)
+}
+let candidate,openingVersion
+function openLook(id){
+ if(!state.users)return
+ candidate=id;openingVersion=state.version
+ const t=themes.find(t=>t.id===id)
+ el('lookTitle').textContent=t.name
+ el('useStyle').disabled=id===state.theme
+ el('useStyle').textContent=id===state.theme?'Уже применяется':typeof localStudio==='function'?'Применить в демо':'Применить для всех'
+ el('previewStyle').value=id
+ if(!el('look').open)el('look').showModal()
+ el('sample').srcdoc=viewerHTML.replace('/*START_TEST*/',el('withQuiz').checked?"scenario('0')":"").replace('data-skin="standard"','data-skin="'+id+'"')
+}
+function enablePreview(){
+ el('previewStyle').innerHTML=themes.map(t=>'<option value="'+t.id+'">'+esc(t.name)+'</option>').join('')
+ el('withQuiz').onchange=()=>openLook(candidate)
+ el('previewStyle').onchange=e=>openLook(e.target.value)
+ el('dismissLook').onclick=()=>el('look').close()
+ el('look').onclose=()=>el('sample').removeAttribute('srcdoc')
+ el('useStyle').onclick=async()=>{
+  if(!state.users||el('useStyle').disabled)return
+  const ok=await runAction(el('useStyle'),{action:'theme',theme:candidate,version:openingVersion})
+  if(ok)el('look').close()
+  else if(state)openLook(candidate)
+ }
+}
+
+function toggleLight(){
+ skin.dataset.theme=skin.dataset.theme==='dark'?'light':'dark'
+ try{localStorage.setItem('wfmt-studio-mode',skin.dataset.theme)}catch{}
+ render(state)
+}
+
+enablePreview()
+
+
+
+
+function render(s){
+ setSkin(s)
+ renderDrafts(s)
+ const admin=!!s.users,q=s.rounds?.at(-1)
+ renderAccount(s)
+ el('head').innerHTML='<b class="logo">Студия</b><small>'+roles[s.role]+'</small>'
+ const key=JSON.stringify([s.source,s.live,s.ended,s.role,s.title])
+ if(key!==screenKey){
+ screenKey=key
+ const oldVideo=el('player').querySelector('video')
+ if(oldVideo)releaseMedia(oldVideo)
+ el('player').innerHTML=!admin?'':'<h2>'+(s.live?'В эфире':admin?'Только в студии':'Ожидаем начала эфира')+'</h2>'+(s.source==='https://demo.invalid/'?'<div class="screen">Тестовый экран · без видеопотока</div>':s.source?'<video controls playsinline muted referrerpolicy="no-referrer"></video>':'<div class="screen">WFMT Live</div>')+(admin&&!s.live?'<form id="source"><label>Название эфира<input required name="title" maxlength="120" value="'+esc(s.title)+'"></label><label>Видео · HTTPS-ссылка на HLS или MP4<input required type="url" name="url" value="'+esc(s.source==='https://demo.invalid/'?'':s.source)+'" placeholder="https://…/stream.mp4"></label><small>Используйте ссылку для просмотра. Ключ OBS сюда вводить нельзя.</small></form>':'')+
+ '<div class="row streamActions">'+(!s.live?'<button type="submit" form="source">Сохранить источник</button>':'')+
+ btn(s.live?'Завершить эфир':'Выйти в эфир','mode',{live:!s.live},s.live?'live':'primary',!s.live&&!s.source)+'</div><small id="modeHint"></small>'+
+ (s.ended?'<div class="row afterShow"><small>Зрители видят «Эфир завершён». Можно открыть зал ожидания для следующей трансляции.</small>'+btn('Открыть зал ожидания','prepare')+'</div>':'')
+ }
+ if(admin&&!s.live){
+  const toggle=el('player').querySelector('[data-action="mode"]')
+  const form=el('source')
+  if(toggle&&form){
+   const syncMode=()=>{
+    const dirty=Array.from(form.elements).some(field=>field.name&&field.value!==field.defaultValue)
+    toggle.disabled=!!q?.open||!s.source||dirty
+    el('modeHint').textContent=q?.open?'Для выхода в эфир закройте тестовый квиз.':dirty||!s.source?'Перед выходом в эфир сохраните источник.':''
+   }
+   form.oninput=syncMode
+   syncMode()
+  }
+ }
+ navigate(screen)
+ renderPeople(s)
+ renderWorkspace(s)
+ tick()
+}
+function portrait(u){
+ return u.avatar?'<img class="avatar" referrerpolicy="no-referrer" alt="" src="'+esc(u.avatar)+'">':'<span class="avatar">'+esc(u.name[0])+'</span>'
+}
+// Selection stays local. Every moderator command includes the displayed round ID.
+const blockCache=new WeakMap()
+let lastEnded,quizDetail=false,parked=false,page='air',selection=null,answerFilter='all',answerQuery='',lastMode,displayedRound
+const modeName=q=>q.live?'Эфир':'Репетиция'
+const winnersOf=s=>s.rounds.flatMap(q=>q.history.map(w=>({q,w}))).sort((a,b)=>b.w.time-a.w.time)
+function selectQuiz(kind,id){
+ selection=kind?{kind,id}:null
+ answerFilter='all';answerQuery=''
+}
+function switchPage(next){
+ page=next
+ renderWorkspace(state)
+ tick()
+}
+el('airTab').onclick=()=>switchPage('air')
+el('audienceTab').onclick=()=>switchPage('audience')
+function quizList(){
+ if(!state?.users)return
+ quizDetail=false
+ parked=!composer.hidden
+ el('draftStatus').textContent=''
+ switchPage('quiz')
+ el('quizColumn').scrollIntoView?.({block:'start'})
+}
+el('backQuizzes').onclick=quizList
+el('quizTab').onclick=quizList
+el('winnerTab').onclick=()=>switchPage('winners')
+el('winnerScope').onchange=el('winnerQuery').oninput=()=>renderWinners(state)
+function workspaceAction(action,args){
+ if(action==='showBroadcast'){
+  switchPage('air')
+  el('player').scrollIntoView({block:'start'})
+  return true
+ }
+ if(!['selectRound','selectDraft','filterAnswers'].includes(action))return false
+ if(action==='filterAnswers'){
+  answerFilter=args.filter
+  renderAnswers(displayedRound)
+ }else{
+  quizDetail=true
+  parked=!composer.hidden
+  el('draftStatus').textContent=''
+  selectQuiz(args.round?'round':'draft',args.round??args.draftId)
+  switchPage('quiz')
+  const target=el('workspaceQuiz')
+  if(target.getBoundingClientRect?.().top>280||target.getBoundingClientRect?.().top<65)target.scrollIntoView({block:'start'})
+ }
+ return true
+}
+function updateBlock(id,html){
+ const node=el(id)
+ if(blockCache.get(node)===html&&(node.innerHTML||!html))return
+ node.innerHTML=html
+ blockCache.set(node,html)
+}
+function isCurrent(s,q){
+ return q.live===s.live&&s.rounds.indexOf(q)>s.rounds.findLastIndex(r=>r.archived)
+}
+function renderWorkspace(s){
+ if(!s?.users){
+  for(const id of ['panel','roundList','liveRound','winnerRows'])updateBlock(id,'')
+  quizDetail=false;selectQuiz(null,null);page='air';displayedRound=null
+  return
+ }
+ const last=s.rounds.at(-1),open=last?.open
+ if(lastMode!==s.live||lastEnded!==s.ended){
+  lastMode=s.live
+  lastEnded=s.ended
+  el('winnerScope').value=s.ended?'last':'current'
+  el('winnerQuery').value=''
+  if(selection?.kind!=='draft'){
+   const previous=selection?.kind==='round'?s.rounds.find(r=>r.id===selection.id):last
+   if(s.live&&!previous?.live&&previous?.draftId)selectQuiz('draft',previous.draftId)
+   else selectQuiz(null,null)
+  }
+ }
+ const draft=selection?.kind==='draft'?s.drafts.find(d=>d.id===selection.id):null
+ const round=draft?null:(selection?.kind==='round'&&s.rounds.find(q=>q.id===selection.id))||(last?.archived&&s.drafts.length?null:last)
+ const chosenDraft=draft||(!round?s.drafts[0]:null)
+ displayedRound=round
+ el('desk').dataset.page=page
+ el('audience').hidden=page!=='audience'
+ el('broadcast').hidden=page!=='air'
+ el('quizColumn').hidden=page!=='quiz'
+ el('allWinners').hidden=page!=='winners'
+ for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
+ updateBlock('quizMode',s.live?
+  '<strong>В эфире · все зрители</strong><small>'+(open?'Идёт приём ответов. Следующий вопрос можно запустить после закрытия текущего.':'«Запустить для всех» покажет вопрос в чате зрителей после подтверждения.')+'</small>':
+  '<strong>Репетиция · только для команды</strong><small>'+(open?'Закройте приём тестовых ответов перед выходом в эфир.':!s.source?'Сначала сохраните ссылку на видео во вкладке «Эфир».':'Во вкладке «Эфир» нажмите «Выйти в эфир». Затем вернитесь сюда и выберите «Запустить для всех».')+'</small>'+
+  btn('К настройкам эфира','showBroadcast'))
+ const shown=s.rounds.find(r=>r.announced&&isCurrent(s,r))
+ updateBlock('liveRound',open?
+  '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
+  shown?btn('Объявлен победитель · '+esc(s.winner),'selectRound',{round:shown.id}):
+  '')
+ const rounds=s.rounds.slice().reverse()
+ updateBlock('roundList',rounds.length?'<h3>История запусков · '+rounds.length+'</h3>'+rounds.map(q=>{
+  const status=q.open?'Приём ответов':!isCurrent(s,q)?'Архив':q.answers.some(a=>a.eligible===null)?'На проверке':'Завершён'
+  return '<article class="quizLine"><div><strong>'+esc(q.title)+'</strong><small>№'+q.id+' · '+modeName(q)+' · '+status+' · Ответов '+q.answers.length+' · Победителей '+q.history.length+'</small></div>'+
+   btn(q.open?'Открыть квиз':'Результаты','selectRound',{round:q.id},q.open?'primary':'')+'</article>'
+ }).join(''):'')
+ el('library').hidden=quizDetail
+ el('workspaceQuiz').hidden=!quizDetail
+ const writing=!composer.hidden&&!parked
+ el('newQuiz').hidden=writing
+ el('newQuiz').textContent=parked?'Вернуться к редактированию':'+ Создать квиз'
+ el('newQuiz').setAttribute('aria-expanded',String(writing))
+ el('quizTools').hidden=!writing
+ el('editorHeading').textContent=editing?'Изменить квиз':'Новый квиз'
+ el('panel').hidden=writing
+ if(chosenDraft){
+  const d=chosenDraft,ref={draftId:d.id,revision:d.revision}
+  updateBlock('panel','<section><small>Готов к запуску · '+quizTypes[d.type]+' · '+d.duration+' с</small><h2>'+esc(d.title)+'</h2>'+
+   d.options.map((v,i)=>'<p class="optionPreview">'+(i+1)+'. '+esc(v)+(d.correct.includes(v)?' <span class="tag yes">Верный</span>':'')+'</p>').join('')+
+   '<p><small>'+(open?'Дождитесь завершения текущего вопроса.':s.live?'Вопрос появится в чате у зрителей.':'Пробный запуск видит только команда. Квиз останется в списке.')+'</small></p><div class="row">'+
+   btn(s.live?'Запустить для всех':'Пробный запуск','launchDraft',ref,'primary',!!open||editing?.id===d.id)+btn('Изменить','editDraft',ref,'',parked)+btn('Удалить','removeDraft',ref,'',editing?.id===d.id)+'</div></section>')
+ }else if(round)renderRound(s,round)
+ else updateBlock('panel','<section><h2>Первый квиз</h2><p>Создайте вопросы заранее и запускайте их по одному. После каждого раунда здесь появятся ответы и победители.</p></section>')
+ renderWinners(s)
+}
+function renderRound(s,q){
+ const won=new Set(q.history.map(w=>w.id))
+ const pool=q.answers.filter(a=>a.eligible&&!won.has(a.id))
+ const active=isCurrent(s,q),waiting=q.answers.filter(a=>a.eligible===null).length
+ const key=String(q.id),count=el('drawCount')
+ const amount=count?.dataset.round===key?Math.max(1,Math.min(pool.length,Number(count.value)||1)):1
+ const title='<small>№'+q.id+' · '+modeName(q)+' · '+(q.open?'Приём ответов':active?'Завершён':'Архив')+'</small><h2>'+esc(q.title)+'</h2>'
+ const draw=active&&!q.open&&pool.length?'<div class="row drawTools"><label>Победителей <input type="number" required id="drawCount" data-round="'+key+'" value="'+amount+'" min="1" max="'+pool.length+'"></label>'+
+ btn(q.history.length?'Выбрать ещё':'Случайный розыгрыш','draw',{round:q.id},'primary')+'</div>':''
+ const hint=q.open?(q.live?'Ответы появятся здесь. Таймер закроет приём автоматически.':'Ответьте в чате «Команда». Зрители не видят пробный квиз.'):!active?'Раунд из прошедшего эфира доступен для просмотра.':
+  waiting?'Проверьте ответы перед розыгрышем. Участвуют только зачтённые ответы.':!q.answers.length?'Никто не ответил.':!pool.length?'Нет участников для розыгрыша.':'Каждый участник может выиграть один раз в этом раунде.'
+ updateBlock('panel','<section data-round="'+key+'"><div id="quizInfo"></div><div id="prizes"></div>'+
+ '<div class="row answersTitle"><h3>Участники</h3><input type="search" id="answerQuery" placeholder="Имя или ответ" aria-label="Поиск по участникам" ></div>'+
+ '<div id="answerFilters" class="row"></div><div id="answerRows"></div></section>')
+ updateBlock('quizInfo',title+'<div class="stats"><span>Ответов '+q.answers.length+'</span><span>В розыгрыше '+pool.length+'</span><span>Победителей '+q.history.length+'</span></div>'+
+ (q.correct?.length?'<p>Верный ответ · '+q.correct.map(esc).join(', ')+'</p>':'')+'<small>'+hint+'</small>'+draw)
+ updateBlock('prizes',q.history.length?'<h3>Победители</h3><small>'+(q.live?'Показывайте имена зрителям по одному кнопкой «Объявить зрителям».':'Результаты репетиции доступны только команде.')+'</small>'+q.history.map(w=>prizeRow(s,q,w,false)).join(''):'')
+ if(el('answerQuery').value!==answerQuery)el('answerQuery').value=answerQuery
+ el('answerQuery').oninput=e=>{answerQuery=e.target.value;renderAnswers(displayedRound)}
+ renderAnswers(q)
+}
+function renderAnswers(q){
+ const won=new Set(q.history.map(w=>w.id))
+ const group=a=>won.has(a.id)?'won':a.eligible===null?'pending':a.eligible?'pool':'out'
+ const filters={all:'Все',pending:'На проверке',pool:'Зачтены',out:'Отклонены',won:'Победители'}
+ const entries=q.answers.filter(a=>(answerFilter==='all'||group(a)===answerFilter)&&(a.name+' '+a.value).toLowerCase().includes(answerQuery.trim().toLowerCase()))
+ updateBlock('answerFilters',Object.entries(filters).map(([key,label])=>'<button data-action="filterAnswers" data-args="'+esc(JSON.stringify({filter:key}))+'" aria-pressed="'+(key===answerFilter)+'">'+label+' · '+(key==='all'?q.answers.length:q.answers.filter(a=>group(a)===key).length)+'</button>').join(''))
+ updateBlock('answerRows',entries.map(a=>{
+  const ref={round:q.id,target:a.id},status=group(a)
+  const buttons=!q.open&&isCurrent(state,q)&&status!=='won'?
+   btn(a.eligible?'Исключить':'Засчитать','mark',{...ref,eligible:!a.eligible})+(a.eligible?btn('Выбрать победителем','pick',ref):a.eligible===null?btn('Отклонить','mark',{...ref,eligible:false}):''):''
+  return '<article><div class="row">'+portrait(a)+'<b>'+esc(a.name)+'</b><span class="tag '+(status==='out'?'no':a.eligible?'yes':'')+'">'+({won:'Победитель',pending:'На проверке',pool:'Зачтён',out:'Отклонён'})[status]+'</span></div><p>'+esc(a.value)+'</p><div class="row">'+buttons+'</div></article>'
+ }).join('')||'<p><small>'+(q.answers.length?'Нет совпадений':'Пока нет ответов')+'</small></p>')
+}
+function prizeRow(s,q,w,summary){
+ const showing=q.announced&&(q.announcedId??q.history.at(-1).id)===w.id
+ const action=isCurrent(s,q)?btn(showing?'Скрыть имя':q.live?'Объявить зрителям':'Показать в студии','announce',{round:q.id,target:w.id,show:!showing},showing?'primary':'',!!s.rounds.at(-1)?.open):''
+ return '<article class="row prize"><div><b>'+esc(w.name)+'</b><br><small>'+(summary?'№'+q.id+' · '+esc(q.title)+' · '+modeName(q)+' · ':'')+(w.method==='pick'?'Вручную':'Случайно')+' · '+new Date(w.time).toLocaleString('ru')+'</small></div>'+action+(summary?btn('К ответам','selectRound',{round:q.id}):'')+'</article>'
+}
+function renderWinners(s){
+ const mode=el('winnerScope').value,term=el('winnerQuery').value.trim().toLowerCase()
+ const list=winnersOf(s).filter(({q,w})=>(mode==='current'?isCurrent(s,q):mode==='last'?q.live&&q.session===s.session:mode==='all'||q.live===(mode==='live'))&&(q.title+' '+w.name).toLowerCase().includes(term))
+ updateBlock('winnerRows','<p><small>Побед · '+list.length+'　 Участников · '+new Set(list.map(x=>x.w.id)).size+'</small></p>'+ (list.map(({q,w})=>prizeRow(s,q,w,true)).join('')||'<p>Нет победителей по выбранным условиям.</p>'))
+}
+
+
+
+if(typeof localStudio==='function')screen='studio'
+el('navViewer').onclick=()=>navigate('room')
+el('navStudio').onclick=()=>navigate('studio')
+
+if(typeof localStudio!=='function'){
+ if(location.pathname==='/studio')screen='studio'
+ if(screen==='studio'||new URLSearchParams(location.search).get('studio')==='1')el('loginLink').href='/auth/lark?studio=1'
+ const reason=new URLSearchParams(location.search).get('login')
+ if(reason)el('error').textContent=({tenant:'Требуется корпоративный аккаунт Lark.',cancelled:'Вход отменён.',profile:'Проверьте доступ приложения к профилю.'})[reason]||'Не удалось войти. Повторите вход через Lark.'
+}
+update()
+if(typeof localStudio!=='function'){
+ setInterval(()=>{if(!onlineStream)refreshRoom()},1500)
+ setInterval(()=>{if(onlineStream)refreshRoom()},15000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRoom()})
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+</script></html>

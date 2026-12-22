@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFMT Live · Два сценария квизов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131416;color:#f6f6fa;font:15px/1.45 system-ui,sans-serif;--line:#393a40;--muted:#bec0cb;--accent:#c3b6ff;color-scheme:dark}
+header,nav,main,footer{max-width:1320px;margin:auto;padding:20px 4%}
+.flex,header,nav,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav{border-bottom:1px solid var(--line)}header b{font-size:20px;letter-spacing:-.6px}header b span{font-weight:400;color:var(--muted)}
+.push,header small,footer button{margin-left:auto}small,.sub,footer{color:var(--muted);font-size:14px}nav{padding-block:14px}
+button,a,input,select{border-radius:10px;border:1px solid #494b54;background:#292a30;color:inherit;font:inherit;padding:10px 15px;text-decoration:none}
+button,a{cursor:pointer;font-weight:550}button:hover,a:hover{border-color:#c4bdff;background:#393844}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #a9d6ff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}button.primary,a[aria-current=true]{background:#f2f1fa;color:#17181b;border-color:transparent}
+button.primary:hover,a[aria-current=true]:hover{background:#d7cfff}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:21px;line-height:1.25;overflow-wrap:anywhere}h3{font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;padding-top:26px}
+section,aside,dialog{border:1px solid var(--line);background:#1d1e22;border-radius:17px;padding:22px;min-width:0}
+article{min-width:0}article>section,article>.sub{margin-top:15px}.sub{line-height:1.55}
+aside{padding:0;overflow:hidden}aside h3,aside>div,aside>small{display:block;padding:18px;border-bottom:1px solid var(--line)}aside>small{border:0}
+aside p{margin:3px 0 15px}aside p:last-child{margin:3px 0 0}aside b{font-size:14px}
+.status{font-size:13px;color:#aff0c6;font-weight:600}.test{color:#ffda96}.num{color:var(--muted);font-variant-numeric:tabular-nums}
+.item{padding:18px 0;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}.item:last-child{border:none;padding-bottom:0}.item:first-child{padding-top:0}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}.item h3{margin:3px 0}.item button{font-size:14px}
+.steps{display:flex;gap:14px;margin:15px 0 30px}.steps span{flex:1;border-top:3px solid #42444c;padding-top:8px;color:var(--muted);font-size:13px}.steps .on{border-color:var(--accent);color:var(--accent)}
+.focus{padding:30px}.focus h2{font-size:clamp(22px,2vw,32px);max-width:650px;margin:14px 0 22px;letter-spacing:-.5px}
+.choice{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#27282e;border-radius:10px;margin:8px 0}
+.choice b{margin-left:auto;color:#aff0c6;font-size:13px}
+.actions{margin-top:22px;border-top:1px solid var(--line);padding-top:19px}
+.timer{font-size:32px;font-weight:650;font-variant-numeric:tabular-nums}
+progress{width:100%;accent-color:#b8a6ff;height:9px}
+.person{border-bottom:1px solid var(--line);padding:11px 0}.person span{margin-left:auto}
+.result{padding:14px 16px;border:1px solid #7262ae;background:#2a2541;border-radius:12px;margin-top:14px}
+dialog{width:min(460px,95vw);color:inherit}dialog::backdrop{background:#000a}dialog input{width:100%;margin:6px 0 12px}dialog p{margin:12px 0}footer{padding-top:0}
+@media(max-width:980px){main{grid-template-columns:1fr}aside{display:none}.item{flex-wrap:wrap}.item div{min-width:60%}}
+@media(max-width:600px){body{font-size:14px}header,nav,.flex,.actions{gap:7px}header small{width:100%}button,a,select{padding:9px;font-size:13px}nav a{flex:1;text-align:center}section,.focus{padding:15px}.steps{gap:5px}.steps span{font-size:11px}.item{gap:10px}.item div{min-width:75%}.item button{flex:1}.actions button{flex:auto}.push{margin-left:0}h1{font-size:22px}.person span{margin-left:0}footer button{margin:0}}
+ .heading .status{margin-left:auto}
+ .heading [data-do=back]{display:inline-flex;align-items:center;gap:8px}
+ .heading [data-do=back] svg{width:20px;height:20px}
+ .running{color:#aff0c6;font-variant-numeric:tabular-nums}
+ @media(max-width:650px){.heading .status{margin-left:0;flex-basis:100%}}
+#editor h2{margin-bottom:18px}
+#editor fieldset{margin:4px 0 16px;border:0;padding:0;min-width:0}
+#editor legend{padding:0;margin-bottom:8px}
+.answerLine{display:flex;align-items:center;gap:10px;margin:8px 0}
+.answerLine input{margin:0;min-width:0}
+.answerLine input[type=radio]{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+.answerLine button{padding:8px 12px}
+#editor .actions{justify-content:flex-end;margin-top:10px}
+#editor [role=alert]{color:#ffb6ac}
+@media(min-width:981px) and (max-width:1190px){.item{flex-wrap:wrap}.item div{min-width:80%}}
+</style>
+<header><b>WFMT <span>Live</span></b> / Студия / Квизы <small>Макет · только тестовые данные</small><a href="studio-demo.html" target="_blank" rel="noopener">Открыть демо со всеми ролями ↗</a></header>
+<nav><a href="#a">А · Список квизов</a><a href="#b">Б · Пошаговый режим</a>
+<label class="push">Сценарий <select id="mode"><option value="live">Эфир идёт</option><option value="test">Репетиция</option></select></label></nav>
+<main><article id="area"></article><aside><h3>Чат эфира</h3><div id="chat"></div><div><b>Елена Белова</b><p>Уже ждём следующий вопрос 🙌</p><b>Илья Волков</b><p>А запись будет?</p><b>Анна Соколова</b><p>Да, пришлём ссылку после эфира.</p></div><small>Пример чата зрителей</small></aside></main>
+<footer>В макете эфир уже идёт. Попробуйте запустить вопрос, закрыть ответы и разыграть два приза.<button data-do="reset">Начать заново</button></footer>
+<dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const names=['Анна Соколова','Илья Волков','Ольга Орлова','Михаил Морозов','Елена Белова','Павел Жуков']
+const blank=()=>({index:0,detail:false,questions:[
+ ['В скольких городах мы открылись осенью?','8 городов','6 городов','12 городов'],
+ ['В каком месяце было больше всего заказов?','Сентябрь','Август','Октябрь'],
+ ['Сколько новых брендов подключилось?','18 брендов','12 брендов','24 бренда']
+].map(([title,right,...other])=>({title,right,options:[other[0],right,other[1]],duration:60,stage:0,winners:[],announced:false}))})
+const sessions={}
+let list,s,q,test,key,active
+const btn=(label,action,primary=false,disabled=false)=>'<button type="button" data-do="'+action+'" class="'+(primary?'primary':'')+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
+const pad=n=>String(n).padStart(2,'0')
+const time=()=>Math.max(0,Math.ceil((active.end-Date.now())/1000))
+const count=()=>Math.min(6,2+Math.floor((active.duration-time())/2))
+function switchView(){
+ if($('modal').open)$('modal').close()
+ list=location.hash!=='#b';test=$('mode').value==='test';key=(list?'a':'b')+$('mode').value
+ s=sessions[key]??=blank()
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',String(a.hash===(list?'#a':'#b'))))
+ render()
+}
+function render(){
+ q=s.questions[s.index]
+ active=s.questions.find(r=>r.stage===1)
+ if(active&&!time()){active.count=6;active.stage=2;active=null}
+ const open=q.stage===1,show=!list||s.detail
+ $('mode').disabled=!!active
+ const launch=test?'Проверить с командой':'Запустить для всех'
+ const audience=test?'Репетиция · только команда':'В эфире · 200 зрителей'
+ const back=btn('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К списку квизов','back')
+ const heading=list&&show?back:'<h1>'+(list?'Квизы эфира':'Вопрос '+(s.index+1)+' из '+s.questions.length)+'</h1>'+(!open||list?btn('+ Создать квиз','add',true):'')
+ const liveInfo='<span class="running">Приём ответов · <b id="timer"></b> · <span id="counter"></span></span>'
+ const head='<div class="flex heading">'+heading+(show&&!q.stage?btn('Изменить','edit:'+s.index):'')+'<span class="status '+(test?'test':'')+'">● '+audience+'</span></div>'+
+  (show&&active&&!open?'<section class="flex">'+liveInfo+btn('К активному квизу','view:'+s.questions.indexOf(active))+'</section>':'')
+ const rows=s.questions.map((r,i)=>{
+  const status=r===active?liveInfo:r.stage===3?(r.announced?'Итоги объявлены':'Победители выбраны'):r.stage===2?'Ответы собраны':'Готов к запуску'
+  const action=r===active?btn('К активному квизу','view:'+i,true):r.stage?btn('Результаты','view:'+i):btn('Просмотр','view:'+i)+btn('Изменить','edit:'+i)+btn(launch,'launch:'+i,true,!!active)
+  return '<div class="item"><span class="num">'+pad(i+1)+'</span><div><small>'+status+'</small><h3>'+esc(r.title)+'</h3><small>'+r.duration+' с · '+(r.stage>=2?'Ответов '+r.count+' · Победителей '+r.winners.length:'Выбор варианта')+'</small></div>'+action+'</div>'
+ }).join('')
+ const stages=['Вопрос','Приём ответов','Розыгрыш','Итоги']
+ let body=''
+ if(!show)body='<p class="sub">Выберите любой вопрос. У каждого квиза свои ответы и победители.</p><section>'+rows+'</section>'
+ else{
+ const next=s.questions.findIndex((r,i)=>i>s.index&&!r.stage)
+ const other=s.questions.findIndex(r=>!r.stage)
+ const stepper=list?'':'<div class="steps">'+stages.map((t,i)=>'<span class="'+(i===q.stage?'on':'')+'">'+(i+1)+' · '+t+'</span>').join('')+'</div>'
+ const title='<small>'+(list?'Квиз '+pad(s.index+1)+' · ':'')+stages[q.stage]+' · '+q.duration+' с</small><h2>'+esc(q.title)+'</h2>'
+ let content=''
+ if(!q.stage)content=q.options.map((x,i)=>'<div class="choice"><span class="num">'+'АБВГДЕЖЗИК'[i]+'</span>'+esc(x)+(x===q.right?'<b>Верный ответ</b>':'')+'</div>').join('')+'<div class="actions"><small>'+(test?'Зрители не увидят проверку.':'Вопрос появится в чате у всех зрителей.')+'</small><div class="push"></div>'+btn(launch,'launch:'+s.index,true,!!active)+'</div>'
+ else if(open)content='<div class="flex"><strong class="timer" id="timer"></strong><b class="push" id="counter"></b></div><progress id="progress" max="'+q.duration+'"></progress><div class="actions">'+btn('Закрыть приём ответов','stop',true)+'</div>'
+ else{
+ const eligible=names.slice(0,q.count).filter((_,i)=>i%3!==2)
+ const free=eligible.filter(n=>!q.winners.includes(n))
+ content='<p>Ответов '+q.count+'　·　Верных '+eligible.length+'　·　Победителей '+q.winners.length+'</p>'
+ if(q.winners.length)content+='<div class="result"><small>'+(q.announced?'Итоги опубликованы':'Видно только ведущему')+'</small><h3>'+q.winners.join(' · ')+'</h3></div>'
+ if(free.length&&!q.announced)content+='<div class="actions"><label>Призов <select id="amount">'+free.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></label>'+btn(q.winners.length?'Выбрать ещё':'Выбрать случайно','draw',!q.winners.length)+'</div>'
+ if(q.winners.length)content+='<div class="actions">'+(!q.announced?btn(test?'Показать команде':'Объявить победителей','announce',true,!!active):'<span class="status">✓ Итоги объявлены</span>')+(list?'':other>=0?btn('Следующий вопрос →','view:'+(next>=0?next:other),q.announced):'')+'</div>'
+ content+='<details '+(q.stage===2?'open':'')+'><summary style="margin-top:20px;cursor:pointer">Ответы участников · '+q.count+'</summary>'+names.slice(0,q.count).map((n,i)=>'<div class="flex person">'+n+'<span>'+esc(i%3===2?q.options.find(v=>v!==q.right):q.right)+'</span>'+(q.winners.includes(n)?'<b>Победитель</b>':i%3===2?'<small>Неверно</small>':q.announced?'':btn('Выбрать','pick:'+i))+'</div>').join('')+'</details>'
+ }
+ body='<section class="focus">'+stepper+title+content+'</section>'
+ if(!list)body+='<div class="flex actions">'+btn('← Назад','view:'+(s.index-1),false,open||!s.index)+'<label class="push">Перейти к вопросу <select id="jump" '+(open?'disabled':'')+'>'+s.questions.map((r,i)=>'<option value="'+i+'" '+(i===s.index?'selected':'')+'>'+pad(i+1)+(r.stage?' · '+stages[r.stage]:'')+'</option>').join('')+'</select></label>'+btn('Далее →','view:'+(s.index+1),false,open||s.index===s.questions.length-1)+'</div>'
+ }
+ $('area').innerHTML=head+body
+ if($('jump'))$('jump').onchange=e=>select(Number(e.target.value))
+ $('chat').innerHTML=test?'<small>Репетиция скрыта от зрителей</small>':active?'<small>Квиз открыт</small><h3>'+esc(active.title)+'</h3>':q.announced?'<small>Победители</small><p>'+q.winners.join(' · ')+'</p>':'<small>Сейчас в сети · 200</small>'
+ tick()
+}
+function tick(){
+ if(!active)return
+ const t=time()
+ if(!t){render();return}
+ $('timer').textContent=pad(Math.floor(t/60))+':'+pad(t%60)
+ $('counter').textContent='Ответов '+count()
+ if($('progress'))$('progress').value=t
+}
+function select(i){s.index=i;s.detail=true;render();if(list)$('area').querySelector('[data-do=back]').focus()}
+function dialog(html){$('modal').innerHTML=html;$('modal').showModal()}
+document.onclick=e=>{
+ const code=e.target.closest('[data-do]')?.dataset.do
+ if(!code)return
+ const [action,id]=code.split(':')
+ if(action==='cancel')return $('modal').close()
+ if(action==='add')return editQuiz()
+ if(action==='edit')return editQuiz(Number(id))
+ if(action==='option'||action==='remove'){
+  const values=Array.from($('options').querySelectorAll('[name=option]'),input=>input.value)
+  let right=Number($('options').querySelector(':checked')?.value??-1)
+  if(action==='option')values.push('')
+  else{
+   values.splice(Number(id),1)
+   if(right===Number(id))right=-1
+   else if(right>Number(id))right--
+  }
+  renderOptions(values,right)
+  if(action==='option')$('options').lastElementChild.querySelector('[name=option]').focus()
+  return
+ }
+ if(action==='launch')return dialog('<h2>'+esc(s.questions[id].title)+'</h2><p>'+(test?'Вопрос увидит только команда.':'Вопрос увидят все 200 зрителей.')+' Время на ответ — '+s.questions[id].duration+' с.</p><div class="actions">'+btn('Отмена','cancel')+btn(test?'Начать проверку':'Запустить для всех','start:'+id,true)+'</div>')
+ if(action==='start'){$('modal').close();s.index=Number(id);q=s.questions[id];q.stage=1;q.end=Date.now()+q.duration*1000;s.detail=true}
+ if(action==='view')return select(Number(id))
+ if(action==='back'){s.detail=false;render();$('area').querySelector('[data-do="view:'+s.index+'"]')?.focus();return}
+ if(action==='reset'){sessions[key]=blank();return switchView()}
+ if(action==='stop'){q.count=count();q.stage=2}
+ if(action==='pick'||action==='draw'){
+  const pool=names.slice(0,q.count).filter((n,i)=>i%3!==2&&!q.winners.includes(n))
+  if(action==='pick')q.winners.push(names[id])
+  else for(let i=0;i<Number($('amount').value);i++)q.winners.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+  q.stage=3
+ }
+ if(action==='announce')q.announced=true
+ render()
+}
+function renderOptions(values,right){
+ $('options').innerHTML=values.map((value,i)=>'<div class="answerLine">'+
+  '<input type="radio" name="correct" aria-label="Верный ответ '+(i+1)+'" value="'+i+'" required '+(i===right?'checked':'')+'>'+
+  '<input name="option" aria-label="Вариант '+(i+1)+'" placeholder="Вариант '+(i+1)+'" value="'+esc(value)+'" maxlength="120" required>'+
+  '<button type="button" aria-label="Удалить вариант '+(i+1)+'" data-do="remove:'+i+'" '+(values.length<=2?'disabled':'')+'>×</button></div>').join('')
+ $('editor').querySelector('[data-do=option]').disabled=values.length>=10
+}
+function editQuiz(index=-1){
+ const original=s.questions[index]
+ if(original?.stage)return
+ const heading=original?'Изменить квиз':'Новый квиз'
+ dialog('<form id="editor" data-index="'+index+'"><h2>'+heading+'</h2>'+
+  '<label>Вопрос<input name="title" required maxlength="110" value="'+esc(original?.title??'')+'"></label>'+
+  '<fieldset><legend>Варианты ответа</legend><small>Отметьте правильный ответ кружком слева.</small><div id="options"></div>'+btn('+ Добавить вариант','option')+'</fieldset>'+
+  '<label>Время на ответ, с<input name="duration" type="number" min="5" max="300" value="'+(original?.duration??60)+'" required></label>'+
+  '<div id="validation" role="alert"></div><div class="actions">'+btn('Отмена','cancel')+'<button class="primary">'+(original?'Сохранить изменения':'Сохранить')+'</button></div></form>')
+ renderOptions(original?.options??['',''],original?original.options.indexOf(original.right):-1)
+}
+document.onsubmit=e=>{
+ e.preventDefault()
+ const index=Number(e.target.dataset.index)
+ const data=new FormData(e.target)
+ const title=data.get('title').trim(),options=data.getAll('option').map(v=>v.trim())
+ if(!title||options.includes(''))return $('validation').textContent='Заполните вопрос и все варианты.'
+ if(new Set(options.map(v=>v.toLowerCase())).size!==options.length)return $('validation').textContent='Варианты ответа должны отличаться.'
+ const fields={title,options,right:options[Number(data.get('correct'))],duration:Number(data.get('duration'))}
+ if(index>=0){
+  if(s.questions[index].stage)return
+  Object.assign(s.questions[index],fields)
+  $('modal').close()
+  render()
+  $('area').querySelector('[data-do="edit:'+index+'"]')?.focus()
+ }else{
+  s.questions.push({...fields,stage:0,winners:[],announced:false})
+  $('modal').close()
+  select(s.questions.length-1)
+ }
+}
+$('mode').onchange=switchView
+window.onhashchange=switchView
+switchView();setInterval(tick,250)
+</script></html>

@@ -1,0 +1,1093 @@
+<!doctype html><html lang="ru" data-skin="digest"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="color-scheme" content="light dark"><title>WFMT Live v5 · Вайрфреймы</title>
+<style>
+/* WFMT Live v5 */
+:root {
+  --panel-radius: 15px;
+  --control-radius: 9px;
+  --gap: 12px;
+  --chat-width: clamp(280px, 22vw, 330px);
+  --motion: 170ms;
+  --flight-duration: 2.45s;
+  --reaction-size: 44px;
+}
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --muted: #474b52;
+  --line: #dedfe1;
+  --soft: #f5f6f8;
+  --hover: #e6e9ed;
+  --action: #212224;
+  --inverse: #ffffff;
+  --action-hover: #414348;
+  --player: #eef0f2;
+  --grid: #d1d3d6;
+  --edge: #858990;
+  --shadow: #10152022;
+  --scrim: #17181a55;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #151619;
+  --ink: #f3f4f6;
+  --muted: #c1c6ce;
+  --line: #383c44;
+  --soft: #1d1f24;
+  --hover: #343942;
+  --action: #f1f3f6;
+  --inverse: #151619;
+  --action-hover: #d4d7df;
+  --player: #23262d;
+  --grid: #393d46;
+  --edge: #818994;
+  --shadow: #00000066;
+  --scrim: #00000099;
+}
+
+
+html,body,header,main,aside,dialog,.composer,.composer form,.quiz label,.quiz input:not([type=radio]),select,option{color:var(--ink);background-color:var(--paper)}
+input::placeholder{color:var(--muted);opacity:1}
+input{caret-color:var(--ink)}
+button:focus-visible,select:focus-visible,.quiz input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding-bottom:104px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:8px 12px;display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:var(--control-radius);font-size:14px;font-weight:550;white-space:nowrap}button:hover{background:var(--hover)}button:disabled{opacity:1;background:var(--hover);color:var(--muted);cursor:default}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.row,header,nav,footer,.tools,.bar,.meta,.tabs,form{display:flex;align-items:center;gap:var(--gap)}.spread,header,.meta,.bar{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line);padding:0 3.5vw}.logo{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:9px}.logo svg{width:33px;height:33px;stroke-width:2.5}.logo span{font-weight:400;color:var(--muted);margin-left:-4px}.primary,.primary:hover,.tools button.active{background:var(--action);color:var(--inverse)}.primary:hover{background:var(--action-hover)}.primary{padding:11px 17px}.outline,select{border:1px solid var(--line);background:var(--paper)}
+main{margin:30px auto;width:96%;max-width:1920px;display:grid;grid-template-columns:minmax(0,1fr) var(--chat-width);gap:18px;position:relative}section{min-width:0}
+.player{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:var(--panel-radius);border:1px solid var(--line);background:linear-gradient(to top right,transparent calc(50% - .55px),var(--grid) 50%,transparent calc(50% + .55px)),linear-gradient(to top left,transparent calc(50% - .55px),var(--grid) 50%,transparent calc(50% + .55px)),var(--player);display:grid;place-items:center}
+.center{background:var(--player);text-align:center;color:var(--muted);padding:14px 20px;font-size:14px}.center svg{display:block;width:46px;height:46px;margin:0 auto 9px;stroke-width:1.25}.status,.bar{position:absolute;left:18px;right:18px}.status{top:17px;gap:8px}.badge{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:7px;background:var(--action);color:var(--inverse);font-size:13px;font-weight:600}.badge:before,.dot{content:"";height:7px;width:7px;background:currentColor;border-radius:50%}.count{background:var(--paper);padding:5px 10px;font-size:13px;border:1px solid var(--line);border-radius:7px}.count svg{width:17px;height:17px}.bar{bottom:12px;border-top:3px solid var(--edge);padding-top:9px;font-size:14px;font-variant-numeric:tabular-nums}.bar button,.icon{padding:7px}.bar .row{gap:5px}
+.meta{margin:22px 0 18px;align-items:flex-start;flex-wrap:wrap}h1{font-size:clamp(22px,2vw,32px);letter-spacing:-.7px;margin:0 0 6px;line-height:1.2}small,.muted,time{color:var(--muted);font-size:14px}.likes button{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:14px}.picked{background:var(--hover)!important;border-color:var(--edge)!important}.picked svg{fill:currentColor}
+aside{border:1px solid var(--line);border-radius:var(--panel-radius);display:flex;flex-direction:column;min-height:455px;overflow:hidden;background:var(--paper)}.tabs{padding:0 18px;height:60px;border-bottom:1px solid var(--line);gap:22px;flex:none}.tabs button{height:100%;border-radius:0;color:var(--muted);padding:0 3px;font-size:16px;border-bottom:2px solid transparent}.tabs .active{color:var(--ink);border-color:currentColor}.tabs .icon{margin-left:auto}.tabs button:hover{background:transparent;color:var(--ink)}.feed{flex:1;position:relative}.scroll{position:absolute;inset:0;overflow:auto;padding:18px;scrollbar-width:thin}.msg{display:flex;align-items:flex-start;gap:11px;margin-bottom:21px;overflow-wrap:anywhere;font-size:15px}.avatar{width:35px;height:35px;border-radius:100%;background:var(--hover);color:var(--muted);font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}.msg b{font-size:14px}.msg time{margin-left:8px;font-size:12px}.msg p{margin:3px 0}.msg>.icon{margin-left:auto;color:var(--muted)}.msg svg{width:17px}.likes button{padding:3px 10px;font-size:13px;gap:5px;margin-top:4px}.likes svg{width:15px;height:15px}.composer{padding:15px;border-top:1px solid var(--line);text-align:center}.composer form{border:0;padding:0 0 0 5px;gap:4px}input{min-width:0;flex:1;outline:none;border:none;background:none;font-size:15px}form:focus-within{border-color:var(--muted)}.composer small{display:block;margin-bottom:9px}
+footer{position:fixed;bottom:0;width:100%;justify-content:center;background:var(--soft);border-top:1px solid var(--line);padding:14px;z-index:5;gap:20px}.tools{border:1px solid var(--line);padding:4px;border-radius:12px;background:var(--paper);gap:2px}.tools button{padding:8px 13px}.tools svg{width:18px;height:18px}select{padding:10px 32px 10px 12px;border-radius:var(--control-radius);font-size:14px;appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='black' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center}
+dialog{border:1px solid var(--line);border-radius:18px;width:min(390px,92vw);padding:24px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:var(--scrim)}h2{font-size:21px;margin:0}dialog p{color:var(--muted)}dialog .primary,.quiz .primary{width:100%}.quiz{display:block}.quiz label,.quiz input:not([type=radio]){display:block;padding:12px;border-radius:10px;border:1px solid var(--line);margin:10px 0;width:100%;cursor:pointer}.quiz label:has(:checked){background:var(--soft);border-color:var(--action)}.quiz h2{margin:12px 0 18px}.quiz input{accent-color:var(--ink)}.quiz button{margin-top:10px}.quiz p{overflow-wrap:anywhere}.hidden, [hidden]{display:none!important}
+main.overlay,main.below,main.closed{display:block}.overlay .player{aspect-ratio:2.45;min-height:510px}.overlay aside{position:absolute;right:18px;top:18px;width:300px;height:calc(100% - 220px);min-height:395px;background:var(--paper)}.overlay:not(.closed) .center{transform:translateX(-110px)}.below{max-width:990px}.below .player{max-height:48vh;width:100%}.below aside{margin-top:24px;height:480px}.below .scroll{padding:20px 26px}.closed aside{display:none}.closed .player{max-height:70vh;width:100%}.player:fullscreen,.expanded .player{width:100%;height:100%;max-height:none}.expanded{position:fixed;inset:0;z-index:8}.expanded .meta{display:none}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:var(--action);color:var(--inverse);padding:11px 18px;border-radius:10px;z-index:10;font-size:14px;width:max-content;max-width:92%}
+@media(max-width:950px){footer{gap:8px}footer>small{display:none}main{gap:16px;width:96%}.overlay:not(.closed) .center{transform:translateX(-170px)}}
+@media(max-width:760px){header{height:60px}.logo{font-size:18px}.logo svg{width:26px}header button.primary{padding:9px 12px}main{display:block;width:94%;margin:14px auto}.player{border-radius:11px}.center{font-size:13px;padding:6px}.center svg{width:30px;height:30px;margin-bottom:4px}.status{top:9px}.status,.bar{left:9px;right:9px}.bar{bottom:3px;padding-top:1px}.bar svg{width:17px}.meta{margin:13px 0}aside,.below aside{margin-top:6px;height:460px}.overlay .player{min-height:535px}.overlay aside{left:10px;right:10px;top:194px;width:auto;min-height:0;height:283px}.overlay:not(.closed) .center{transform:translateY(-145px)}.overlay .tabs{height:43px}.overlay .composer{padding:8px}.overlay .scroll{padding:10px}.overlay .msg{margin-bottom:10px}footer{flex-wrap:wrap;padding:7px;gap:5px}.tools{width:100%;justify-content:center}.tools button{flex:auto;padding:6px;gap:4px;font-size:13px}select{padding-block:7px}body{padding-bottom:118px}.expanded .center{transform:none!important}}
+.quiz label,.quiz input:not([type=radio]),select,.outline{border-color:var(--edge)}
+footer,.bar,.count,.picked,.tools{color:var(--ink)}
+.primary,.primary:hover,.tools button.active,.badge,#toast{color:var(--inverse)}
+
+.meta{flex-wrap:nowrap}.meta>div{min-width:0}.meta .count{flex:none;gap:7px;font-size:16px;padding:6px 10px;border:0}.meta .count svg{width:21px;height:21px}
+.bar{z-index:2}#reactionDock{position:relative}
+
+
+#palette{position:absolute;bottom:100%;right:0;padding-bottom:10px}
+#emojis{display:grid;grid-template-columns:repeat(5,42px);padding:6px;background:var(--paper);border-radius:18px;border:1px solid var(--line);box-shadow:0 6px 20px var(--shadow)}
+#emojis button{padding:0;height:42px;font-size:25px;line-height:1;transition:transform .14s;touch-action:manipulation}
+#emojis button:hover,#emojis button:focus-visible{transform:scale(1.17);background:var(--player)}
+.flights{position:absolute;pointer-events:none;inset:0 0 66px;overflow:hidden}
+.flight{position:absolute;bottom:0;line-height:1.25;font-size:clamp(30px,3vw,48px);filter:drop-shadow(0 2px 3px var(--shadow));}
+
+.overlay:not(.closed) section:not(.expanded) .flights{right:320px}
+@media(max-width:760px){
+ .overlay:not(.closed) section:not(.expanded) .flights{right:0;bottom:auto;height:190px}
+ .flights{bottom:45px}.meta .count{padding:3px;font-size:14px}
+ 
+ #palette{right:-32px;padding-bottom:5px}
+ #emojis{grid-template-columns:repeat(5,min(42px,16vw))}
+ #reopen{font-size:0;gap:0}
+}
+@media(prefers-reduced-motion:reduce){.flight{animation:fadeReaction 1.5s both;bottom:30%;transform:translateX(-50%)}@keyframes fadeReaction{0%,100%{opacity:0}15%,75%{opacity:1}}#emojis button:hover{transform:none}}
+
+.tabs{height:52px}.tabs strong{font-size:16px}.tabs .icon{margin-left:auto}
+.scroll{padding:15px}.msg{gap:9px;margin-bottom:17px}.msg .icon{padding:4px}.composer{padding:11px}
+#invite{position:fixed;z-index:12;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px var(--shadow);max-width:94vw;width:max-content;display:flex;gap:14px;align-items:center}
+#invite strong{font-size:15px}#invite.compact{padding:0;border-radius:10px}
+#invite.compact :is(strong,.icon,svg){display:none}
+#sheet{width:min(440px,94vw);max-height:90dvh;overflow:auto}
+#sheet .quiz label{display:flex;gap:10px;align-items:center;min-height:48px}
+#sheet input[type=radio]{flex:none;width:18px;height:18px;margin:0}
+#sheet input{font-size:16px}
+body:has(dialog[open]),body:has(.expanded){overflow:hidden}
+section.expanded{background:var(--player)}
+.expanded #wide,.expanded #reopen{display:none}
+@media(min-width:761px){
+ main.theater{display:block;width:100%;max-width:none;margin-top:0}
+ main.theater .player{width:100%;height:calc(100dvh - 160px);min-height:345px;max-height:none;border-radius:0}
+ main.theater .expanded .player{height:100dvh}
+ main.theater .meta,main.theater aside{width:94%;margin-inline:auto;max-width:1150px}
+ main.theater:not(.closed) aside{display:flex;position:static;height:430px;margin-top:24px}
+ main.theater section .center,main.theater:not(.closed) section .center{transform:none}
+ main.theater.overlay:not(.closed) section:not(.expanded) .flights{right:0}
+ .side:not(.closed) .player{width:100%;max-height:calc(100dvh - 270px);min-height:300px}
+ .side:not(.closed) .expanded .player{height:100dvh;max-height:none}
+}
+@media(max-width:760px){
+ #wide{display:none}
+ body{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ #sheet{margin:auto 0 0;width:100%;max-width:100%;max-height:85dvh;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+ #invite{bottom:calc(113px + env(safe-area-inset-bottom));gap:6px;padding:10px;width:94%;max-width:440px}
+ #invite strong{flex:1;font-size:14px}#invite>svg{display:none}#invite .primary{padding:11px 10px}#invite.compact{width:auto}
+ footer{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ .tools button{min-height:36px}.composer input{font-size:16px}
+ main:not(.overlay) aside{min-height:305px;height:clamp(305px,calc(100dvh - 53vw - 320px),500px)}
+ main:not(.overlay) .player{width:100%;max-height:none}
+ .overlay aside{height:292px}
+ body:has(#message:focus) footer{display:none}
+ body:has(#message:focus) #invite{bottom:70px}
+ .bar{gap:3px}.bar .row{gap:3px}
+}
+@media(max-width:380px){.tools button{font-size:12px}.bar button{padding:5px}.meta h1{font-size:19px}.logo{gap:5px}.logo span{display:none}}
+@media(max-height:510px) and (orientation:landscape){
+ footer{position:static;flex-wrap:nowrap}.tools{width:auto}body{padding-bottom:0}
+ #invite,body:has(.expanded) #invite{bottom:48px}
+ #sheet{max-height:96dvh}
+}
+body:has(.expanded) #invite{bottom:calc(76px + env(safe-area-inset-bottom))}
+#scene{width:174px;max-width:55vw}
+@media(max-width:950px){footer{gap:5px;padding-inline:5px}.tools button{padding-inline:7px}footer>button{padding-inline:6px}}
+@media(max-width:760px){#scene{width:156px}.bar #wide{display:none}.bar button{min-height:34px}.overlay.closed .player{min-height:0}.overlay.closed .expanded .player{height:100dvh}.overlay .expanded .player{min-height:0}}
+@media(max-height:510px) and (orientation:landscape){footer{flex-wrap:wrap}}
+@media(min-width:761px){.side.theater:not(.closed) .player{max-height:none}.overlay.theater .player{min-height:310px}}
+.version{font:600 13px/1.4 Arial,sans-serif;letter-spacing:0;color:var(--ink);background:var(--player);border-radius:5px;padding:2px 6px}
+
+#emojis{grid-template-columns:repeat(5,var(--reaction-size))}
+#emojis button{height:var(--reaction-size)}
+.below section:not(.expanded) .player{min-height:min(245px,53vw)}
+@media(max-width:760px){
+ 
+ #reactionTrigger span{display:none}
+ .flights{bottom:49px}
+ #emojis{grid-template-columns:repeat(5,min(var(--reaction-size),16vw))}
+}
+@media(max-width:370px){#palette{right:-35px;padding-bottom:1px}#emojis{padding:3px}#emojis button{height:38px}}
+
+[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='white' fill='none'/%3E%3C/svg%3E")}
+#actions{gap:3px;flex:none}
+#playerSlot:empty{display:none}
+
+@media(max-width:760px){main.theater section:not(.expanded) .player{height:auto}}
+@media(min-width:761px) and (max-width:850px){.tools svg{display:none}}
+#reactionDock{z-index:4}
+#reactionTrigger{background:transparent;border:0;color:var(--muted);border-radius:50%;width:40px;height:40px;padding:0;transition:background var(--motion),color var(--motion)}
+#reactionTrigger:hover,#reactionTrigger[aria-expanded=true]{background:var(--hover);color:var(--ink)}
+#actions #palette{right:0}
+#reactionTrigger svg,#full svg,#theme svg{transition:transform var(--motion) ease-out}
+#full:hover svg,#full:focus-visible svg{transform:scale(1.28)}
+.expanded #full:hover svg{transform:scale(.8)}
+#theme:hover svg{transform:rotate(-18deg)}
+#reactionTrigger:hover svg{transform:scale(1.1)}
+#full{transition:background-color var(--motion)}
+#messagePicker{position:fixed;z-index:14;background:var(--paper);display:grid;grid-template-columns:repeat(5,var(--reaction-size));padding:6px;border-radius:var(--panel-radius);box-shadow:0 6px 22px var(--shadow);border:1px solid var(--line)}
+#messagePicker button{font-size:23px;padding:0;height:var(--reaction-size)}
+#messagePicker button[aria-pressed=true]{background:var(--hover);box-shadow:inset 0 0 0 1px var(--edge)}
+.likes{display:flex;gap:4px;flex-wrap:wrap}
+.messageText{min-width:0}.msg>.addEmoji{flex:none;width:32px;height:32px}
+.msg>.addEmoji svg{width:20px;height:20px}
+.account{gap:8px}
+@media(max-width:1060px){footer>small{display:none}}
+@media(max-width:760px){.tools button{padding-inline:5px;gap:4px}.account{gap:3px}.meta{gap:4px}.meta .count{padding:6px 4px}#actions{gap:0}.name{display:none}#profile button:not(.primary){padding:3px}}
+@media(max-width:460px){.tools svg{display:none}.version{padding:2px 4px}.logo{gap:6px}.logo span{display:none}header{gap:3px;padding:0 2.5vw}header button.primary{padding-inline:9px;font-size:13px}.meta h1{font-size:19px}.account{gap:0}.logo svg{width:23px}}
+@media(prefers-reduced-motion:reduce){#reactionTrigger svg,#full svg,#theme svg,#full,#reactionTrigger{transition:none;transform:none!important}}
+:root{--stars:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDg4Ij48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAyNCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMjg5IiBjeT0iODQiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNTQ2IiBjeT0iMTc4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iNDYiIGN5PSIzMDYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzAzIiBjeT0iNDY4IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNTYwIiBjeT0iMTg1IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjYwIiBjeT0iNDE1IiByPSIxLjYiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTcgMjAwKSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI1NzQiIGN5PSIxOSIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9Ijc0IiBjeT0iMzUxIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjMzMSIgY3k9IjIzOCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjU4OCIgY3k9IjE1OSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSI4OCIgY3k9IjExNCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjM0NSIgY3k9IjEwMyIgcj0iMS4xNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMiAxMjYpIHNjYWxlKDEpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNjIiIGN4PSIxMDIiIGN5PSIxODMiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzU5IiBjeT0iMjc0IiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg4IiBjeD0iNjE2IiBjeT0iMzk5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjExNiIgY3k9Ijc5IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iMzczIiBjeT0iMjcyIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjYzMCIgY3k9IjIwIiByPSIwLjciLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMjgxKSBzY2FsZSgwLjU1KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjc1IiBjeD0iMzg3IiBjeT0iOTciIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NDQiIGN5PSI0MjYiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTQ0IiBjeT0iMzEwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDAxIiBjeT0iMjI4IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY1OCIgY3k9IjE4MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE1OCIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNSAxODYpIHNjYWxlKDAuODUpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI2NzIiIGN5PSIyNDAiIHI9IjEuMTUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMTcyIiBjeT0iMzI4IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDI5IiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjY4NiIgY3k9IjEyNyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjE4NiIgY3k9IjMxNyIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NDMiIGN5PSI2MiIgcj0iMS42Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDMyMCkgc2NhbGUoMC40KSIgZmlsbD0id2hpdGUiIGQ9Ik0wIC0xMFExIC0xIDkgMFExIDEgMCAxMFEtMSAxIC05IDBRLTEgLTEgMCAtMTAiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjIzIiBjeD0iMjAwIiBjeT0iMTMzIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjM2IiBjeD0iNDU3IiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjcxNCIgY3k9IjM0MCIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjIxNCIgY3k9IjI1NSIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI0NzEiIGN5PSIyMDQiIHI9IjAuNyIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI3MjgiIGN5PSIxODciIHI9IjEuMTUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjggMjA0KSBzY2FsZSgwLjcpIiBmaWxsPSJ3aGl0ZSIgZD0iTTAgLTEwUTEgLTEgOSAwUTEgMSAwIDEwUS0xIDEgLTkgMFEtMSAtMSAwIC0xMCIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzYiIGN4PSI0ODUiIGN5PSIyNTUiIHI9IjIuMDUiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQ5IiBjeD0iNzQyIiBjeT0iMzQwIiByPSIwLjciLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjQyIiBjeT0iNDU5IiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjQ5OSIgY3k9IjEzMyIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9Ijc1NiIgY3k9IjMyMCIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIyNTYiIGN5PSI2MiIgcj0iMC43Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEzIDMxNykgc2NhbGUoMSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40OSIgY3g9IjEzIiBjeT0iMTI3IiByPSIxLjYiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYyIiBjeD0iMjcwIiBjeT0iNDUwIiByPSIyLjA1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43NSIgY3g9IjUyNyIgY3k9IjMyOCIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44OCIgY3g9IjI3IiBjeT0iMjQwIiByPSIxLjE1Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yMyIgY3g9IjI4NCIgY3k9IjE4NiIgcj0iMS42Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU0MSIgY3k9IjE2NiIgcj0iMi4wNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxIDE4MCkgc2NhbGUoMC41NSkiIGZpbGw9IndoaXRlIiBkPSJNMCAtMTBRMSAtMSA5IDBRMSAxIDAgMTBRLTEgMSAtOSAwUS0xIC0xIDAgLTEwIi8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42MiIgY3g9IjI5OCIgY3k9IjIyOCIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNzUiIGN4PSI1NTUiIGN5PSIzMTAiIHI9IjEuNiIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODgiIGN4PSI1NSIgY3k9IjQyNiIgcj0iMi4wNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMjMiIGN4PSIzMTIiIGN5PSI5NyIgcj0iMC43Ii8+PGNpcmNsZSBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNiIgY3g9IjU2OSIgY3k9IjI4MSIgcj0iMS4xNSIvPjxjaXJjbGUgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDkiIGN4PSI2OSIgY3k9IjIwIiByPSIxLjYiLz48L3N2Zz4=")}
+:root[data-skin=digest]{
+ --paper:#090c48;--ink:#fff;--muted:#c7c8f9;--line:#7772d95c;--edge:#9089e5;--soft:#202064;--hover:#333080;--action:#eee5ff;--inverse:#171146;--action-hover:#dfcbff;--player:#100d51;--shadow:#08022b66;--scrim:#08062c9c;
+ --sky:radial-gradient(ellipse at 42% 94%,#c194ff 0%,#8050e9 29%,transparent 67%),radial-gradient(ellipse at 0 40%,#293da1,transparent 62%),linear-gradient(145deg,#172369,#110b35 78%);
+ --pane:linear-gradient(145deg,#171969ef,#060a43 62%,#15105a);
+ --rim:inset 0 0 36px #8a64ff42,inset 0 1px 2px #ded2ff7a,0 5px 28px #28168530;
+ color-scheme:dark;background:#100c3c;
+}
+:root[data-skin=digest][data-theme=light]{
+ color-scheme:light;--paper:#faf9ff;--ink:#17154b;--muted:#514d83;--line:#7263ba40;--soft:#ebe6ff;--hover:#dcd5ff;--action:#37278b;--inverse:white;--action-hover:#533fae;--player:#e2dcff;--edge:#8273c2;--sky:radial-gradient(ellipse at 50% 100%,#b59aff,transparent 74%),linear-gradient(122deg,#d7deff,#f7edff);--pane:linear-gradient(150deg,#fff,#eeeaff);--rim:inset 0 0 32px #cbbaff66,0 4px 28px #4832a21a
+}
+[data-skin=digest] body{background:var(--stars),var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink)}
+[data-skin=digest] header,[data-skin=digest] main{background:transparent;color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(aside,dialog,#invite,.studio section,#emojis,#messagePicker){background:var(--pane);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--rim)}
+[data-skin=digest] :is(.composer,.composer form,.composer input,footer),[data-skin=digest] .meta .count{background:transparent}
+[data-skin=digest] .quiz label,[data-skin=digest] .studio :is(input,select,button,textarea,.tag,nav){background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-skin=digest] :is(.studio small,.logo span,.studio .logo span,.studio label){color:var(--muted)}
+[data-skin=digest] :is(.studio article,.studio header){border-color:var(--line)}
+[data-skin=digest] .studio .live{background:#b2214c;color:white}
+[data-skin=digest] :is(.studio .primary,button.primary){background:var(--action);color:var(--inverse)}
+[data-skin=digest] .studio .award,[data-skin=digest] .studio .yes{background:#d5c5ff;color:#201559}
+[data-skin=digest] .studio .no{background:#ffd3e6;color:#671a38}
+[data-skin=digest] .avatar{background:linear-gradient(140deg,#aa7eff,#4535c4);color:white}
+[data-skin=digest] .quiz label:has(:checked){background:var(--hover);border-color:var(--action)}
+[data-skin=digest] .meta{margin-top:18px;background:transparent;box-shadow:none}
+[data-skin=digest] .meta .count{padding-inline:0;border:0;box-shadow:none}
+[data-skin=digest]:not([data-theme=light]) .meta{color:white;text-shadow:0 1px 4px #10063599}
+[data-skin=digest]:not([data-theme=light]) .meta svg{filter:drop-shadow(0 1px 2px #10063588)}
+[data-skin=digest] :is(.player,.studio .screen){background:var(--stars),radial-gradient(ellipse at 2% 108%,#7541dd,transparent 66%),linear-gradient(115deg,#1b1992,#0d0843 78%);box-shadow:inset 0 0 48px #784befb0,inset 0 0 6px #d3adff,0 0 24px #c49bff55;color:white;border-radius:22px}
+[data-skin=digest] .player{--controls-shade:6 4 44}
+[data-skin=digest] .player .center{background:transparent;color:white}
+[data-skin=digest] .player:has(.agenda){display:flex;align-items:center}
+[data-skin=digest] #screen:has(.agenda){text-align:left;width:100%;padding:0 0 0 8%}
+.agenda{font-size:clamp(12px,1.57vw,26px);line-height:1.28;border-left:3px solid #9454f77a;padding:0 0 0 1.1em}
+.agenda b{font-size:2.45em;line-height:1.04;letter-spacing:-.035em;display:block;margin-bottom:.6em}
+.agenda span{display:block;position:relative;margin-top:.48em}
+.agenda span:before{content:'';position:absolute;left:-1.48em;top:.35em;width:.62em;height:.62em;border-radius:50%;background:#cc93ff;box-shadow:0 0 15px #9753ff}
+@media(max-width:760px){.agenda{font-size:clamp(11px,2.6vw,17px)}.agenda b{font-size:1.75em;margin-bottom:.2em}.agenda span{margin-top:.18em}.agenda span:last-child{display:none}[data-skin=digest] #sheet{border-radius:20px 20px 0 0}}
+#quizDock{flex:0 1 auto;max-height:72%;overflow:auto;padding:10px 14px 14px;border-top:1px solid var(--line);background:var(--soft);overflow-wrap:anywhere}
+#quizDock h2{font-size:17px;line-height:1.28;margin:4px 0 12px}
+#quizDock .icon{height:30px;width:30px}
+#quizDock .answerRow,#quizDock .primary,#quizDock input{width:100%;min-height:40px;padding:9px 12px;white-space:normal}
+#quizDock .answerRow{border:1px solid var(--line);background:var(--paper);margin-top:6px;justify-content:flex-start;text-align:left;font-weight:500}
+#quizDock .answerRow span{width:15px;height:15px;border-radius:50%;border:1px solid var(--edge);flex-shrink:0}
+#quizDock .answerRow:hover,#quizDock .answerRow[aria-pressed=true]{border-color:var(--action);background:var(--hover)}
+#quizDock .answerRow[aria-pressed=true] span{box-shadow:inset 0 0 0 3px var(--paper);background:var(--action)}
+#quizDock .editChoice{white-space:normal;text-align:left;padding:5px 0 10px}
+#quizDock .returnQuiz{width:100%}
+#quizDock form{display:grid;gap:8px}
+#quizDock input{color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:9px}
+aside .feed{min-height:62px}
+aside .composer{flex:none}
+[data-skin=digest] #quizDock{background:var(--pane);box-shadow:var(--rim)}
+[data-skin=digest] #quizDock strong{color:var(--muted)}
+@media(max-width:760px){#quizDock{max-height:285px}.overlay #quizDock{max-height:125px}.overlay .feed{min-height:20px}}
+#remaining,#clock{font-variant-numeric:tabular-nums;font-size:16px}
+#quizDock form{margin-top:10px}
+#quizDock[hidden],#composer[hidden]{display:none!important}
+#quizDock .answerRow{flex-shrink:0}
+#quizDock form{position:sticky;bottom:0;background:var(--soft);padding:4px 0}
+#quizDock{max-height:min(62vh,440px);overscroll-behavior:contain}
+aside .feed{min-height:70px}
+.below #quizDock{max-height:65%}
+#toast{pointer-events:none;bottom:84px;z-index:15}
+#won{font-weight:600;padding:12px;background:var(--action);color:var(--inverse);text-align:center;overflow-wrap:anywhere}
+#roomVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050507}
+#profile .name{max-width:25vw;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.overlay #quizDock{max-height:175px}.overlay .feed{min-height:32px}}
+#profile img,.msg img{object-fit:cover;border-radius:50%;width:100%;height:100%;display:block}
+#profile img{width:32px;height:32px}
+#profile{display:flex;align-items:center;gap:8px;max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#volume{width:70px;accent-color:currentColor}
+@media(max-width:760px){#volume{width:48px}#timer{display:none}}
+@media(max-width:440px){#volume{display:none}}
+
+#quizJump{display:none;font-variant-numeric:tabular-nums;padding:5px 10px;border:1px solid #fff6;background:#21144c;color:white}
+.expanded #quizJump,.closed #quizJump,.below #quizJump{display:inline-flex}
+/* Keep the gradient flush with the clipped player; only the controls are inset. */
+:is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar{
+ --ink:white;--muted:#f0edff;--hover:#ffffff24;
+ --pad:clamp(9px,1.5vw,18px);
+ inset:auto 0 0;border:0;border-radius:0;color:white;padding:12px var(--pad) 10px;
+ background:linear-gradient(to top,rgb(var(--controls-shade,0 0 0) / .72),rgb(var(--controls-shade,0 0 0) / .46) 35%,rgb(var(--controls-shade,0 0 0) / .12) 74%,transparent);
+ background-origin:border-box;border-top:38px solid transparent;
+ pointer-events:none
+}
+.bar>.row{pointer-events:auto}
+.player .bar button:disabled{background:transparent;opacity:.7}
+:is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar::before{
+ content:"";position:absolute;inset:0 var(--pad) auto;height:2px;background:#ffffff5c;border-radius:2px
+}
+@media(max-width:760px){
+ :is([data-skin=digest] .player,.player:has(#roomVideo:not([hidden]))) .bar{
+  border-top-width:22px;padding-block:5px 4px
+ }
+}
+#profile img{flex:none}
+#quizDock .answerRow{overflow-wrap:anywhere;min-width:0}
+#quizDock h2,.meta h1{overflow-wrap:anywhere}
+@media(max-width:400px){.bar #reopen{font-size:0;gap:0}.bar #reopen svg{width:18px}.bar .row{gap:0}.bar button{padding-inline:5px}}
+span.count{cursor:default;white-space:nowrap}
+
+.emptyChat{display:grid;justify-items:center;align-content:center;min-height:100%;gap:5px;color:var(--muted);text-align:center;font-size:13px}
+.emptyChat b{color:var(--ink);font-size:15px}
+.emptyChat svg{width:27px;height:27px;margin-bottom:5px}
+html[data-chat-only],html[data-chat-only] body{height:100%;min-height:0;overflow:hidden;padding:0}
+[data-chat-only] main{display:block!important;width:100%;height:100%;max-width:none;margin:0;padding:0}
+[data-chat-only] main section,[data-chat-only] aside .tabs{display:none!important}
+[data-chat-only] main aside{display:flex!important;position:static;width:100%;min-height:0;height:100%!important;margin:0!important;border:0;border-radius:10px}
+[data-chat-only] main aside .scroll{padding:12px}
+[data-chat-only] #quizDock{max-height:74%}
+[data-chat-only] .composer{padding:10px}
+#profile .avatar,.msg .avatar{overflow:hidden;background:linear-gradient(145deg,#a47aff,#5032bd);color:white;line-height:1}
+.msg .avatar img{display:block;width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
+.bar button svg,.composer button svg,.tabs button svg,.meta button svg{display:block;flex:none}
+/* Metadata belongs to the second row. The chat's contents never size the first. */
+@media(min-width:1025px){
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}
+ main.side:not(.closed):not(.theater) .player{grid-area:1/1;max-height:calc(100dvh - 156px);min-height:325px}
+ main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{
+  grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0
+ }
+}
+#chatGrip,.heightGrip{display:none}
+[data-floating=on] main section.expanded .player{height:100dvh!important;min-height:0!important;max-height:none!important;width:100%;border:0;border-radius:0}
+[data-floating=on] .expanded #reopen:not([hidden]){display:inline-flex}
+[data-floating=on] main:not(.closed) aside{
+ position:fixed!important;z-index:11;inset:auto;top:var(--float-top);left:var(--float-left);
+ width:var(--float-width);height:var(--float-height)!important;min-height:0;max-height:none;
+ margin:0!important;display:flex;flex-direction:column;border:1px solid var(--edge);
+ border-radius:18px;box-shadow:0 12px 40px #0004,0 2px 6px #0002;
+ background:var(--paper);background:color-mix(in srgb,var(--paper) 93%,transparent);
+ backdrop-filter:blur(14px);isolation:isolate
+}
+[data-floating=on][data-skin=digest] main:not(.closed) aside{background:var(--pane);box-shadow:var(--rim),0 14px 38px #05032566}
+[data-floating=on] main.closed aside{display:none}
+[data-floating=on] aside .tabs{height:50px;gap:10px;padding:4px 14px 0;cursor:grab;touch-action:none;user-select:none}
+[data-floating=on] aside.adjusting .tabs{cursor:grabbing}
+[data-floating=on] aside #feed{padding:10px 14px}
+[data-floating=on] #feed .msg:last-child{margin-bottom:0}
+[data-floating=on] aside .composer{padding:9px 12px 3px}
+[data-floating=on] aside .feed{min-height:16px}
+[data-floating=on] aside #quizDock{max-height:calc(100% - 84px);padding:10px 12px 2px}
+[data-floating=on] aside #quizDock form{position:static}
+[data-floating=on] #chatGrip{display:inline-flex;cursor:grab;gap:0;width:20px;border:0;align-items:center}
+[data-floating=on] .heightGrip{display:flex;flex:none;cursor:ns-resize;touch-action:none;user-select:none;align-items:center;justify-content:center;align-self:center;width:100%;height:18px;padding:0;border:0;color:var(--muted);background:none}
+[data-floating=on] .heightGrip:after{content:"";height:4px;width:44px;background:currentColor;opacity:.55;border-radius:4px}
+[data-floating=on] #chatTop{position:absolute;top:0;left:20%;width:60%;height:14px}
+[data-floating=on] .heightGrip:hover:after,[data-floating=on] .heightGrip:focus-visible:after{opacity:1}
+[data-floating=on] main:not(.closed) .expanded #quizJump{display:none}
+[data-floating=on] main.closed .expanded #quizJump:not([hidden]){display:inline-flex}
+[data-floating=on] aside:has(#quizDock:not([hidden])) #latest{display:none}
+[data-floating=on] .tabs .icon{touch-action:manipulation}
+@media(max-height:300px){
+ [data-floating=on] aside .tabs{height:38px}
+ [data-floating=on] aside .feed{min-height:0}
+ [data-floating=on] aside #quizDock{max-height:calc(100% - 60px)}
+}
+/* Translate the centre of each icon up to one quarter of the video height. */
+.player .flights{inset:auto 0 0;height:25%;overflow:visible;z-index:3}
+.player .flights .flight{
+ bottom:0;height:100%;display:flex;align-items:center;line-height:1;
+ filter:none;text-shadow:0 2px 5px #0003;will-change:transform,opacity;
+ animation:floatUp 1.65s cubic-bezier(.22,.34,.41,.94) both, dissolve 1.65s linear both;
+ animation-delay:var(--delay,0ms)
+}
+@keyframes floatUp{
+ from{transform:translate3d(-50%,clamp(4%,calc(50% - 46px),40%),0)}
+ to{transform:translate3d(calc(-50% + var(--drift)),-50%,0)}
+}
+@keyframes dissolve{0%,100%{opacity:0}12%,58%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .player .flights .flight{animation-name:dissolve;animation-duration:1s;transform:translate3d(-50%,-18%,0)}
+}
+/* One optical size across the host and the embedded room. The wordmark is artwork. */
+:root{--icon-size:20px;--icon-stroke:1.75px}
+:root svg:not(.brand svg,.logo svg){
+ width:var(--icon-size)!important;height:var(--icon-size)!important;
+ flex:none;vertical-align:middle;fill:none;stroke:currentColor;
+ stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round
+}
+:root svg:not(.brand svg,.logo svg) :is(path,line,circle,rect,polyline){
+ vector-effect:non-scaling-stroke;stroke-width:var(--icon-stroke)
+}
+#full:is(:hover,:focus-visible) svg,.expanded #full:hover svg,#reactionTrigger:hover svg{transform:none}
+.bar button,.composer button{min-width:35px;min-height:35px}
+#adjust button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.selectWrap{display:inline-grid;position:relative;align-items:center;max-width:100%}
+.selectWrap>svg{position:absolute;right:9px;pointer-events:none}
+#siteNav .selectWrap select,.selectWrap select{appearance:none;padding-inline-end:34px}
+/* Shared interaction states for the desk, room and both preview frames. */
+:root{
+ --focus-ring:#134dbe;--inactive-bg:#e6e9ef;--inactive-ink:#495362;
+ --pressed-bg:#cdd6e4;--button-edge:#737d8e;--action-down:#101217
+}
+:root[data-theme=dark]{
+ --focus-ring:#a7cfff;--inactive-bg:#313641;--inactive-ink:#c5ccda;
+ --pressed-bg:#474f5e;--button-edge:#8993a6;--action-down:#b9c4d7
+}
+:root[data-skin=digest][data-theme=dark]{
+ --focus-ring:#d8c7ff;--inactive-bg:#333469;--inactive-ink:#d0d0ef;
+ --pressed-bg:#494591;--button-edge:#9994da;--action-down:#c3a9fd
+}
+:root[data-skin=digest][data-theme=light]{
+ --focus-ring:#5021ae;--inactive-bg:#e4dff4;--inactive-ink:#51496d;
+ --pressed-bg:#cbbcf8;--button-edge:#7869a1;--action-down:#271663
+}
+:root[data-skin=standard][data-theme=light] body.studio{
+ --paper:#fff;--ink:#17191c;--muted:#474b52;--soft:#eef0f4;--hover:#dee4ec;
+ --action:#212224;--inverse:#fff;--action-hover:#414348
+}
+:root[data-skin=standard][data-theme=dark] body.studio{--action-hover:#d4d7df}
+:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)){
+ color:var(--ink);background:var(--soft);border-color:var(--button-edge)
+}
+:root .studio button:where(:not(.primary,.live,#profileButton,#lightSwitch,#logoutForm button)):enabled:hover{
+ color:var(--ink);background:var(--hover)
+}
+:root #chatChannels button[aria-pressed=false]{color:var(--ink);background:transparent}
+:root #chatChannels button[aria-pressed=false]:hover{color:var(--ink);background:var(--hover)}
+:root #chatChannels button[aria-pressed=true],
+:root #chatChannels button[aria-pressed=true]:hover{
+ color:var(--inverse);background:var(--action);font-weight:650
+}
+:root #chatChannels button[aria-pressed=true]:hover{background:var(--action-hover)}
+:root #siteNav #lightSwitch{color:var(--ink);background:transparent}
+:root #siteNav #lightSwitch:hover{color:var(--ink);background:var(--hover)}
+:root #profileButton:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+:root #siteNav #logoutForm button{color:var(--ink);background:transparent}
+:root .studio button.live{color:white;background:#b22143}
+:root .studio button.live:enabled:hover{color:white;background:#931a37}
+:root .studio button.live:enabled:active{background:#70132d}
+:root button.primary:enabled,:root #loginLink,:root #verify #approve{background:var(--action);color:var(--inverse)}
+:root button.primary:enabled:hover,:root #loginLink:hover,:root #verify #approve:hover{background:var(--action-hover);color:var(--inverse)}
+:root button.primary:enabled:active,:root #loginLink:active,:root #verify #approve:active{background:var(--action-down);color:var(--inverse)}
+:root #verify #reject:hover{background:var(--hover);color:var(--ink)}
+:root .studio button[data-action=removeDraft]{color:#a41b36;background:#fff1f3;border-color:#b74760}
+:root .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#a41b36}
+:root[data-theme=dark] .studio button[data-action=removeDraft]{color:#ffc6d1;background:#542233}
+:root[data-theme=dark] .studio button[data-action=removeDraft]:enabled:hover{color:white;background:#aa2442}
+:root .studio .choices button[aria-pressed=true]{outline-color:var(--ink)}
+:root .studio #pauseRoom[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+:root #quizDock .answerRow{border-color:var(--button-edge)}
+:root #quizDock .answerRow span{border-color:var(--button-edge)}
+:root #quizDock .answerRow:enabled:hover{background:var(--hover);color:var(--ink);border-color:var(--ink)}
+:root #quizDock .answerRow[aria-pressed=true]{background:var(--hover);color:var(--ink);border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+:root .likes button[aria-pressed=true],:root #messagePicker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+:root .likes button:hover,:root .tabs button:hover,:root .msg button:hover{color:var(--ink);background:var(--hover)}
+:root .bar button[aria-pressed=true],:root .bar button[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+:root .bar button:enabled:hover{color:var(--ink);background:var(--hover)}
+:root .player .bar #reactionTrigger:is(:hover,[aria-expanded=true]){color:var(--ink);background:var(--hover)}
+:root button:enabled:active,:root #loginLink:active,:root summary:active{
+ box-shadow:inset 0 0 0 2px currentColor;filter:brightness(.91)
+}
+:root #chatChannels button:enabled:active,:root #quizDock .answerRow:enabled:active{
+ background:var(--pressed-bg);color:var(--ink)
+}
+:root :is(button,summary,select,#studioLink,#loginLink):focus-visible{
+ outline:3px solid var(--focus-ring)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--paper)
+}
+:root .bar button:focus-visible{outline-color:currentColor!important}
+:root :is(#chatTop,#chatBottom,.tabs button,#emojis button,#messagePicker button):focus-visible{outline-offset:-3px}
+:root button:disabled,:root select:disabled{
+ background:var(--inactive-bg)!important;color:var(--inactive-ink)!important;
+ border-color:transparent!important;opacity:1!important;cursor:not-allowed;
+ box-shadow:none!important;filter:none
+}
+:root .player .bar button:disabled{
+ background:transparent!important;color:var(--muted)!important;opacity:.8!important
+}
+:root button[aria-busy=true]{cursor:progress;background:var(--soft)!important;color:var(--ink)!important}
+:root button[aria-busy=true]::after{
+ content:"";display:inline-block;width:12px;height:12px;vertical-align:middle;margin-inline-start:6px;
+ border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:waiting .8s linear infinite
+}
+:root button.icon[aria-busy=true] svg{display:none}
+:root button.icon[aria-busy=true]::after{margin:0}
+@keyframes waiting{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){:root button[aria-busy=true]::after{animation:none}}
+@media(forced-colors:active){:root button[aria-pressed=true]{outline:2px solid Highlight}}
+:root #quizDock .answerRow[aria-pressed=true]:enabled:hover{background:var(--pressed-bg);color:var(--ink)}
+:root .player .bar button:enabled:active{box-shadow:inset 0 0 0 2px currentColor}
+:root #profileButton[aria-expanded=true]{outline-color:var(--ink)}
+:root #siteNav #profileButton{background:linear-gradient(145deg,#8053d2,#4626a1)}
+:root #studioLink:hover,:root summary:hover{text-decoration:underline;text-underline-offset:3px}
+:root .composer button:disabled:not([aria-busy=true]){background:transparent!important;color:var(--muted)!important}
+.studio :is(input,textarea)::placeholder{color:var(--muted,#555e6b);opacity:1}
+.studio :is(input,textarea,select):focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+:root .player:has(#roomVideo:not([hidden])) .bar{
+ --hover:#0006;
+ text-shadow:0 1px 3px #000
+}
+.player:has(#roomVideo:not([hidden])) .bar button svg{filter:drop-shadow(0 1px 2px #000b)}
+
+footer,.version{display:none!important}@media(max-width:470px){.account .outline{font-size:12px;padding:6px}.logo span{display:none}}body{padding-bottom:0}#invite{bottom:20px}</style>
+<header><div class="logo row"><i data-i="wave"></i>WFMT <span>Live</span></div><div class="row account"><button id="theme" class="icon" onclick="setTheme(!dark)"></button><div id="profile"></div></div></header>
+<main><section><div class="player"><div class="status row"><span class="badge">В эфире</span><button type="button" id="quizJump" onclick="jumpToQuiz()" hidden>К квизу</button></div>
+<div class="center" id="screen"></div><div class="flights" aria-hidden="true"></div><div class="bar"><div class="row"><button id="play" onclick="playing=!playing;player()"></button><button id="sound" onclick="muted=!muted;player()"></button><span id="timer">00:18:42</span></div><div class="row"><button id="reopen" hidden onclick="togglePanel()" title="Показать чат"><i data-i="chat"></i>Чат</button><div id="playerSlot"></div><button id="wide" title="Кинотеатр" aria-label="Кинотеатр" aria-pressed="false" onclick="theater()"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button><button id="full" title="На весь экран" aria-label="На весь экран" onclick="expand()"><i data-i="full"></i></button></div></div></div>
+<div class="meta"><div><h1>Новогодний дайджест</h1></div><div class="row" id="actions"><span class="count row" aria-label="Сейчас смотрят"><i data-i="eye"></i>1 248</span><div id="reactionDock">
+<button id="reactionTrigger" aria-expanded="false" aria-controls="palette" aria-label="Отправить реакцию"><i data-i="heart"></i></button>
+<div id="palette" hidden><div id="emojis" role="group" aria-label="Реакции на эфир"></div></div>
+</div></div></div>
+</section>
+<aside><button type="button" id="chatTop" class="heightGrip" aria-label="Высота чата, верхний край" title="Потяните верхний край или используйте стрелки вверх и вниз"></button><div class="tabs"><button type="button" id="chatGrip" aria-label="Переместить чат стрелками. Нажать для сброса" title="Перетащите за шапку или используйте стрелки. Нажмите для сброса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1"/></svg></button><strong class="row"><i data-i="chat"></i>Чат</strong><button class="icon" title="Скрыть панель" onclick="togglePanel()"><i data-i="close"></i></button></div><div class="feed"><div class="scroll" id="feed"></div></div><div id="quizDock" aria-live="polite" hidden></div><div class="composer" id="composer"></div><button type="button" id="chatBottom" class="heightGrip" aria-label="Высота чата, нижний край" title="Потяните нижний край или используйте стрелки вверх и вниз"></button></aside></main>
+<footer><small>Вайрфрейм</small><div class="tools"><button onclick="layout(-1)">Авто</button><button onclick="layout(0)"><i data-i="side"></i>Справа</button><button onclick="layout(1)"><i data-i="over"></i>Поверх</button><button onclick="layout(2)"><i data-i="below"></i>Снизу</button></div><select aria-label="Сценарий" id="scene" onchange="scenario(this.value);this.selectedIndex=0"><option disabled selected>Сценарии демо</option><option value="open">Чат открыт</option><option value="stop">Чат на паузе</option><option value="0">Запустить квиз · выбор</option><option value="1">Запустить квиз · текст</option><option value="2">Запустить квиз · число</option><option value="off">Завершить квиз</option></select><button title="Сбросить демо" onclick="location.reload()"><i data-i="reset"></i>Сбросить</button></footer>
+<div id="invite" role="status" hidden><i data-i="quiz"></i><strong>Ведущий запустил квиз</strong><button class="primary" id="join" onclick="joinQuiz()">Участвовать</button><button class="icon" aria-label="Свернуть приглашение" onclick="minimizeQuiz()"><i data-i="close"></i></button></div>
+<div id="messagePicker" role="group" aria-label="Реакции на сообщение" hidden></div><dialog></dialog><dialog id="sheet" aria-label="Квиз"><div class="row spread"><strong>Квиз</strong><button class="icon" title="Закрыть" onclick="closeQuiz()"><i data-i="close"></i></button></div><div id="questionBody"></div></dialog><div id="toast" hidden role="status"></div>
+<script>
+const connected=false;let fly,posting=false;const $=s=>document.querySelector(s),paths={
+wave:'M2 10v5M7 5v14M12 2v20M17 6v12M22 9v6',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',chat:'M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4Z',quiz:'M4 4h16v16H4zM8 9h8m-8 4h5m-5 4h3',close:'M5 5l14 14M19 5L5 19',full:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8Z',video:'M2 5h13v14H2zM15 10l7-4v12l-7-4',sound:'M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12',mute:'M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m0-5-5 5',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',user:'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',heart:'M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8Q22 13 12 21Z',fire:'M12 2Q13 8 7 12L6 8C-3 25 23 26 20 13Q19 7 12 2ZM12 21Q6 19 13 13Q19 20 12 21Z',like:'M3 10h4v11H3zM7 10q5-4 5-8 5 0 3 7h5q2 0 1 4l-2 7H7',send:'M2 3l20 9-20 9 3-9ZM5 12h16',side:'M2 4h20v16H2ZM15 4v16',over:'M2 4h20v16H2ZM12 9h7v8h-7Z',below:'M2 4h20v16H2ZM2 14h20'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>',esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+let logged=false,playing=true,muted=true,sec=1122,paused=false,q=-1,answers=[],draft='',timeout
+let dark=false
+function setTheme(value){
+ dark=value
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ const button=$('#theme')
+ button.title=dark?'Включить светлую тему':'Включить тёмную тему'
+ button.setAttribute('aria-label',button.title)
+ button.innerHTML=dark?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>'
+ try{localStorage.setItem('wfmt-theme',dark?'dark':'light')}catch{}
+}
+try{dark=localStorage.getItem('wfmt-theme')==='dark'}catch{}
+setTheme(dark)
+const messages=[['Анна Морозова','Всем привет! Как меня слышно?', '15:14',6],['Илья Волков','Звук отличный 👍','15:14',0],['Мария Орлова','Привет из Казани!','15:15',3],['Никита Лебедев','А запись встречи будет?','15:16',2],['Анна Морозова','Да, после эфира отправим ссылку в Lark.','15:17',8],['Елена Белова','Спасибо! Жду квиз 🙌','15:18',0]]
+const reactions=[['❤️','Сердце'],['🔥','Огонь'],['👏','Аплодисменты'],['😂','Смешно'],['👍','Класс'],['😍','В восторге'],['😮','Удивлён'],['🎉','Празднуем'],['💯','Согласен'],['🚀','Вперёд']]
+function notify(t){clearTimeout(timeout);$('#toast').textContent=t;$('#toast').hidden=false;timeout=setTimeout(()=>$('#toast').hidden=true,2300)}
+function modal(title,body){$('dialog').innerHTML='<div class="row spread"><h2>'+title+'</h2><button class="icon" aria-label="Закрыть" onclick="dismiss()">'+icon('close')+'</button></div>'+body;$('dialog').showModal()}
+function dismiss(){$('dialog').close()}
+function auth(){}
+function profile(){$('#profile').innerHTML='<span class="avatar">А</span>'}
+function player(){$('#play').innerHTML=icon(playing?'pause':'play');$('#play').title=playing?'Пауза':'Продолжить';$('#screen').innerHTML=icon(playing?'video':'pause')+(playing?'Видеопоток OBS':'На паузе');$('#sound').innerHTML=icon(muted?'mute':'sound');$('#sound').title=muted?'Включить звук':'Выключить звук'}
+setInterval(()=>{if(playing)$('#timer').textContent=new Date(++sec*1000).toISOString().slice(11,19)},1000)
+function positionDock(){
+ const onVideo=$('section').classList.contains('expanded')||($('main').classList.contains('theater')&&innerWidth>760)
+ $('#palette').hidden=true
+ $('#reactionTrigger').setAttribute('aria-expanded','false')
+ $(onVideo?'#playerSlot':'#actions').append($('#reactionDock'))
+}
+window.addEventListener('resize',positionDock)
+function theater(){
+ const active=$('main').classList.toggle('theater')
+ positionDock()
+ $('#wide').setAttribute('aria-pressed',active)
+ $('#wide').title=active?'Обычный режим':'Кинотеатр'
+ $('#wide').setAttribute('aria-label',$('#wide').title)
+ window.scrollTo(0,0)
+}
+onkeydown=e=>{
+ if(e.key!=='Escape'||$('dialog[open]'))return
+ if($('section').classList.contains('expanded'))expand()
+ else if($('main').classList.contains('theater'))theater()
+}
+const narrow=matchMedia('(max-width: 1024px)')
+let automatic=true
+narrow.addEventListener('change',()=>{if(automatic)layout(-1)})
+function layout(n){const keepClosed=$('section').classList.contains('expanded')&&$('main').classList.contains('closed');automatic=n===-1;const mode=automatic?(narrow.matches?2:0):n;if($('main').classList.contains('theater'))theater();$('main').className=['side','overlay','below'][mode];if(keepClosed)$('main').classList.add('closed');$('#reopen').hidden=!keepClosed;document.querySelectorAll('.tools button').forEach((b,i)=>{b.classList.toggle('active',n+1===i);b.setAttribute('aria-pressed',n+1===i)});if(false)history.replaceState(null,'',automatic?'#auto':'#'+['side','overlay','below'][mode]);window.scrollTo(0,0)}
+function togglePanel(){hidePicker();$('#reopen').hidden=!$('main').classList.toggle('closed');if($('#reopen').hidden)floatingChat.resize()}
+function setupReactions(){
+ const dock=$('#reactionDock'),trigger=$('#reactionTrigger'),palette=$('#palette'),layer=$('.flights')
+ let delay
+ function show(open){
+  clearTimeout(delay)
+  palette.hidden=!open
+  trigger.setAttribute('aria-expanded',String(open))
+ }
+ fly=sendEmoji;function sendEmoji(emoji,delay=0){
+  const item=document.createElement('span')
+  item.className='flight';item.style.setProperty('--delay',delay+'ms')
+  item.textContent=emoji
+  item.style.left=(59+Math.random()*25)+'%'
+  item.style.setProperty('--drift',(Math.random()*42-21)+'px')
+  item.addEventListener('animationend',()=>item.remove(),{once:true})
+  layer.append(item)
+  setTimeout(()=>item.remove(),3000)
+ }
+ for(const [emoji,name] of reactions){
+  const btn=document.createElement('button')
+  btn.textContent=emoji
+  btn.setAttribute('aria-label',name)
+  btn.onclick=()=>{
+   const keyboard=document.activeElement===btn&&btn.matches(':focus-visible')
+   show(false)
+   if(keyboard)trigger.focus({preventScroll:true})
+   if(connected)post({action:'emoji',room:room.room,emoji:reactions.findIndex(r=>r[0]===emoji)});else sendEmoji(emoji)
+  }
+  $('#emojis').append(btn)
+ }
+ dock.onpointerenter=e=>{if(e.pointerType==='mouse')show(true)}
+ dock.onpointerleave=e=>{if(e.pointerType==='mouse'&&!dock.querySelector(':focus-visible'))delay=setTimeout(()=>show(false),200)}
+ trigger.onclick=e=>{
+  show(e.detail&&(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(hover:hover)').matches))?true:palette.hidden)
+  if(!e.detail&&!palette.hidden)$('#emojis').firstElementChild.focus()
+ }
+ document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))show(false)})
+ document.addEventListener('focusin',e=>{if(!dock.contains(e.target))show(false)})
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!palette.hidden){e.stopImmediatePropagation();show(false);trigger.focus()}
+ },true)
+}
+const chosen=new Map(),picker=$('#messagePicker')
+let targetMessage=-1
+function hidePicker(){picker.hidden=true;targetMessage=-1}
+function pickMessage(i,button){
+ if(targetMessage===i)return hidePicker()
+ targetMessage=i
+ picker.innerHTML=reactions.map(([emoji,label],j)=>'<button aria-label="'+label+'" aria-pressed="'+Boolean(chosen.get(i)?.has(j))+'" onclick="toggleEmoji('+i+','+j+')">'+emoji+'</button>').join('')
+ picker.hidden=false
+ const r=button.getBoundingClientRect()
+ picker.style.left=Math.max(6,Math.min(innerWidth-picker.offsetWidth-6,r.right-picker.offsetWidth))+'px'
+ picker.style.top=(r.top>picker.offsetHeight+12?r.top-picker.offsetHeight-5:r.bottom+5)+'px'
+ if(button.matches(':focus-visible'))picker.firstElementChild.focus({preventScroll:true})
+}
+function toggleEmoji(i,j){
+ const set=chosen.get(i)||new Set()
+ if(set.has(j))set.delete(j);else set.add(j)
+ chosen.set(i,set)
+ hidePicker()
+ const y=$('#feed').scrollTop
+ chat()
+ $('#feed').scrollTop=y
+}
+function chips(i,c){
+ const mine=chosen.get(i),seed=[0,0,7,4,2,0][i]||0
+ return reactions.map(([emoji,label],j)=>{
+   const active=!!mine?.has(j),count=(seed===j?c:0)+Number(active)
+   return count?'<button class="'+(active?'picked':'')+'" aria-pressed="'+active+'" aria-label="'+label+' · '+count+'" onclick="toggleEmoji('+i+','+j+')">'+emoji+' '+count+'</button>':''
+ }).join('')
+}
+document.addEventListener('pointerdown',e=>{if(!picker.hidden&&!picker.contains(e.target)&&!e.target.closest('.addEmoji'))hidePicker()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.hidden){e.stopImmediatePropagation();hidePicker()}},true)
+document.addEventListener('scroll',hidePicker,true)
+window.addEventListener('resize',hidePicker)
+function chat(){
+ $('#feed').innerHTML=messages.map(([n,t,time,c],i)=>'<div class="msg"><div class="avatar">'+esc(Array.from(n.trim())[0]?.toLocaleUpperCase('ru')||'')+'</div><div class="messageText"><b>'+esc(n)+'</b><time>'+time+'</time><p>'+esc(t)+'</p><div class="likes">'+chips(i,c)+'</div></div><button class="icon addEmoji" title="Добавить реакцию" aria-label="Реакция на сообщение от '+esc(n).replaceAll('"','&quot;')+'" onclick="pickMessage('+i+',this)"><svg viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 7 7M18 4h5M20.5 1.5v5M8 14q4 5 8 0M9 10v.5m6-.5v.5"/></svg></button></div>').join('')
+}
+function send(e){e.preventDefault();if(blocked()||paused||!logged||!draft.trim())return;messages.push(['Алексей Смирнов',draft.trim(),new Date().toTimeString().slice(0,5),0]);draft='';$('#message').value='';syncSendButton();chat();$('#feed').scrollTop=$('#feed').scrollHeight;$('#message').focus()}
+function renderChat(){
+chat();$('#composer').innerHTML=paused?'<small>Ведущий приостановил чат</small>Чтение доступно':logged?'<form onsubmit="send(event)"><input id="message" maxlength="500" aria-label="Сообщение" placeholder="Написать сообщение…" oninput="draft=this.value;syncSendButton()"><button class="primary icon" title="Отправить">'+icon('send')+'</button></form>':'<form onsubmit="event.preventDefault();auth()"><input readonly onclick="auth()" aria-label="Войти для отправки" placeholder="Войдите, чтобы писать"><button class="primary icon" title="Войти через Lark">'+icon('send')+'</button></form>'
+if($('#message'))$('#message').value=draft;syncSendButton()}
+const questions=['Сколько городов участвовало в нашей конференции?','Какую тему обсудим в следующий раз?','Сколько было участников?']
+ const optionsList=['8 городов','12 городов','16 городов']
+ function syncSendButton(){
+ const button=$('#composer button')
+ if(button&&$('#message'))button.disabled=!draft.trim()||(connected&&posting)
+}
+// The chat input stays mounted for drafts, but is inaccessible until a successful answer or round end.
+let phase='idle',choice='',typed='',restoreFocus=false,roundId=null,deadline=null,skew=0
+const dock=$('#quizDock'),composer=$('#composer')
+function blocked(){return phase!=='idle'}
+function jumpToQuiz(){
+ if(!blocked())return
+ if($('main').classList.contains('closed'))togglePanel()
+ if(!$('section').classList.contains('expanded'))dock.scrollIntoView({block:'nearest'})
+ dock.querySelector('input,.answerRow')?.focus({preventScroll:true})
+}
+function drawClock(){
+ if(!blocked()||deadline==null)return
+ const seconds=Math.max(0,Math.ceil((deadline-Date.now()-skew)/1000))
+ if(!seconds){endRound();notify('Время на ответ истекло');return}
+ const timer=$('#remaining')
+ const text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
+ if(timer&&timer.textContent!==text){
+  timer.textContent=text
+  $('#quizJump').textContent='К квизу · '+text
+ }
+}
+setInterval(drawClock,250)
+function renderDock(){
+ const feed=$('#feed'),atEnd=feed.scrollTop+feed.clientHeight>=feed.scrollHeight-5
+ composer.hidden=blocked()
+ dock.hidden=!blocked()
+ $('#quizJump').hidden=!blocked()
+ let content=''
+ if(blocked()){
+  content='<div class="row spread"><strong>Квиз</strong><b id="remaining" role="timer"></b></div><h2>'+esc(questions[q])+'</h2>'
+  content+='<small>'+(q===0?'Выберите один вариант':q===2?'Введите число':'Напишите ответ')+'. Чат вернётся после отправки или окончания квиза.</small>'
+  if(q===0)content+=optionsList.map((v,i)=>'<button type="button" class="answerRow" '+(phase==='sending'?'disabled ':'')+'aria-pressed="'+(choice===v)+'" onclick="choose('+i+')"><span></span>'+esc(v)+'</button>').join('')
+  content+='<form onsubmit="event.preventDefault();recordAnswer(q===0?choice:typed)">'+
+    (q===0?'':'<input required name="response" maxlength="250" aria-label="Ваш ответ" placeholder="Ваш ответ" '+(q===2?'inputmode="decimal"':'')+'>')+
+    '<button id="replyQuiz" class="primary" aria-busy="'+(phase==='sending')+'" '+(phase==='sending'||!(q===0?choice:typed.trim())?'disabled':'')+'>'+(phase==='sending'?'Отправляем…':'Отправить ответ')+'</button></form>'
+ }
+ dock.innerHTML=content
+ if(blocked()&&q>0){
+  const input=dock.querySelector('input')
+  input.value=typed;input.disabled=phase==='sending';input.oninput=()=>{typed=input.value;$('#replyQuiz').disabled=!typed.trim()}
+ }
+ if(atEnd)feed.scrollTop=feed.scrollHeight
+ if(!blocked()&&restoreFocus&&$('#message')&&!paused){$('#message').focus({preventScroll:true});restoreFocus=false}
+ drawClock()
+}
+function endRound(){
+ phase='idle';choice=typed='';q=-1;roundId=deadline=null;renderDock()
+}
+function choose(i){
+ if(phase!=='asking'||!logged||q!==0||!optionsList[i])return
+ choice=optionsList[i]
+ dock.querySelectorAll('.answerRow').forEach((button,j)=>button.setAttribute('aria-pressed',i===j))
+ $('#replyQuiz').disabled=false
+}
+function accepted(){
+ endRound()
+ notify('✓ Ответ принят')
+}
+function recordAnswer(value){
+ if(!logged||q<0||phase!=='asking')return
+ if(deadline!=null&&Date.now()+skew>=deadline)return endRound()
+ if(!value.trim())return notify('Введите ответ')
+ if(q===2&&!/^-?\d+([.,]\d+)?$/.test(value.trim()))return notify('Введите число')
+ if(connected){
+  phase='sending';renderDock()
+  post({action:'answer',round:roundId,value:value.trim()})
+ }else{
+  answers[q]=value.trim();accepted()
+ }
+}
+function scenario(s,until=Date.now()+60000,id='example'){
+ if(['open','stop'].includes(s)){paused=s==='stop';renderChat();renderDock();return}
+ if(s==='off')return endRound()
+ q=Number(s);roundId=id;deadline=until
+ choice=typed=''
+ delete answers[q]
+ if($('main').classList.contains('closed'))togglePanel()
+ restoreFocus=document.activeElement===$('#message')
+ phase='asking';renderDock()
+}
+function login(v){
+ dismiss();logged=v;draft='';profile();renderChat()
+ if(!v)endRound()
+}
+
+ // The whole document enters fullscreen so the video, chat and popovers stay together.
+const floatingChat=(()=>{
+ const panel=$('aside'),head=$('.tabs'),grip=$('#chatGrip')
+ const upper=$('#chatTop'),lower=$('#chatBottom')
+ const active=()=>$('section').classList.contains('expanded')
+ let phone=false
+ let drag=null,position=null,wasClosed=false,moved=false
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
+ const log=$('#feed')
+ function minimumHeight(){
+  const last=log.lastElementChild
+  if(!active()||!last?.classList.contains('msg')||!log.clientHeight)return 222
+  const css=getComputedStyle(log)
+  const padding=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)
+  const chrome=panel.getBoundingClientRect().height-log.getBoundingClientRect().height
+  return Math.max(222,Math.ceil(chrome+last.getBoundingClientRect().height+padding))
+ }
+ function bounds(){
+  const viewport=window.visualViewport
+  const width=viewport?.width||innerWidth,height=viewport?.height||innerHeight
+  const margin=width<600||height<440?6:14
+  const left=(viewport?.offsetLeft||0)+margin,top=(viewport?.offsetTop||0)+margin
+  const w=Math.min(width-2*margin,clamp(width*.78,272,356))
+  const maxH=Math.max(1,height-2*margin)
+  return {left,top,right:left+width-2*margin-w,bottom:top+maxH,w,maxH,minH:Math.min(minimumHeight(),maxH)}
+ }
+ function fit(){
+  const b=bounds()
+  const h=clamp(position?.height??Math.min(b.maxH-62,Math.max(380,b.maxH*.71),610),b.minH,b.maxH)
+  return {x:b.left+(position?.x??1)*(b.right-b.left),y:b.top+(position?.y??0)*(b.maxH-h),h}
+ }
+ function paint(box=fit()){
+  if(!active())return
+  const b=bounds(),feed=$('#feed')
+  const bottom=feed.scrollHeight-feed.clientHeight-feed.scrollTop<30
+  for(const [key,n] of Object.entries({left:box.x,top:box.y,width:b.w,height:box.h}))
+   panel.style.setProperty('--float-'+key,Math.round(n)+'px')
+  if(bottom)feed.scrollTop=feed.scrollHeight
+ }
+ function change(start,mode,dx,dy){
+  const b=bounds()
+  let {x,y,h}=start
+  if(mode==='move'){
+   x=clamp(x+dx,b.left,b.right)
+   y=clamp(y+dy,b.top,b.bottom-h)
+  }else if(mode==='top'){
+   const end=y+h
+   y=clamp(y+dy,b.top,end-b.minH)
+   h=end-y
+  }else h=clamp(h+dy,b.minH,b.bottom-y)
+  position={x:b.right===b.left?1:(x-b.left)/(b.right-b.left),y:b.maxH===h?0:(y-b.top)/(b.maxH-h),height:h}
+  paint({x,y,h})
+ }
+ function stop(e){
+  if(!drag||(e&&e.pointerId!==drag.id))return
+  const {node,id}=drag
+  drag=null
+  panel.classList.remove('adjusting')
+  if(node.hasPointerCapture?.(id))node.releasePointerCapture(id)
+ }
+ function attach(node,mode,keyTarget=node){
+  node.addEventListener('pointerdown',e=>{
+   if(!active()||drag||e.button!==0||e.isPrimary===false||e.target.closest('.icon'))return
+   e.preventDefault()
+   hidePicker()
+   moved=false
+   drag={node,id:e.pointerId,x:e.clientX,y:e.clientY,box:fit()}
+   node.setPointerCapture(e.pointerId)
+   panel.classList.add('adjusting')
+  })
+  node.addEventListener('pointermove',e=>{
+   if(drag?.node!==node||drag.id!==e.pointerId)return
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+   if(!moved&&Math.abs(dx)+Math.abs(dy)<3)return
+   moved=true
+   change(drag.box,mode,dx,dy)
+  })
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])node.addEventListener(name,stop)
+  keyTarget.addEventListener('keydown',e=>{
+   if(!active())return
+   const step=e.shiftKey?40:10
+   const dx=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0
+   const dy=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0
+   if(!dy&&(!dx||mode!=='move'))return
+   e.preventDefault()
+   change(fit(),mode,dx,dy)
+  })
+ }
+ attach(head,'move',grip)
+ attach(upper,'top')
+ attach(lower,'bottom')
+ grip.onclick=e=>{if(e.detail&&moved)return;position=null;paint()}
+ function set(on){
+  if(on===active())return
+  stop()
+  hidePicker()
+  const main=$('main')
+  if(on)wasClosed=main.classList.contains('closed')
+  $('section').classList.toggle('expanded',on)
+  document.documentElement.dataset.floating=on?'on':'off'
+  main.classList.toggle('closed',!on&&wasClosed)
+  $('#reopen').hidden=on||!wasClosed
+  positionDock()
+  const button=$('#full')
+  button.title=on?'Выйти из полноэкранного режима':'На весь экран'
+  button.setAttribute('aria-label',button.title)
+  button.setAttribute('aria-pressed',String(on))
+  if(on)phone=connected&&matchMedia('(pointer: coarse), (hover: none) and (any-pointer: coarse)').matches
+  if(connected)post({action:'expanded',on,phone})
+  if(on)paint()
+ }
+ function toggle(){
+  if(document.documentElement.dataset.chatOnly)return
+  const on=!active()
+  set(on)
+  // Embedded browsers can decline fullscreen. The fixed layout remains usable.
+  if(phone)return // The host rotates the entire frame, including the chat.
+  if(on&&document.fullscreenEnabled){
+   document.documentElement.requestFullscreen().catch(()=>{})
+  }else if(!on&&document.fullscreenElement){
+   document.exitFullscreen().catch(()=>{})
+  }
+ }
+ document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement)set(false)
+  else if(active())paint()
+ })
+ const resize=()=>{if(active()){stop();paint()}}
+ window.addEventListener('resize',resize)
+ window.visualViewport?.addEventListener('resize',resize)
+ window.visualViewport?.addEventListener('scroll',resize)
+ // Track wrapping, added reactions and the composer changing into a quiz.
+ if(typeof ResizeObserver!=='undefined'&&typeof MutationObserver!=='undefined'){
+  const sizes=new ResizeObserver(()=>{
+   if(!active()||!log.clientHeight)return
+   if(panel.offsetHeight<bounds().minH)paint()
+   log.scrollTop=log.scrollHeight
+  })
+  const followLast=()=>{
+   sizes.disconnect()
+   sizes.observe(log)
+   if(log.lastElementChild)sizes.observe(log.lastElementChild)
+  }
+  new MutationObserver(followLast).observe(log,{childList:true})
+  followLast()
+ }
+ return {toggle,resize,exit:()=>set(false)}
+})()
+function expand(){floatingChat.toggle()}
+
+layout(({'#side':0,'#overlay':1,'#below':2})[location.hash] ?? -1);profile();setupReactions();player();renderChat()
+
+logged=true;profile();renderChat();setTheme(true)
+const originalPlayer=player
+player=function(){
+ originalPlayer()
+ if(playing&&document.documentElement.dataset.skin==='digest'){
+ $('#screen').innerHTML='<div class="agenda"><b>Сегодня<br>разберём</b><span>Показатели ASO</span><span>Метрики продукта</span><span>Главные релизы за осень</span><span>Новости маркетинга</span></div>'
+ }
+}
+player()
+let hlsLoader
+function releaseMedia(video){
+ video._generation=(video._generation||0)+1
+ video._source=''
+ video._hls?.destroy()
+ video._hls=null
+ video.pause()
+ video.removeAttribute('src')
+ video.load()
+}
+function loadMedia(video,src,autoplay,report){
+ if(video._source===src)return
+ releaseMedia(video)
+ const current=()=>video._generation===generation&&video._source===src
+ const generation=video._generation
+ video._source=src
+ const start=()=>{if(autoplay&&current())video.play().catch(()=>report('Нажмите «Воспроизвести» для начала просмотра'))}
+ if(!/\.m3u8(?:[?#]|$)/i.test(src)||video.canPlayType('application/vnd.apple.mpegurl')){
+  video.src=src
+  start()
+  return
+ }
+ if(!hlsLoader)hlsLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='/assets/hls.min.js'
+  script.onload=()=>window.Hls?.isSupported()?resolve(window.Hls):reject()
+  script.onerror=reject
+  document.head.appendChild(script)
+ })
+ hlsLoader.then(Hls=>{
+  if(!current())return
+  const hls=video._hls=new Hls({enableWorker:false})
+  hls.on(Hls.Events.ERROR,(_,event)=>{
+   if(current()&&event.fatal){report('Поток недоступен. Проверьте адрес и доступ к HLS.');releaseMedia(video)}
+  })
+  hls.on(Hls.Events.MANIFEST_PARSED,start)
+  hls.loadSource(src)
+  hls.attachMedia(video)
+ }).catch(()=>{hlsLoader=null;if(!current())return;releaseMedia(video);report('HLS недоступен. Проверьте установку hls.js на сервере.')})
+}
+
+// Runs inside the viewer. Only the parent page talks to the studio API.
+const post=b=>parent.postMessage({kind:'room-action',body:b},'*')
+let room,roomKey,profileKey,lastFlight=0,mediaKey
+function attachRoom(){
+ document.body.hidden=true
+ document.title='WFMT Live'
+ const themeToggle=$('#theme')
+ themeToggle.onclick=()=>{setTheme(!dark);post({action:'brightness',dark})}
+ const won=document.createElement('div');won.id='won';won.hidden=true;won.setAttribute('role','status')
+ $('header').after(won)
+ $('header').hidden=true
+ const video=document.createElement('video');video.id='roomVideo';video.hidden=true;video.playsInline=true;video.muted=true
+ $('.player').prepend(video)
+ const volume=document.createElement('input')
+ Object.assign(volume,{id:'volume',type:'range',min:'0',max:'100',value:'0'})
+ volume.setAttribute('aria-label','Громкость')
+ $('#sound').after(volume)
+ volume.oninput=()=>{
+  const v=Number(volume.value)
+  if(v>0)video.volume=v/100
+  muted=video.muted=!v
+  player()
+ }
+ const previewPlayer=player
+ player=function(){
+  if(!room)return
+  if(!video.hidden){
+   $('#play').innerHTML=icon(video.paused?'play':'pause')
+   $('#play').title=video.paused?'Воспроизвести':'Пауза'
+   $('#sound').innerHTML=icon(video.muted?'mute':'sound')
+   $('#sound').title=video.muted?'Включить звук':'Выключить звук'
+   return
+  }
+  previewPlayer()
+  if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
+  else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'
+ }
+ $('#play').onclick=()=>{
+  if(video.hidden){playing=!playing;player();return}
+  if(!video._source&&room.source){loadMedia(video,room.source,true,notify);return}
+  if(video.paused)video.play().catch(()=>notify('Не удалось воспроизвести видео'))
+  else video.pause()
+ }
+ $('#sound').onclick=()=>{muted=video.muted=!video.muted;volume.value=muted?0:Math.round(video.volume*100);player()}
+ video.onplay=video.onpause=player
+ video.ontimeupdate=()=>{$('#timer').textContent=new Date(1000*video.currentTime).toISOString().slice(11,19)}
+ video.onerror=()=>{if(video.hasAttribute('src'))notify('Видеопоток недоступен')}
+ const feed=$('#feed')
+ feed.setAttribute('role','log')
+ feed.setAttribute('aria-label','Чат трансляции')
+ const showNewest=()=>{feed.scrollTop=feed.scrollHeight}
+ // Reopening the panel or showing a quiz changes the available log height.
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(showNewest).observe(feed)
+ function setPosting(on){
+  posting=on
+  const button=$('#composer button')
+  if(button)button.setAttribute('aria-busy',String(on))
+  syncSendButton()
+ }
+ send=e=>{
+  e.preventDefault()
+  if(!logged||!draft.trim()||blocked()||posting)return
+  setPosting(true);post({action:'chat',room:room.room,text:draft})
+ }
+ toggleEmoji=(i,j)=>{
+  hidePicker()
+  if(!logged)return auth()
+  if(room.chat[i])post({action:'react',room:room.room,message:room.chat[i].id,emoji:j})
+ }
+ chips=i=>reactions.map(([symbol,label],j)=>{
+  const m=room.chat[i],n=m?.counts[j]
+  return n?'<button aria-pressed="'+m.mine[j]+'" class="'+(m.mine[j]?'picked':'')+'" onclick="toggleEmoji('+i+','+j+')" aria-label="'+label+' · '+n+'">'+symbol+' '+n+'</button>':''
+ }).join('')
+ window.addEventListener('message',e=>{
+  if(e.source!==parent)return
+  if(e.data?.kind==='exit-phone')return floatingChat.exit()
+  if(e.data?.kind!=='room-state')return
+  const {data:s,error,ack}=e.data
+  if(error){
+   if(ack.action==='answer'&&ack.round===roundId){phase='asking';renderDock()}
+   if(ack.action==='chat')setPosting(false)
+   notify(error);return
+  }
+  const lastMessage=room?.chat.at(-1)?.id
+  const changed=profileKey!==s.profileKey||roomKey!==s.room
+  const refresh=changed||JSON.stringify(room?.chat)!==JSON.stringify(s.chat)
+  const changePause=paused!==!!s.chatPaused
+  paused=!!s.chatPaused
+  room=s;skew=s.now-Date.now()
+  if(changed){
+   endRound();draft='';posting=false;hidePicker();dismiss()
+   profileKey=s.profileKey;roomKey=s.room;logged=s.role!=='guest'
+   lastFlight=s.flights.at(-1)?.id||0
+   $('#profile').textContent=''
+   $('#toast').hidden=true
+   renderChat()
+  }
+  if(changePause&&!changed)renderChat()
+  if(dark!==s.dark)setTheme(s.dark)
+  document.body.hidden=false
+  document.documentElement.dataset.skin=s.theme
+  $('h1').textContent=s.title||'WFMT Live'
+  const count=$('.count'),total=s.online
+  count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)
+  won.hidden=!s.winner;won.textContent=s.winner?'Победитель квиза · '+s.winner:''
+  const nextMedia=JSON.stringify([s.source,s.ended,s.theme,s.room,e.data.watching])
+  if(nextMedia!==mediaKey){
+   mediaKey=nextMedia
+   const real=s.source&&s.source!=='https://demo.invalid/'
+   $('.badge').textContent=s.live?'В эфире':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
+   $('#screen').hidden=!!real;video.hidden=!real
+   if(real&&e.data.watching){
+    playing=false;loadMedia(video,s.source,true,notify)
+   }else{
+    if(video._source)releaseMedia(video)
+    playing=!real&&!!s.source;sec=0;$('#timer').textContent='00:00:00'
+   }
+   $('#play').disabled=$('#sound').disabled=!s.source
+   player()
+  }
+  if(refresh||changePause){
+   const bottom=feed.scrollHeight-feed.clientHeight-feed.scrollTop<40
+   messages.length=0;chosen.clear();hidePicker()
+   s.chat.forEach((m,i)=>{
+    messages.push([m.name,m.text,new Date(m.time).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}),0])
+    chosen.set(i,new Set(m.mine.flatMap((v,k)=>v?[k]:[])))
+   })
+   chat()
+   if(!s.chat.length)feed.innerHTML='<div class="emptyChat">'+icon('chat')+'<b>Начните разговор</b><span>Здесь появятся сообщения зрителей</span></div>'
+   document.querySelectorAll('.msg .avatar').forEach((node,i)=>{
+    const src=s.chat[i]?.avatar
+    if(!src)return
+    const photo=document.createElement('img')
+    const initial=node.textContent
+    photo.onerror=()=>{node.textContent=initial}
+    photo.alt='';photo.referrerPolicy='no-referrer';photo.src=src
+    node.replaceChildren(photo)
+   })
+   if(bottom||changed||lastMessage!==s.chat.at(-1)?.id)showNewest()
+  }
+  if(ack?.action==='chat'){
+   showNewest()
+   setPosting(false)
+   if(draft===ack.text){draft='';if($('#message'))$('#message').value=''}
+   syncSendButton()
+  }
+  const incoming=s.flights.filter(f=>f.id>lastFlight)
+  const spacing=Math.min(85,800/Math.max(1,incoming.length-1))
+  incoming.forEach((f,i)=>{
+   lastFlight=f.id
+   if(e.data.watching)fly(reactions[f.emoji][0],Math.round(i*spacing))
+  })
+  const a=s.quiz
+  if(!a){if(blocked()){endRound();notify('Приём ответов завершён')}}
+  else if(a.answer!=null){
+   if(phase==='sending'&&roundId===a.id)accepted()
+   else if(blocked())endRound()
+  }else if(a.id!==roundId){
+   const n=['choice','text','number'].indexOf(a.type)
+   questions[n]=a.title;optionsList.splice(0,optionsList.length,...a.options)
+   scenario(String(n),a.endsAt,a.id)
+  }
+ })
+ post({action:'ready'})
+}
+
+if(connected)attachRoom()
+scenario('0')
+if(!connected){
+ const previewLog=$('#feed')
+ const showLastPreview=()=>{previewLog.scrollTop=previewLog.scrollHeight}
+ showLastPreview()
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(showLastPreview).observe(previewLog)
+}
+</script></html>

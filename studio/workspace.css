@@ -1,0 +1,99 @@
+#deskNav{position:sticky;top:0;z-index:5;padding:12px 4%;border-bottom:1px solid var(--line,#ddd);background:var(--paper,#fff);gap:6px}
+#deskNav #liveRound{margin-left:auto}
+#deskNav button,#library button,#answerFilters button,.prize button,#answerRows button{font-size:14px;padding:7px 12px}
+#deskNav button[aria-pressed=true],#answerFilters button[aria-pressed=true]{background:var(--action);color:var(--inverse);border-color:var(--action)}
+#deskNav button[aria-pressed=true]:hover,#answerFilters button[aria-pressed=true]:hover{background:var(--action-hover);color:var(--inverse)}
+#desk main{grid-template-columns:minmax(0,1fr) minmax(306px,27%);max-width:1680px;padding:0 3%;margin:18px auto}
+#desk main>#broadcast{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);column-gap:16px;align-items:start}
+#desk #player{grid-area:1/1}
+#desk #appearance{grid-area:1/2}
+
+#desk #studioChat{grid-area:1/2;top:82px}
+#desk #chatFrame{height:clamp(325px,calc(100dvh - 380px),810px)}
+#desk #quizColumn{display:block;grid-area:1/1;scroll-margin-top:145px}
+#desk #allWinners{grid-area:1/1}
+#library .quizLine{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+#library .quizLine>div:first-child{flex:1;min-width:min(100%,200px);overflow-wrap:anywhere}
+#library .quizLine small{display:block;margin-top:4px}
+#library h2{margin:0}
+#library .quizLine .row{gap:6px}
+#backQuizzes{margin:0 0 14px}
+#gradingHint{font-size:14px;color:var(--muted)}
+#opts .row{margin:8px 0}
+#opts label{display:flex;gap:6px;align-items:center}
+#library h3,#prizes h3{margin:17px 0 7px}
+#library #newQuiz{padding:10px}
+#workspaceQuiz,#quizColumn{min-width:0}
+#workspaceQuiz h2{margin:5px 0 14px}
+#workspaceQuiz small,#library small{font-size:13px}
+.stats{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-bottom:10px}
+.drawTools{justify-content:space-between;margin-top:12px}
+#panel #drawCount{width:76px;padding:6px}
+.optionPreview{padding:9px 12px;background:var(--soft);border-radius:9px}
+.prize>div{flex:1;min-width:140px}
+#allWinners input,#panel #answerQuery{flex:1;min-width:130px}
+.answersTitle{margin:18px 0 12px;justify-content:space-between}
+#panel #answerQuery{max-width:265px;font-size:14px}
+#answerFilters{gap:5px;margin-bottom:14px}
+#answerFilters button{font-size:12px;padding:6px 9px}
+#answerRows .tag{margin-left:auto}
+#answerRows article p{margin:6px 0 8px}
+#panel article .avatar{flex:none;margin:0}
+#desk #panel article .row{margin:0}
+#desk #panel button,#desk #allWinners button{font-size:13px;padding:7px 10px}
+#desk #panel article,#winnerRows article{border-color:var(--line,#ddd)}
+#workspaceQuiz{scroll-margin:90px}
+@media(max-width:1150px){
+ #desk main>#broadcast{display:block}
+ #desk #quizColumn{grid-template-columns:minmax(0,1fr)}
+
+}
+@media(max-width:800px){
+ #desk main{display:flex;flex-direction:column;gap:12px}
+ #desk #studioChat{order:2;position:static}
+ #workspaceQuiz{scroll-margin:165px}
+ #deskNav{gap:4px;padding:10px}
+ #deskNav button{font-size:13px;padding:7px 9px}
+ #deskNav #liveRound{width:100%;margin:4px 0 0}
+ #desk main>#broadcast{display:block}
+ #desk #quizColumn{display:block}
+ #library{margin-bottom:12px}
+ #desk #chatFrame{height:420px}
+}
+
+#desk :is(#workspaceQuiz,#allWinners,#liveRound){overflow-wrap:anywhere}
+#desk #liveRound button{max-width:100%;white-space:normal}
+#desk #clock{font-variant-numeric:tabular-nums}
+#desk :is(#quizColumn,#allWinners) :is(button,input,select){scroll-margin-top:155px}
+#library .quizItem small{line-height:1.35}
+@media(max-height:520px){
+ #deskNav{position:static}
+ #library,#desk #studioChat{top:10px}
+}
+
+#desk #audience{grid-area:1/1;min-width:0}
+#audience h2{margin:0}
+#audienceTools,#peoplePager{margin-top:16px}
+#audienceTools input{flex:1;min-width:170px}
+#audienceTools :is(button,input,select),#peoplePager button{font-size:14px}
+#peoplePager{margin-bottom:12px}
+#peopleRange{margin-right:auto}
+#people .avatar{flex:none}
+#quizMode{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+#quizMode button{grid-area:1/2/3/3}
+#quizMode small{grid-column:1}
+@media(max-width:650px){
+ #deskNav button{font-size:12px;padding:7px 6px}
+ #audienceTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #audienceTools input{grid-column:1/-1;width:100%}
+ #audienceTools :is(select,.selectWrap){width:100%;min-width:0;font-size:13px}
+ #quizMode{display:block}
+ #quizMode small{display:block;margin:6px 0}
+}
+
+#player{scroll-margin-top:110px}
+.streamActions{justify-content:space-between;margin-top:16px}
+.streamActions [data-action=mode]{margin-left:auto}
+.afterShow{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+#modeHint:not(:empty){display:block;margin-top:8px}
+#deskNav #liveRound:empty{display:none}

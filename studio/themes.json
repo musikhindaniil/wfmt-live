@@ -1,0 +1,4 @@
+[
+  {"id":"standard","name":"Стандартная","swatch":"linear-gradient(130deg,#f4f5f7 49%,#23252b 50%)"},
+  {"id":"digest","name":"Новогодний дайджест","swatch":"radial-gradient(ellipse at 55% 110%,#d8a4ff,#7145ef 40%,#1a1967 78%,#0c0a30)"}
+]
