@@ -29,3 +29,7 @@
  #studioChat{order:-2}
  #quizColumn{order:-1}
 }
+/* One continuous chat surface: the iframe is flush with the outer card. */
+#desk #studioChat{padding:16px 0 0;overflow:hidden}
+#studioChat>:not(#chatFrame){margin-inline:16px}
+#studioChat #chatFrame{border-radius:0;border-top:1px solid var(--line);background:transparent}
