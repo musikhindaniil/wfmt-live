@@ -76,6 +76,7 @@
  <p><small id="quizHint"></small></p>
 
  <form id="composer" hidden>
+ <div id="quizFields">
   <label>Вопрос<input placeholder="Например, сколько городов мы открыли осенью?" id="question" name="title" maxlength="250" required></label>
   <label>Тип ответа <span class="selectWrap"><select name="type" id="type" onchange="buildChoices(el('opts').children.length)">
    <option value="choice">Выбор варианта</option><option value="text">Текст</option><option value="number">Число</option>
@@ -87,6 +88,7 @@
    <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
    <button type="button" onclick="buildChoices(Math.max(2,el('opts').children.length-1))" aria-label="Убрать вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Вариант</button>
   </div>
+ </div>
   <div class="row">
    <button id="saveQuiz" type="submit">Сохранить квиз</button>
    <button id="startNow" type="submit" class="primary">Запустить квиз</button>

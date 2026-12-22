@@ -308,6 +308,14 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 #quizTools #composer > .row:last-child{margin-top:20px}
 #quizTools #quizError:not(:empty){margin-top:12px;color:var(--ink);padding:10px 12px;background:var(--soft);border-radius:9px}
 @media(max-width:480px){#quizTools{padding:18px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}}
+
+/* Keep actions available while long questions/options scroll independently. */
+#quizTools[open]{display:flex;flex-direction:column;overflow:hidden}
+#quizTools #composer:not([hidden]){display:flex;flex-direction:column;min-height:0}
+#quizFields{min-height:0;overflow:auto;padding:3px 5px 3px 3px;scrollbar-gutter:stable}
+#quizTools #composer > .row:last-child{flex:none;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+#quizTools #composer > .row:last-child button{margin-top:0}
+#quizTools #quizError{flex:none}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -502,6 +510,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
  <p><small id="quizHint"></small></p>
 
  <form id="composer" hidden>
+ <div id="quizFields">
   <label>Вопрос<input placeholder="Например, сколько городов мы открыли осенью?" id="question" name="title" maxlength="250" required></label>
   <label>Тип ответа <span class="selectWrap"><select name="type" id="type" onchange="buildChoices(el('opts').children.length)">
    <option value="choice">Выбор варианта</option><option value="text">Текст</option><option value="number">Число</option>
@@ -513,6 +522,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
    <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
    <button type="button" onclick="buildChoices(Math.max(2,el('opts').children.length-1))" aria-label="Убрать вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Вариант</button>
   </div>
+ </div>
   <div class="row">
    <button id="saveQuiz" type="submit">Сохранить квиз</button>
    <button id="startNow" type="submit" class="primary">Запустить квиз</button>

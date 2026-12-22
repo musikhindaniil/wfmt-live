@@ -129,3 +129,11 @@
 #quizTools #composer > .row:last-child{margin-top:20px}
 #quizTools #quizError:not(:empty){margin-top:12px;color:var(--ink);padding:10px 12px;background:var(--soft);border-radius:9px}
 @media(max-width:480px){#quizTools{padding:18px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}}
+
+/* Keep actions available while long questions/options scroll independently. */
+#quizTools[open]{display:flex;flex-direction:column;overflow:hidden}
+#quizTools #composer:not([hidden]){display:flex;flex-direction:column;min-height:0}
+#quizFields{min-height:0;overflow:auto;padding:3px 5px 3px 3px;scrollbar-gutter:stable}
+#quizTools #composer > .row:last-child{flex:none;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+#quizTools #composer > .row:last-child button{margin-top:0}
+#quizTools #quizError{flex:none}
