@@ -26,6 +26,7 @@ function quizList(){
 el('backQuizzes').onclick=quizList
 el('quizTab').onclick=quizList
 el('winnerTab').onclick=()=>switchPage('winners')
+if(el('historyTab'))el('historyTab').onclick=()=>switchPage('history')
 el('winnerScope').onchange=el('winnerQuery').oninput=()=>renderWinners(state)
 function workspaceAction(action,args){
  if(action==='showBroadcast'){
@@ -56,6 +57,7 @@ function isCurrent(s,q){
 function renderWorkspace(s){
  if(!s?.users){
   for(const id of ['panel','roundList','liveRound','winnerRows'])updateBlock(id,'')
+  if(el('historyRows')){updateBlock('historyRows','');closeHistory()}
   quizDetail=false;selectQuiz(null,null);page='air';displayedRound=null
   return
  }
@@ -80,7 +82,8 @@ function renderWorkspace(s){
  el('broadcast').hidden=page!=='air'
  el('quizColumn').hidden=page!=='quiz'
  el('allWinners').hidden=page!=='winners'
- for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
+ if(el('history')){el('history').hidden=page!=='history';el('studioChat').hidden=page==='history';if(page==='history')renderHistory(s)}
+ for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners'],['historyTab','history']])el(id)?.setAttribute('aria-pressed',String(page===key))
  updateBlock('liveRound',open?
   '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
   '')

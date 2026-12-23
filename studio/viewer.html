@@ -371,7 +371,7 @@ const frame=el('roomFrame')
 
 function syncRoom(ack,error){
  if(!ready||!state)return
- const {users,rounds,drafts,version,session,lobby,...data}=state
+ const {users,rounds,drafts,version,session,lobby,archive,...data}=state
  data.now=Date.now()+clockOffset
  data.dark=skin.dataset.theme==='dark'
  data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])
@@ -554,6 +554,7 @@ if(typeof localStudio!=='function'){
  if(reason)el('error').textContent=({tenant:'Требуется корпоративный аккаунт Lark.',cancelled:'Вход отменён.',profile:'Проверьте доступ приложения к профилю.'})[reason]||'Не удалось войти. Повторите вход через Lark.'
 }
 update()
+if(typeof localStudio==='function')setInterval(()=>{if(!document.hidden)refreshRoom()},15000)
 if(typeof localStudio!=='function'){
  setInterval(()=>{if(!onlineStream)refreshRoom()},1500)
  setInterval(()=>{if(onlineStream)refreshRoom()},15000)

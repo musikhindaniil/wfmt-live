@@ -1,7 +1,7 @@
 const {spawnSync}=require('node:child_process')
 const path=require('node:path')
 const root=path.join(__dirname,'..')
-const suites=['controls','qa-live','reactions','studio','timed','dock','floating','drafts-ui','unified','media','server','client-server','rounds','live','access-chat','load']
+const suites=['controls','qa-live','reactions','studio','timed','dock','floating','drafts-ui','unified','media','server','client-server','rounds','live','access-chat','history','load']
 function run(...args){
  const r=spawnSync(process.execPath,args,{cwd:root,stdio:'inherit'})
  if(r.error)throw r.error

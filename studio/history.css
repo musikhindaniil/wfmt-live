@@ -1,0 +1,40 @@
+#desk[data-page=history] main{display:block}
+#history{width:100%;color:var(--ink)}
+#history h1{font-size:clamp(23px,2.2vw,30px);line-height:1.25;margin:0 0 24px;color:var(--ink);font-weight:700}
+#historyRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.historyCard{min-width:0;padding:0;border:0!important;margin:0;position:relative}
+#history .historyCover{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;aspect-ratio:16/9;padding:24px;background:radial-gradient(ellipse at 15% 100%,#7450cd 0,transparent 65%),linear-gradient(135deg,#262b75,#121436 70%);color:#fff!important;border:1px solid #a1a0e04d;border-radius:15px;overflow:hidden;text-align:center}
+#history .historyCover.cover1{background:radial-gradient(ellipse at 90% 10%,#6757a7,transparent 65%),linear-gradient(130deg,#13172d,#25235b)}
+#history .historyCover.cover2{background:radial-gradient(ellipse at 85% 100%,#7951b7,transparent 60%),linear-gradient(130deg,#222255,#191c31)}
+.historyBrand{position:absolute;top:14px;left:15px;font-size:13px;font-weight:700;color:#fff}
+.historyBrand span{font-weight:400;color:#e5e3ff}
+.historyCoverTitle{font-size:clamp(16px,2vw,26px);font-weight:700;line-height:1.25;overflow-wrap:anywhere;text-shadow:0 1px 5px #0005}
+.historyDuration{position:absolute;right:10px;bottom:10px;padding:3px 7px;background:#111124;color:#fff;border-radius:5px;font-size:12px;font-variant-numeric:tabular-nums}
+.historyCardBody{display:flex;align-items:flex-start;gap:8px;padding:12px 0}
+.historyCardText{flex:1;min-width:0}
+#history .historyCard h2{color:var(--ink);font-size:17px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+.historyMeta,.historySummary{color:var(--muted);font-size:13px}
+.historyMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.historyMeta svg{width:17px;height:17px;flex:none}
+.historyActions{position:relative;margin:0;flex:none}
+.historyActions summary{list-style:none;cursor:pointer;font-size:24px;line-height:1;padding:5px 8px;color:var(--ink);border-radius:8px}
+.historyActions summary::-webkit-details-marker{display:none}
+.historyActions summary:hover{background:var(--soft)}
+.historyMenu{position:absolute;right:0;top:100%;z-index:10;width:192px;padding:5px;display:grid;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003}
+#history .historyMenu button{width:100%;background:transparent;color:var(--ink);border:0;text-align:left;padding:9px 12px}
+#history .historyMenu button:hover{background:var(--soft)}
+#history .historyMenu button:disabled{opacity:.65}
+.historyEmpty{grid-column:1/-1;text-align:center;padding:45px 16px;color:var(--ink);border:1px dashed var(--line);border-radius:15px}
+.historyEmpty p{color:var(--muted)}
+#historyDialog{width:min(720px,94vw);max-height:90dvh;overflow:auto;padding:24px;border-radius:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#historyDialog::backdrop{background:#08091a95}
+.historyDialogHeading{justify-content:space-between;flex-wrap:nowrap}
+.historyDialogHeading h2{margin:0;color:var(--ink)}
+#historyDialog video{display:block;margin:16px 0;background:#000}
+.historyDetailActions{margin-top:18px}
+@media(max-width:1050px){#historyRows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#historyRows{grid-template-columns:minmax(0,1fr);gap:18px}#history h1{margin-bottom:16px}}
+/* Use solid semantic surfaces behind small text even at the brightest part of the festive gradient. */
+.historyCardBody{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 15px 15px;padding:12px 14px}
+#history .historyCover{border-radius:15px 15px 0 0}
+.historyEmpty{background:var(--paper)}

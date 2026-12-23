@@ -10,11 +10,16 @@ let memory=seed()
 function localStudio(b){
  try{memory=JSON.parse(localStorage.getItem(keyName))||memory}catch{}
  const u=cast[actor]
+ memory.title??="Новогодний дайджест"
  if(b){
  memory=game.apply(memory,u,b)
  try{localStorage.setItem(keyName,JSON.stringify(memory))}catch{demo.querySelector('small').textContent='Локальная репетиция · сохранение недоступно'}
  }
- if(u&&!b)memory=game.apply(memory,u,{action:'presence'})
+ if(u&&!b){
+ const persist=memory.live&&Date.now()-(memory.users.find(x=>x.id===u.id)?.seen||0)>=15000
+ memory=game.apply(memory,u,{action:'presence'})
+ if(persist)try{localStorage.setItem(keyName,JSON.stringify(memory))}catch{}
+ }
  const v=game.view(memory,u?.id)
  const options=el('actor').options
  if(options)cast.forEach((person,i)=>{

@@ -49,6 +49,7 @@ function signInOnly(enabled){
   for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','roleStatus'])el(id).replaceChildren()
   el('winnerQuery').value=''
   resetAudience()
+  if(el('historyRows')){el('historyRows').replaceChildren();closeHistory()}
   closeComposer();el('look').close();el('verify').close()
   /*STUDIO_END*/
   el('userPhoto').removeAttribute('src')

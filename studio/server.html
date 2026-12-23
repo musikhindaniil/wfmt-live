@@ -367,6 +367,46 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 #panel .answersTitle{padding-top:12px;border-top:1px solid var(--line);margin-top:18px}
 #answerRows article:first-child{border-top:0}
 @media(max-width:620px){#quizTools .quizSettings{grid-template-columns:1fr;gap:0}#quizTools .quizSettings .selectWrap{flex:0 1 auto}}
+#desk[data-page=history] main{display:block}
+#history{width:100%;color:var(--ink)}
+#history h1{font-size:clamp(23px,2.2vw,30px);line-height:1.25;margin:0 0 24px;color:var(--ink);font-weight:700}
+#historyRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.historyCard{min-width:0;padding:0;border:0!important;margin:0;position:relative}
+#history .historyCover{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;aspect-ratio:16/9;padding:24px;background:radial-gradient(ellipse at 15% 100%,#7450cd 0,transparent 65%),linear-gradient(135deg,#262b75,#121436 70%);color:#fff!important;border:1px solid #a1a0e04d;border-radius:15px;overflow:hidden;text-align:center}
+#history .historyCover.cover1{background:radial-gradient(ellipse at 90% 10%,#6757a7,transparent 65%),linear-gradient(130deg,#13172d,#25235b)}
+#history .historyCover.cover2{background:radial-gradient(ellipse at 85% 100%,#7951b7,transparent 60%),linear-gradient(130deg,#222255,#191c31)}
+.historyBrand{position:absolute;top:14px;left:15px;font-size:13px;font-weight:700;color:#fff}
+.historyBrand span{font-weight:400;color:#e5e3ff}
+.historyCoverTitle{font-size:clamp(16px,2vw,26px);font-weight:700;line-height:1.25;overflow-wrap:anywhere;text-shadow:0 1px 5px #0005}
+.historyDuration{position:absolute;right:10px;bottom:10px;padding:3px 7px;background:#111124;color:#fff;border-radius:5px;font-size:12px;font-variant-numeric:tabular-nums}
+.historyCardBody{display:flex;align-items:flex-start;gap:8px;padding:12px 0}
+.historyCardText{flex:1;min-width:0}
+#history .historyCard h2{color:var(--ink);font-size:17px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+.historyMeta,.historySummary{color:var(--muted);font-size:13px}
+.historyMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.historyMeta svg{width:17px;height:17px;flex:none}
+.historyActions{position:relative;margin:0;flex:none}
+.historyActions summary{list-style:none;cursor:pointer;font-size:24px;line-height:1;padding:5px 8px;color:var(--ink);border-radius:8px}
+.historyActions summary::-webkit-details-marker{display:none}
+.historyActions summary:hover{background:var(--soft)}
+.historyMenu{position:absolute;right:0;top:100%;z-index:10;width:192px;padding:5px;display:grid;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003}
+#history .historyMenu button{width:100%;background:transparent;color:var(--ink);border:0;text-align:left;padding:9px 12px}
+#history .historyMenu button:hover{background:var(--soft)}
+#history .historyMenu button:disabled{opacity:.65}
+.historyEmpty{grid-column:1/-1;text-align:center;padding:45px 16px;color:var(--ink);border:1px dashed var(--line);border-radius:15px}
+.historyEmpty p{color:var(--muted)}
+#historyDialog{width:min(720px,94vw);max-height:90dvh;overflow:auto;padding:24px;border-radius:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#historyDialog::backdrop{background:#08091a95}
+.historyDialogHeading{justify-content:space-between;flex-wrap:nowrap}
+.historyDialogHeading h2{margin:0;color:var(--ink)}
+#historyDialog video{display:block;margin:16px 0;background:#000}
+.historyDetailActions{margin-top:18px}
+@media(max-width:1050px){#historyRows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#historyRows{grid-template-columns:minmax(0,1fr);gap:18px}#history h1{margin-bottom:16px}}
+/* Use solid semantic surfaces behind small text even at the brightest part of the festive gradient. */
+.historyCardBody{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 15px 15px;padding:12px 14px}
+#history .historyCover{border-radius:15px 15px 0 0}
+.historyEmpty{background:var(--paper)}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -517,7 +557,7 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 
 <div id="desk" hidden>
 <div id="deskNav" class="row" role="group" aria-label="Разделы студии">
- <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button>
+ <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button><button id="historyTab">История трансляций</button>
  <div id="liveRound" class="row"></div>
 </div>
 <main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section></div>
@@ -557,7 +597,9 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 <div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
 <div id="winnerRows"></div></section>
 </div>
+<div id="history" hidden><h1>История трансляций</h1><div id="historyRows"></div></div>
 </main></div>
+<dialog id="historyDialog" aria-labelledby="historyTitle"><div class="row historyDialogHeading"><h2 id="historyTitle"></h2><button type="button" id="historyClose" aria-label="Закрыть">✕</button></div><div id="historyDetail"></div></dialog>
 <dialog id="quizTools" aria-labelledby="editorHeading" hidden>
  <div class="row quizDialogTitle"><h2 id="editorHeading">Новый квиз</h2><button type="button" id="closeQuiz" aria-label="Закрыть окно"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <p><small id="quizHint"></small></p>
@@ -657,7 +699,7 @@ function verifyAction(text,button){
 }
 document.addEventListener('click',async e=>{
  const a=e.target.closest('[data-action]')
- if(!a)return
+ if(!a){const h=e.target.closest('[data-history-action]');if(h)await historyAction(h);return}
  const action=a.dataset.action,args=JSON.parse(a.dataset.args)
  if(draftAction(action,args)||workspaceAction(action,args))return
  const who=a.closest('article')?.querySelector('strong,b')?.firstChild?.textContent
@@ -686,6 +728,7 @@ document.addEventListener('submit',async e=>{
  }
  e.preventDefault()
 
+ if(e.target.id==='recordingForm'){await historySubmit(e);return}
  const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
  if(f===composer){
   el('quizError').textContent=''
@@ -822,7 +865,7 @@ function navigate(to){
 
 function syncRoom(ack,error){
  if(!ready||!state)return
- const {users,rounds,drafts,version,session,lobby,...data}=state
+ const {users,rounds,drafts,version,session,lobby,archive,...data}=state
  data.now=Date.now()+clockOffset
  data.dark=skin.dataset.theme==='dark'
  data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])
@@ -941,6 +984,7 @@ function signInOnly(enabled){
   for(const id of ['panel','roundList','winnerRows','liveRound','people','player','draftList','roleStatus'])el(id).replaceChildren()
   el('winnerQuery').value=''
   resetAudience()
+  if(el('historyRows')){el('historyRows').replaceChildren();closeHistory()}
   closeComposer();el('look').close();el('verify').close()
 
   el('userPhoto').removeAttribute('src')
@@ -1337,6 +1381,7 @@ function quizList(){
 el('backQuizzes').onclick=quizList
 el('quizTab').onclick=quizList
 el('winnerTab').onclick=()=>switchPage('winners')
+if(el('historyTab'))el('historyTab').onclick=()=>switchPage('history')
 el('winnerScope').onchange=el('winnerQuery').oninput=()=>renderWinners(state)
 function workspaceAction(action,args){
  if(action==='showBroadcast'){
@@ -1367,6 +1412,7 @@ function isCurrent(s,q){
 function renderWorkspace(s){
  if(!s?.users){
   for(const id of ['panel','roundList','liveRound','winnerRows'])updateBlock(id,'')
+  if(el('historyRows')){updateBlock('historyRows','');closeHistory()}
   quizDetail=false;selectQuiz(null,null);page='air';displayedRound=null
   return
  }
@@ -1391,7 +1437,8 @@ function renderWorkspace(s){
  el('broadcast').hidden=page!=='air'
  el('quizColumn').hidden=page!=='quiz'
  el('allWinners').hidden=page!=='winners'
- for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners']])el(id).setAttribute('aria-pressed',String(page===key))
+ if(el('history')){el('history').hidden=page!=='history';el('studioChat').hidden=page==='history';if(page==='history')renderHistory(s)}
+ for(const [id,key] of [['airTab','air'],['audienceTab','audience'],['quizTab','quiz'],['winnerTab','winners'],['historyTab','history']])el(id)?.setAttribute('aria-pressed',String(page===key))
  updateBlock('liveRound',open?
   '<b id="clock" role="timer"></b>'+btn('№'+last.id+' · Ответов '+last.answers.length,'selectRound',{round:last.id})+btn('Закрыть приём ответов','stop',{round:last.id},'primary'):
   '')
@@ -1455,6 +1502,100 @@ function renderWinners(s){
  updateBlock('winnerRows','<p><small>Побед · '+list.length+'　 Участников · '+new Set(list.map(x=>x.w.id)).size+'</small></p>'+ (list.map(({q,w})=>prizeRow(s,q,w,true)).join('')||'<p>Нет победителей по выбранным условиям.</p>'))
 }
 
+// Minimal Open XML workbook with uncompressed ZIP entries (no external dependency).
+function broadcastReport(a){
+ const date=t=>new Date(t).toISOString()
+ const sheets=[
+ ['Зрители',[['Имя','Первый вход (UTC)','Последняя активность (UTC)','Просмотр, сек.'],...a.viewers.map(v=>[v.name,date(v.firstSeen),date(v.lastSeen),Math.round(v.watchMs/1000)])]],
+ ['Активность',[['Показатель','Значение'],['Название',a.title],['Начало (UTC)',date(a.startedAt)],['Конец (UTC)',date(a.endedAt)],['Пик зрителей',a.peak],['Минута эфира','Пик онлайн','Сообщений','Реакций','Ответивших на квизы'],...a.activity.map(v=>[v.minute,v.online,v.messages,v.reactions,v.answers]),['Квиз','Участник','Ответ','Время (UTC)','Статус'],...(a.rounds??[]).flatMap(q=>q.answers.map(v=>[q.title,v.name,v.value,date(v.time),q.history.some(w=>w.id===v.id)?'Победитель':v.eligible===true?'Зачтён':v.eligible===false?'Отклонён':'На проверке']))]],
+ ['Чат',[['Автор','Время (UTC)','Сообщение'],...a.chat.map(m=>[m.name,date(m.time),m.text])]]
+ ]
+ const xml=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const header='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships'
+ const entries={
+ '[Content_Types].xml':header+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':header+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':header+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map(([name],i)=>'<sheet name="'+xml(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':header+'<Relationships xmlns="'+pkg+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'
+ }
+ sheets.forEach(([,rows],i)=>{entries['xl/worksheets/sheet'+(i+1)+'.xml']=header+'<worksheet xmlns="'+ns+'"><sheetData>'+rows.map((r,j)=>'<row r="'+(j+1)+'">'+r.map((v,k)=>{const ref=String.fromCharCode(65+k)+(j+1);return typeof v==='number'?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v??'')+'</t></is></c>'}).join('')+'</row>').join('')+'</sheetData></worksheet>'})
+ const enc=new TextEncoder(),parts=[],directory=[]
+ let offset=0,length=0
+ function crc(data){let c=0xffffffff;for(const b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+ for(const [name,value] of Object.entries(entries)){
+   const n=enc.encode(name),d=enc.encode(value),c=crc(d),h=new Uint8Array(30+n.length),v=new DataView(h.buffer)
+   v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,c,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);h.set(n,30)
+   const z=new Uint8Array(46+n.length),w=new DataView(z.buffer)
+   w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint32(16,c,true);w.setUint32(20,d.length,true);w.setUint32(24,d.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);z.set(n,46)
+   parts.push(h,d);directory.push(z);offset+=h.length+d.length;length+=z.length
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,directory.length,true);e.setUint16(10,directory.length,true);e.setUint32(12,length,true);e.setUint32(16,offset,true)
+ return new Blob([...parts,...directory,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+if(typeof module!=='undefined')module.exports={broadcastReport}
+
+let historySelected=null
+function historyDuration(ms){
+ const n=Math.max(0,Math.floor(ms/1000)),p=x=>String(x).padStart(2,'0')
+ return p(Math.floor(n/3600))+':'+p(Math.floor(n/60)%60)+':'+p(n%60)
+}
+const historyEye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+function historyButton(action,label,disabled=false){return '<button type="button" data-history-action="'+action+'"'+(disabled?' disabled title="Запись ещё не добавлена"':'')+'>'+label+'</button>'}
+function renderHistory(s){
+ const list=s.archive??[]
+ updateBlock('historyRows',list.length?list.map((a,i)=>'<article class="historyCard" data-broadcast="'+a.id+'"><button class="historyCover cover'+(i%3)+'" type="button" data-history-action="view" aria-label="Посмотреть '+esc(a.title)+'"><span class="historyBrand">▥ WFMT <span>Live</span></span><span class="historyCoverTitle">'+esc(a.title)+'</span><span class="historyDuration">'+historyDuration(a.endedAt-a.startedAt)+'</span></button><div class="historyCardBody"><div class="historyCardText"><h2>'+esc(a.title)+'</h2><div class="historyMeta">'+historyEye+'<span>'+a.peak+' в пике</span><span>·</span><time>'+new Date(a.startedAt).toLocaleDateString('ru-RU')+'</time></div></div><details class="historyActions"><summary aria-label="Действия" title="Действия">⋯</summary><div class="historyMenu">'+historyButton('view','Посмотреть')+historyButton('download','Скачать MP4',!a.recording)+historyButton('report','Выгрузить отчёт')+historyButton('delete','Удалить')+'</div></details></div></article>').join(''):'<div class="historyEmpty"><h2>Пока нет проведённых трансляций</h2><p>Завершите эфир, чтобы здесь появились запись и статистика.</p></div>')
+}
+function closeHistory(){
+ const d=el('historyDialog')
+ if(!d)return
+ if(d.open)d.close()
+ el('historyDetail').replaceChildren()
+ historySelected=null
+}
+function openHistory(a){
+ closeHistory()
+ historySelected=a.id
+ el('historyTitle').textContent=a.title
+ el('historyDetail').innerHTML='<p class="historySummary">'+new Date(a.startedAt).toLocaleString('ru-RU')+' · '+historyDuration(a.endedAt-a.startedAt)+' · '+a.peak+' зрителей в пике</p>'+(a.recording?'<video controls playsinline preload="metadata" src="'+esc(a.recording)+'"></video>':'<div class="historyEmpty"><h2>Запись недоступна</h2><p>Добавьте прямую ссылку на готовый MP4, если запись велась отдельно.</p></div>')+'<form id="recordingForm"><label>Ссылка на запись MP4<input name="recording" type="url" placeholder="https://…/recording.mp4" value="'+esc(a.recording||'')+'"></label><button class="primary" type="submit">Сохранить ссылку</button></form><div class="row historyDetailActions">'+historyButton('download','Скачать MP4',!a.recording)+historyButton('report','Выгрузить отчёт')+'</div>'
+ el('historyDialog').showModal()
+}
+function historyDownload(blob,name){
+ const link=document.createElement('a'),url=URL.createObjectURL(blob)
+ link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function historyFilename(a,ext){return (a.title.replace(/[\\/:*?"<>|]/g,'-')||'WFMT Live')+'-'+a.id+'.'+ext}
+if(el('historyClose'))el('historyClose').onclick=closeHistory
+if(el('historyDialog'))el('historyDialog').onclose=()=>{if(!el('historyDialog').open){el('historyDetail').replaceChildren();historySelected=null}}
+async function historyAction(button){
+ if(!button||!state?.users)return
+ const id=Number(button.closest('[data-broadcast]')?.dataset.broadcast??historySelected)
+ const a=(state.archive??[]).find(a=>a.id===id)
+ if(!a)return
+ button.closest('details')?.removeAttribute('open')
+ switch(button.dataset.historyAction){
+ case 'view':openHistory(a);break
+ case 'report':historyDownload(broadcastReport(a),historyFilename(a,'xlsx'));break
+ case 'download':
+  if(!a.recording)return
+  // Cross-origin servers control Content-Disposition and CORS. Do not buffer large recordings.
+  {const link=document.createElement('a');link.href=a.recording;link.download=historyFilename(a,'mp4');link.target='_blank';link.rel='noopener noreferrer';link.click()}
+  break
+ case 'delete':
+  if(await verifyAction('Удалить «'+a.title+'» из истории вместе с отчётом?','Удалить')){
+   await runAction(button,{action:'deleteBroadcast',broadcastId:a.id,version:state.version})
+  }break
+ }
+}
+async function historySubmit(e){
+ if(e.target.id!=='recordingForm')return
+ e.preventDefault()
+ const id=historySelected,url=e.target.elements.recording.value.trim()
+ if(await runAction(e.submitter,{action:'setRecording',broadcastId:id,url,version:state.version})){
+  const a=state.archive.find(a=>a.id===id)
+  if(a)openHistory(a)
+ }
+}
+
 
 
 if(typeof localStudio==='function')screen='studio'
@@ -1468,6 +1609,7 @@ if(typeof localStudio!=='function'){
  if(reason)el('error').textContent=({tenant:'Требуется корпоративный аккаунт Lark.',cancelled:'Вход отменён.',profile:'Проверьте доступ приложения к профилю.'})[reason]||'Не удалось войти. Повторите вход через Lark.'
 }
 update()
+if(typeof localStudio==='function')setInterval(()=>{if(!document.hidden)refreshRoom()},15000)
 if(typeof localStudio!=='function'){
  setInterval(()=>{if(!onlineStream)refreshRoom()},1500)
  setInterval(()=>{if(onlineStream)refreshRoom()},15000)

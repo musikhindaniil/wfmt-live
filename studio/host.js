@@ -27,7 +27,7 @@ function navigate(to){
 /*STUDIO_END*/
 function syncRoom(ack,error){
  if(!ready||!state)return
- const {users,rounds,drafts,version,session,lobby,...data}=state
+ const {users,rounds,drafts,version,session,lobby,archive,...data}=state
  data.now=Date.now()+clockOffset
  data.dark=skin.dataset.theme==='dark'
  data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])

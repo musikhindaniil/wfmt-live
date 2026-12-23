@@ -29,7 +29,7 @@
 <!--STUDIO_BEGIN-->
 <div id="desk" hidden>
 <div id="deskNav" class="row" role="group" aria-label="Разделы студии">
- <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button>
+ <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button><button id="historyTab">История трансляций</button>
  <div id="liveRound" class="row"></div>
 </div>
 <main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section></div>
@@ -69,7 +69,9 @@
 <div class="row"><input id="winnerQuery" type="search" placeholder="Имя или вопрос" aria-label="Поиск по победителям"><span class="selectWrap"><select id="winnerScope" aria-label="Режим розыгрыша"><option value="current">Текущая сессия</option><option value="last">Последний эфир</option><option value="live">Все эфиры</option><option value="test">Все репетиции</option><option value="all">Все режимы</option></select><!--CHEVRON--></span></div>
 <div id="winnerRows"></div></section>
 </div>
+<div id="history" hidden><h1>История трансляций</h1><div id="historyRows"></div></div>
 </main></div>
+<dialog id="historyDialog" aria-labelledby="historyTitle"><div class="row historyDialogHeading"><h2 id="historyTitle"></h2><button type="button" id="historyClose" aria-label="Закрыть">✕</button></div><div id="historyDetail"></div></dialog>
 <dialog id="quizTools" aria-labelledby="editorHeading" hidden>
  <div class="row quizDialogTitle"><h2 id="editorHeading">Новый квиз</h2><button type="button" id="closeQuiz" aria-label="Закрыть окно"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <p><small id="quizHint"></small></p>
@@ -169,7 +171,7 @@ function verifyAction(text,button){
 }
 document.addEventListener('click',async e=>{
  const a=e.target.closest('[data-action]')
- if(!a)return
+ if(!a){const h=e.target.closest('[data-history-action]');if(h)await historyAction(h);return}
  const action=a.dataset.action,args=JSON.parse(a.dataset.args)
  if(draftAction(action,args)||workspaceAction(action,args))return
  const who=a.closest('article')?.querySelector('strong,b')?.firstChild?.textContent
@@ -198,6 +200,7 @@ document.addEventListener('submit',async e=>{
  }
  e.preventDefault()
 /*STUDIO_BEGIN*/
+ if(e.target.id==='recordingForm'){await historySubmit(e);return}
  const f=e.target,d=new FormData(f),b={action:f.id,version:state.version,...Object.fromEntries(d)}
  if(f===composer){
   el('quizError').textContent=''
@@ -321,6 +324,7 @@ if(typeof localStudio!=='function'){
  if(reason)el('error').textContent=({tenant:'Требуется корпоративный аккаунт Lark.',cancelled:'Вход отменён.',profile:'Проверьте доступ приложения к профилю.'})[reason]||'Не удалось войти. Повторите вход через Lark.'
 }
 update()
+if(typeof localStudio==='function')setInterval(()=>{if(!document.hidden)refreshRoom()},15000)
 if(typeof localStudio!=='function'){
  setInterval(()=>{if(!onlineStream)refreshRoom()},1500)
  setInterval(()=>{if(onlineStream)refreshRoom()},15000)

@@ -309,7 +309,7 @@ function createStudio(owner,themes=require('./themes.json')){
   const currentTheme=s=>validTheme(s.theme)?s.theme:'standard'
   function check(ok,message='Нет прав'){if(!ok)throw Error(message)}
   check(typeof owner==='string' && owner.trim())
-  const initial=()=>({theme:"standard",live:false,source:'',admins:[],users:[],drafts:[],rounds:[],version:0})
+  const initial=()=>({theme:"standard",live:false,source:'',admins:[],users:[],drafts:[],rounds:[],archive:[],version:0})
   const admins=s=>s.admins??s.editors??[] // Migrate previously persisted editor grants.
   const role=(s,id)=>id===owner||admins(s).includes(id)?'admin':id?'member':'guest'
   const manager=(s,id)=>role(s,id)==='admin'
@@ -364,9 +364,32 @@ function createStudio(owner,themes=require('./themes.json')){
       theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',
       ...(admin&&includeStudio?{
         ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
-        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[]}:{}),
+        session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[],archive:s.archive??[]}:{}),
       quiz:active&&q.open&&id?{id:q.id,endsAt:q.endsAt,title:q.title,type:q.type,options:q.options,answer:mine?.value}:null,
       winner:null}
+  }
+  // Presence is sampled, so viewing time is an estimate bounded by the heartbeat timeout.
+  function recordPresence(s,visitor,now){
+    const a=s.activeBroadcast
+    if(!s.live||!a)return
+    let v=a.viewers.find(v=>v.id===visitor.id)
+    if(v){
+      const gap=now-v.lastSeen
+      if(gap>0&&gap<45000)v.watchMs+=gap
+      v.lastSeen=Math.max(v.lastSeen,now);v.name=visitor.name
+    }else a.viewers.push({id:visitor.id,name:visitor.name,firstSeen:now,lastSeen:now,watchMs:0})
+    const online=s.users.filter(u=>now-u.seen<45000).length
+    a.peak=Math.max(a.peak,online)
+    const minute=Math.floor((now-a.startedAt)/60000)
+    let sample=a.activity.at(-1)
+    if(!sample||sample.minute!==minute)a.activity.push(sample={minute,online:0,messages:0,reactions:0,answers:0})
+    sample.online=Math.max(sample.online,online)
+    return sample
+  }
+  function recordingUrl(raw){
+    const url=new URL(clean(raw,2000))
+    check(url.protocol==='https:'&&!url.username&&!url.password&&/\.mp4$/i.test(url.pathname),'Нужна прямая HTTPS-ссылка на MP4')
+    return url.href
   }
   function apply(state,user,b,now=Date.now()){
     const id=user?.id
@@ -380,6 +403,7 @@ function createStudio(owner,themes=require('./themes.json')){
     const visitor={id,name,avatar,seen:now}
     if(known)Object.assign(known,visitor)
     else s.users.push(visitor)
+    const sample=recordPresence(s,visitor,now)
     if(b.action==='presence')return s
     if(['chat','react','emoji'].includes(b.action)){
       const room=!s.live&&manager(s,id)&&b.room==='lobby'&&b.action!=='emoji'?'lobby':roomKey(s,id)
@@ -390,10 +414,15 @@ function createStudio(owner,themes=require('./themes.json')){
         check(!q?.open||q.live!==s.live||room==='lobby'||q.answers.some(a=>a.id===id),'Сначала отправьте ответ на квиз')
         s.serial=(s.serial||0)+1
         messages.push({id:s.serial,name,avatar,text:clean(b.text,500),time:now,votes:Array.from({length:10},()=>[])})
+        if(sample&&room==='broadcast'){
+          const m=messages.at(-1)
+          s.activeBroadcast.chat.push({id:m.id,name,text:m.text,time:m.time})
+          sample.messages++
+        }
         if(messages.length>100)messages.shift()
       }else{
         check(Number.isInteger(b.emoji)&&b.emoji>=0&&b.emoji<10,'Неизвестная реакция')
-        const flight=()=>{s.serial=(s.serial||0)+1;s.flights=[...(s.flights??[]).filter(f=>now-f.time<5000).slice(-249),{id:s.serial,emoji:b.emoji,time:now,room}]}
+        const flight=()=>{if(sample&&room==='broadcast')sample.reactions++;s.serial=(s.serial||0)+1;s.flights=[...(s.flights??[]).filter(f=>now-f.time<5000).slice(-249),{id:s.serial,emoji:b.emoji,time:now,room}]}
         if(b.action==='react'){
           const msg=messages.find(m=>m.id===b.message)
           check(msg,'Сообщение недоступно')
@@ -413,7 +442,7 @@ function createStudio(owner,themes=require('./themes.json')){
       if(old?.value===value)return s
       const answer={id,name,avatar,value,time:now,eligible:q.type==='choice'?q.correct.includes(value):null}
       if(old)Object.assign(old,answer)
-      else q.answers.push(answer)
+      else {q.answers.push(answer);if(sample)sample.answers++}
       return s
     }
     check(manager(s,id))
@@ -447,9 +476,28 @@ function createStudio(owner,themes=require('./themes.json')){
       check(typeof b.live==='boolean'&&s.live!==b.live)
       if(b.live)check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')
       for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
-      if(b.live)s.session=s.version
+      if(b.live){
+        s.session=s.version
+        s.activeBroadcast={id:s.session,title:s.title||'WFMT Live',startedAt:now,peak:0,viewers:[],activity:[],chat:[],recording:''}
+        try{s.activeBroadcast.recording=recordingUrl(s.source)}catch{}
+        s.broadcast=[]
+      }else if(s.activeBroadcast){
+        const a=s.activeBroadcast
+        a.endedAt=now
+        a.rounds=s.rounds.filter(r=>r.live&&r.session===s.session).map(r=>({id:r.id,title:r.title,answers:r.answers,history:r.history}))
+        ;(s.archive??=[]).unshift(a)
+        delete s.activeBroadcast
+      }
       s.ended=!b.live
       s.live=b.live
+      if(b.live){
+        for(const u of s.users.filter(u=>now-u.seen<45000))recordPresence(s,u,now)
+      }
+    }else if(['deleteBroadcast','setRecording'].includes(b.action)){
+      const i=(s.archive??[]).findIndex(a=>a.id===b.broadcastId)
+      check(i>=0,'Трансляция не найдена')
+      if(b.action==='deleteBroadcast')s.archive.splice(i,1)
+      else s.archive[i].recording=b.url===''?'':recordingUrl(b.url)
     }else if(b.action==='prepare'){
       check(!s.live&&s.ended,'Эфир уже подготовлен')
       s.ended=false
@@ -529,6 +577,7 @@ const cast=[{id:'owner',name:'Алексей Волков',fullName:'Волко�
 function seed(){
  let s=game.initial()
  s.source='https://demo.invalid/'
+ s.title='Новогодний дайджест'
  for(const u of cast.filter(Boolean))s=game.apply(s,u,{action:'presence'})
  s=game.apply(s,cast[0],{action:'role',version:0,target:'a',role:'admin'})
  return s
@@ -541,8 +590,9 @@ let memory=seed()
 function localStudio(body){
  try{memory=JSON.parse(localStorage.getItem(keyName))||memory}catch{}
  if(body&&!['answer','chat','react','emoji'].includes(body.action))throw Error('Нет прав')
+ const persist=memory.live&&Date.now()-(memory.users.find(x=>x.id===viewer.id)?.seen||0)>=15000
  memory=game.apply(memory,viewer,body||{action:'presence'})
- if(body)try{localStorage.setItem(keyName,JSON.stringify(memory))}catch{}
+ if(body||persist)try{localStorage.setItem(keyName,JSON.stringify(memory))}catch{}
  return {...game.view(memory,actor,Date.now(),false),fullName:'Волков Илья'}
 }
 addEventListener('storage',e=>{if(e.key===keyName){if(e.newValue===null)memory=seed();refreshRoom()}})
@@ -613,7 +663,7 @@ const frame=el('roomFrame')
 
 function syncRoom(ack,error){
  if(!ready||!state)return
- const {users,rounds,drafts,version,session,lobby,...data}=state
+ const {users,rounds,drafts,version,session,lobby,archive,...data}=state
  data.now=Date.now()+clockOffset
  data.dark=skin.dataset.theme==='dark'
  data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])
@@ -796,6 +846,7 @@ if(typeof localStudio!=='function'){
  if(reason)el('error').textContent=({tenant:'Требуется корпоративный аккаунт Lark.',cancelled:'Вход отменён.',profile:'Проверьте доступ приложения к профилю.'})[reason]||'Не удалось войти. Повторите вход через Lark.'
 }
 update()
+if(typeof localStudio==='function')setInterval(()=>{if(!document.hidden)refreshRoom()},15000)
 if(typeof localStudio!=='function'){
  setInterval(()=>{if(!onlineStream)refreshRoom()},1500)
  setInterval(()=>{if(onlineStream)refreshRoom()},15000)
