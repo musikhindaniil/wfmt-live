@@ -32,3 +32,8 @@
 #desk #player .streamActions button:disabled,#desk #lobbyActions button:disabled{cursor:not-allowed;opacity:.55}
 #desk .broadcastLiveTitle{margin:0;overflow-wrap:anywhere}
 @media(max-width:1150px){#desk main>#broadcast{display:grid;grid-template-columns:1fr}#desk #lobbyPanel,#desk #player{grid-area:auto}}
+/* Former standalone panels must not retain their old outer grid placement. */
+#desk #lobbyPanel{grid-template-columns:minmax(0,1fr)}
+#desk #lobbyPanel > :is(#lobbyTitle,#coverPanel,#appearance,#lobbyActions){grid-area:auto;min-width:0}
+#desk #lobbyPanel #title{margin-bottom:0}
+#desk #lobbyPanel #lobbyActions button{width:100%}
