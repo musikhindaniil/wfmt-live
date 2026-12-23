@@ -12,6 +12,11 @@ body.watching{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 #panel article .avatar{display:inline-grid;vertical-align:middle;width:26px;height:26px;font-size:13px;margin-right:4px}
 .avatar{object-fit:cover}
 #siteNav{color:var(--ink,#18191d)}
+/* Standard header blends into the page in both brightness modes. */
+:root[data-skin=standard] #siteNav{background:transparent;border-bottom-color:transparent;box-shadow:none}
+:root[data-skin=standard][data-theme=light] body.watching{background:#fff}
+:root[data-skin=standard][data-theme=dark] body.watching{background:#151619}
+:root[data-skin=standard] #roomFrame{background:transparent}
 #clock{background:var(--soft,#f1f2f5);color:var(--ink,#191c22);border-radius:6px;padding:2px 7px}
 #composer input[type=number]{max-width:110px}
 #quizTools article p{overflow-wrap:anywhere}
