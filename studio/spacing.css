@@ -1,0 +1,68 @@
+/* Shared form/layout rhythm. Ant Design vertical form: 8px label gap, 24px field gap.
+   Compact groups use 16px and related controls 8px. Geometry is independent of theme. */
+:root{
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
+ --field-height:40px;--panel-padding:24px;
+}
+#desk main{gap:var(--space-4);margin-block:var(--space-4)}
+#desk main>#broadcast{gap:var(--space-4)}
+#desk main section{padding:var(--panel-padding);margin-bottom:var(--space-4)}
+#desk main section>h2{margin-block:0 var(--space-4)}
+#desk #studioChat{padding:var(--space-4)}
+#desk :is(#audienceTools,#peoplePager,.quizCardActions,.streamActions,.coverActions,#answerFilters){gap:var(--space-2)}
+#desk :is(#source,#historyDialog form),#historyDialog #recordingForm{
+ display:grid;gap:var(--space-6);margin-block:var(--space-4)
+}
+#desk #source label,#historyDialog #recordingForm label,#quizTools #quizFields>label{
+ display:flex;flex-direction:column;align-items:stretch;gap:var(--space-2);margin:0;
+ color:var(--ink);font-weight:500
+}
+#desk #source label :is(input,select),#historyDialog #recordingForm input,#quizTools #quizFields>label input{margin:0}
+#desk #source small{margin:0}
+#desk .streamActions{margin-top:var(--space-4)}
+#desk .afterShow{margin-top:var(--space-4);gap:var(--space-2)}
+#quizTools{padding:var(--panel-padding)}
+#quizTools>p{margin:var(--space-2) 0 var(--space-4)}
+#quizTools #quizFields{padding:var(--space-1) var(--space-2) var(--space-1) var(--space-1)}
+#quizTools #quizFields>label,#quizTools .quizSettings{margin-bottom:var(--space-6)}
+#quizTools .quizSettings{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+#quizTools .quizSettings label{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:var(--space-2);margin:0;
+ color:var(--ink);font-weight:500
+}
+#quizTools .quizSettings label :is(input,select),#quizTools .quizSettings .selectWrap{margin:0}
+#quizTools .quizSettings #duration{width:100%;min-width:0;max-width:none}
+#quizTools #referenceLabel:not([hidden]){display:flex}
+#quizTools #gradingHint{margin:0 0 var(--space-2)}
+#quizTools #opts{display:grid;gap:var(--space-2)}
+#quizTools #opts .optionRow{margin:0;gap:var(--space-2);grid-template-columns:24px minmax(0,1fr) 40px}
+#quizTools #opts .removeChoice{width:40px;height:40px}
+#quizTools #adjust{margin-top:var(--space-4)}
+#quizTools #adjust button{margin:0}
+#quizTools #composer > .row:last-child{margin-top:var(--space-4);padding-top:var(--space-4);gap:var(--space-2)}
+#quizTools #composer > .row:last-child button{margin:0}
+#quizTools #correctError,#quizTools #quizError:not(:empty){margin-top:var(--space-2)}
+#quizTools :is(input:not([type=checkbox]),select,textarea),#desk #source :is(input,select),#historyDialog #recordingForm input{
+ min-height:var(--field-height);padding:var(--space-2) var(--space-3)
+}
+#quizTools .quizSettings select{padding-right:32px}
+#quizTools :is(#saveQuiz,#startNow,#cancelQuiz,#adjust button),#desk .streamActions button,#historyDialog #recordingForm button,.coverUpload{
+ min-height:var(--field-height);padding:var(--space-2) var(--space-3)
+}
+#historyDialog{padding:var(--panel-padding)}
+#historyDialog #recordingForm{gap:var(--space-4)}
+#historyDialog #recordingForm button{justify-self:start;margin:0}
+#historyDialog .historyDetailActions{gap:var(--space-2);margin-top:var(--space-4)}
+#history .historyCardBody{padding:var(--space-3) var(--space-4);gap:var(--space-2)}
+#historyRows{gap:var(--space-6)}
+.coverHint{margin:var(--space-3) 0}
+@media(max-width:620px){
+ :root{--panel-padding:16px;--field-height:44px}
+ #quizTools #opts .optionRow{grid-template-columns:24px minmax(0,1fr) 44px}
+ #quizTools #opts .removeChoice{width:44px;height:44px}
+ #quizTools .quizSettings{gap:var(--space-3)}
+ #desk main{gap:var(--space-4)}
+ #desk main section{padding:var(--panel-padding)}
+ #historyRows{gap:var(--space-4)}
+}
+@media(max-width:360px){#quizTools .quizSettings{grid-template-columns:1fr;gap:var(--space-4)}}

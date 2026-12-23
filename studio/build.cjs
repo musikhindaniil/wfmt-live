@@ -81,7 +81,7 @@ function compile(local,studio){
  return sections(read('page.html'))
  .replace('/*ENDPOINT*/',studio?'/api/studio':'/api/room')
  .replace('<!--VIEWER_LINK-->',studio?'':'<a id="studioLink" href="/studio" hidden>Студия</a>')
- .replace('/*STYLES*/',()=>css+read('appearance.css')+read('host.css')+(studio?read('studio-chat.css')+read('workspace.css')+read('history.css')+read('cover.css'):'')+icons)
+ .replace('/*STYLES*/',()=>css+read('appearance.css')+read('host.css')+(studio?read('studio-chat.css')+read('workspace.css')+read('history.css')+read('cover.css'):'')+icons+(studio?read('spacing.css'):''))
  .replace('/*CATALOG*/',()=>('const themes='+JSON.stringify(themes)+';const viewerHTML='+JSON.stringify(viewer).replaceAll('<','\\u003c')+';'))
  .replace('/*LOCAL*/',()=>local?read('core.js')+'\n'+read('demo-seed.js')+'\n'+read(studio?'sandbox.js':'viewer-demo.js'):'')
  .replace('/*HOST*/',()=>(studio?media+'\n':'')+sections(read('host.js')))
