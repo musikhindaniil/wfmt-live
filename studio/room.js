@@ -31,6 +31,7 @@ function attachRoom(){
    return
   }
   previewPlayer()
+  if(room.cover&&!room.live&&!room.ended&&(!room.source||room.source==='https://demo.invalid/')){$('#screen').textContent='';return}
   if(room.live&&(!room.source||room.source==='https://demo.invalid/'))$('#screen').textContent='Тестовый эфир · без видеопотока'
   else if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
   else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'
@@ -102,10 +103,16 @@ function attachRoom(){
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
   count.hidden=!s.live;count.innerHTML=icon('eye')+total.toLocaleString('ru-RU');count.setAttribute('aria-label','Сейчас смотрят · '+total)
-  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
+  const cover=!s.live&&!s.ended&&(!s.source||s.source==='https://demo.invalid/')?s.cover||'':''
+  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching,cover])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
+   const playerNode=$('.player')
+   if(cover||playerNode.dataset?.cover==='true'){
+    playerNode.dataset.cover=String(!!cover)
+    playerNode.style.backgroundImage=cover?'url("'+cover+'")':''
+   }
    $('.badge').setAttribute('data-live',String(s.live));$('.badge').textContent=s.live?'LIVE':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){

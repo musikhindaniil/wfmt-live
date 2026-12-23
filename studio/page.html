@@ -32,7 +32,7 @@
  <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button><button id="historyTab">История трансляций</button>
  <div id="liveRound" class="row"></div>
 </div>
-<main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section></div>
+<main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section><section id="coverPanel" hidden></section></div>
 <section id="audience" hidden>
  <div class="row"><h2>Зрители</h2><small id="audienceTotal"></small></div>
  <div class="row" id="audienceTools">
@@ -84,7 +84,7 @@
   </select><!--CHEVRON--></span></label>
   <label>Время на ответ, сек. <input name="duration" id="duration" type="number" min="5" max="3600" step="1" value="60" required></label></div>
   <label id="referenceLabel" hidden>Верный ответ <input name="correctAnswer" id="referenceAnswer" maxlength="250" placeholder="Необязательно"></label>
-  <p id="gradingHint"></p><div id="opts"></div>
+  <p id="gradingHint"></p><div id="opts" aria-describedby="gradingHint correctError"></div><p id="correctError" role="alert" hidden></p>
   <div id="adjust">
    <button type="button" onclick="buildChoices(Math.min(10,el('opts').children.length+1))" aria-label="Добавить вариант"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Вариант</button>
   </div>
@@ -207,15 +207,19 @@ document.addEventListener('submit',async e=>{
   const immediate=e.submitter===el('startNow')&&!editing&&!copying&&!state.rounds.at(-1)?.open
   b.action=immediate&&state.live?'start':'saveDraft'
   if(immediate&&!state.live)b.rehearse=true
-  if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить'))return
   if(editing){b.draftId=editing.id;b.revision=editing.revision}
   b.options=d.getAll('opt')
   b.correct=d.getAll('correct').map(Number)
   if(b.type==='choice'&&!b.correct.length){
-   el('gradingHint').textContent='Отметьте хотя бы один верный ответ перед сохранением.'
+   const error=el('correctError')
+   error.textContent='Выберите правильный ответ'
+   error.hidden=false
+   el('opts').setAttribute('aria-invalid','true')
    el('opts').querySelector('[name=correct]')?.focus()
    return
   }
+  clearCorrectError()
+  if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить'))return
  }
  runAction(e.submitter,b)
 /*STUDIO_END*/
@@ -232,6 +236,11 @@ async function runAction(button,command){
   button.removeAttribute('aria-busy')
   button.disabled=false
  }
+}
+function clearCorrectError(){
+ const error=el('correctError')
+ error.hidden=true;error.textContent=''
+ el('opts').removeAttribute('aria-invalid')
 }
 function choiceLabels(){
  const rows=Array.from(el('opts').children)
@@ -253,6 +262,7 @@ function buildChoices(n=2){
  const o=el('opts')
  if(!o)return
  const active=el('type').value==='choice'
+ if(!active)clearCorrectError()
  o.hidden=!active
  n=Math.max(2,Math.min(10,n))
  while(o.children.length>n)o.lastElementChild.remove()
@@ -302,6 +312,7 @@ function render(s){
    syncMode()
   }
  }
+ renderCover(s)
  navigate(screen)
  renderPeople(s)
  renderWorkspace(s)

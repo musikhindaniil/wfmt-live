@@ -56,6 +56,17 @@ async function test(){
  assert.equal(canceled,true)
  assert.equal(el('quizTools').open,false)
  assert.equal(el('library').hidden,false)
+ // Missing correct choice is rejected in the dialog, before any save or launch.
+ el('newQuiz').onclick()
+ el('question').value='Без правильного ответа'
+ el('type').value='choice'
+ const before=saved.get('wfmt-sandbox-1')
+ await events.submit({target:el('composer'),submitter:el('saveQuiz'),preventDefault(){}})
+ assert.equal(el('correctError').textContent,'Выберите правильный ответ')
+ assert.equal(el('correctError').hidden,false)
+ assert.equal(el('quizTools').open,true)
+ assert.equal(saved.get('wfmt-sandbox-1'),before)
+ el('closeQuiz').onclick()
  await compose('Вопрос 1','startNow')
  assert.equal(el('workspaceQuiz').hidden,false)
  el('backQuizzes').onclick()

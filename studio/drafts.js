@@ -1,11 +1,13 @@
 // The composer stays mounted while polling updates answers and round controls.
 const composer=el('composer'), quizDialog=el('quizTools'), draftList=el('draftList')
+composer.onchange=e=>{if(e.target.name==='correct'&&e.target.checked)clearCorrectError()}
 const quizTypes={choice:'Выбор варианта',number:'Число',text:'Текст'}
 let editing=null,copying=false
 function closeComposer(){
  if(quizDialog.open)quizDialog.close()
  quizDialog.hidden=true
  el('quizError').textContent=''
+ clearCorrectError()
  composer.hidden=true
  composer.reset()
  el('opts').replaceChildren()

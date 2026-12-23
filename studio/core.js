@@ -16,9 +16,9 @@ function createStudio(owner,themes=require('./themes.json')){
       check(Array.isArray(b.options)&&b.options.length>=2&&b.options.length<=10,'Нужно 2–10 вариантов')
       options=b.options.map(v=>clean(v))
       check(new Set(options.map(v=>v.toLowerCase())).size===options.length,'Варианты должны отличаться')
-      check(Array.isArray(b.correct),'Отметьте верный ответ')
+      check(Array.isArray(b.correct),'Выберите правильный ответ')
       correct=options.filter((v,i)=>b.correct.includes(i))
-      check(correct.length,'Отметьте верный ответ')
+      check(correct.length,'Выберите правильный ответ')
     }else if(typeof b.correctAnswer==='string'&&b.correctAnswer.trim()){
       correct=[clean(b.correctAnswer)]
     }
@@ -55,7 +55,7 @@ function createStudio(owner,themes=require('./themes.json')){
     const mine=active&&q.answers.find(a=>a.id===id)
     return {now,room,chat,chatPaused:!!s.pauses?.[room],title:s.title||'WFMT Live',online:online.length,profile:s.users.find(u=>u.id===id)?.name,
       flights:(s.flights??[]).filter(f=>f.room===room&&now-f.time<5000),
-      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',
+      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',cover:admin&&includeStudio||!s.live&&!s.ended?s.cover||'':'',
       ...(admin&&includeStudio?{
         ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
         session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[],archive:s.archive??[]}:{}),
@@ -166,13 +166,17 @@ function createStudio(owner,themes=require('./themes.json')){
         check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
         s.source=url.href
       }
+    }else if(b.action==='cover'){
+      check(!s.live,'Завершите эфир перед изменением превью')
+      check(typeof b.image==='string'&&b.image.length<=120000&&(b.image===''||/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(b.image)),'Загрузите изображение JPEG размером до 90 КБ')
+      s.cover=b.image
     }else if(b.action==='mode'){
       check(typeof b.live==='boolean'&&s.live!==b.live)
       if(b.live)check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')
       for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
       if(b.live){
         s.session=s.version
-        s.activeBroadcast={id:s.session,title:s.title||'WFMT Live',startedAt:now,peak:0,viewers:[],activity:[],chat:[],recording:''}
+        s.activeBroadcast={id:s.session,title:s.title||'WFMT Live',cover:s.cover||'',startedAt:now,peak:0,viewers:[],activity:[],chat:[],recording:''}
         try{s.activeBroadcast.recording=recordingUrl(s.source)}catch{}
         s.broadcast=[]
       }else if(s.activeBroadcast){

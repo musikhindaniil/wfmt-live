@@ -10,7 +10,7 @@ function listener(app){
    let length=0
    for await(const piece of req){
     length+=piece.length
-    if(length>32768){res.writeHead(413).end();return}
+    if(length>(req.url==='/api/studio'?131072:32768)){res.writeHead(413,{'Content-Type':'application/json'}).end(JSON.stringify({error:'Файл слишком большой'}));return}
     chunks.push(piece)
    }
    const body=['GET','HEAD'].includes(req.method)?undefined:Buffer.concat(chunks)

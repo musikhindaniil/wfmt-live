@@ -50,6 +50,7 @@ function signInOnly(enabled){
   el('winnerQuery').value=''
   resetAudience()
   if(el('historyRows')){el('historyRows').replaceChildren();closeHistory()}
+  renderCover(null)
   closeComposer();el('look').close();el('verify').close()
   /*STUDIO_END*/
   el('userPhoto').removeAttribute('src')

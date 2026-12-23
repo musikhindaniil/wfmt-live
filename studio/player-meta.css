@@ -29,3 +29,6 @@ html:not([data-chat-only]) main:not(.theater){margin-top:12px;margin-bottom:18px
  .player .streamStatus .count{font-size:12px}
  .player .bar #reactionTrigger{width:34px;height:34px}
 }
+/* The custom waiting-room cover is separate from the video and never masks an active stream. */
+:root .player[data-cover=true]{background-size:cover;background-position:center;background-repeat:no-repeat}
+:root .player[data-cover=true] #screen{background:transparent}

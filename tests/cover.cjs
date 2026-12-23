@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict')
+const createStudio=require('../studio/core.js')
+const {createTitleCover,prepareCover}=require('../studio/cover.js')
+const g=createStudio('a'),admin={id:'a',name:'A'},viewer={id:'b',name:'B'}
+let s=g.initial()
+const cover='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2Q=='
+const next=(action,extra={})=>s=g.apply(s,admin,{action,version:s.version,...extra})
+assert.throws(()=>g.apply(s,viewer,{action:'cover',image:cover,version:s.version}),/Нет прав/)
+assert.throws(()=>next('cover',{image:'data:image/svg+xml;base64,PHN2Zz4='}))
+assert.throws(()=>next('cover',{image:'data:image/jpeg;base64,/9j/'+ 'A'.repeat(120001)}))
+next('cover',{image:cover})
+assert.equal(g.view(s,viewer.id).cover,cover)
+assert.equal(g.view(s,admin.id).cover,cover)
+next('mode',{live:true,test:true})
+assert.equal(g.view(s,viewer.id).cover,'')
+assert.throws(()=>next('cover',{image:''}))
+next('mode',{live:false})
+assert.equal(g.view(s,viewer.id).cover,'')
+assert.equal(s.archive[0].cover,cover)
+next('cover',{image:''})
+assert.equal(s.archive[0].cover,cover)
+next('prepare')
+assert.equal(g.view(s,viewer.id).cover,'')
+assert.throws(()=>next('saveDraft',{title:'Вопрос',type:'choice',options:['А','Б'],correct:[],duration:60}),/Выберите правильный ответ/)
+next('saveDraft',{title:'Вопрос',type:'choice',options:['А','Б'],correct:[1],duration:60})
+assert.deepEqual(s.drafts[0].correct,['Б'])
+const ctx={createLinearGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){},measureText:x=>({width:x.length*20}),drawImage(){}}
+global.document={createElement:()=>({getContext:()=>ctx,toDataURL:()=>cover})}
+assert.equal(createTitleCover('Название'),cover)
+;(async()=>{
+ await assert.rejects(()=>prepareCover({type:'image/svg+xml',size:100}),/JPG/)
+ console.log('PASS cover generation, permissions, validation, archive, visibility and required quiz answer')
+})().catch(e=>{console.error(e);process.exitCode=1})

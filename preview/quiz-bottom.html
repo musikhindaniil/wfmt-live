@@ -398,6 +398,9 @@ html:not([data-chat-only]) main:not(.theater){margin-top:12px;margin-bottom:18px
  .player .streamStatus .count{font-size:12px}
  .player .bar #reactionTrigger{width:34px;height:34px}
 }
+/* The custom waiting-room cover is separate from the video and never masks an active stream. */
+:root .player[data-cover=true]{background-size:cover;background-position:center;background-repeat:no-repeat}
+:root .player[data-cover=true] #screen{background:transparent}
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
 :root svg:not(.brand svg,.logo svg){
@@ -988,6 +991,7 @@ function attachRoom(){
    return
   }
   previewPlayer()
+  if(room.cover&&!room.live&&!room.ended&&(!room.source||room.source==='https://demo.invalid/')){$('#screen').textContent='';return}
   if(room.live&&(!room.source||room.source==='https://demo.invalid/'))$('#screen').textContent='Тестовый эфир · без видеопотока'
   else if(!room.source)$('#screen').textContent=room.ended?'Эфир завершён. Спасибо за участие!':'Ожидаем начала эфира. Видео появится здесь автоматически.'
   else if(playing&&document.documentElement.dataset.skin!=='digest')$('#screen').textContent='WFMT Live · Тестовый экран'
@@ -1059,10 +1063,16 @@ function attachRoom(){
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
   count.hidden=!s.live;count.innerHTML=icon('eye')+total.toLocaleString('ru-RU');count.setAttribute('aria-label','Сейчас смотрят · '+total)
-  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
+  const cover=!s.live&&!s.ended&&(!s.source||s.source==='https://demo.invalid/')?s.cover||'':''
+  const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching,cover])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
+   const playerNode=$('.player')
+   if(cover||playerNode.dataset?.cover==='true'){
+    playerNode.dataset.cover=String(!!cover)
+    playerNode.style.backgroundImage=cover?'url("'+cover+'")':''
+   }
    $('.badge').setAttribute('data-live',String(s.live));$('.badge').textContent=s.live?'LIVE':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){
