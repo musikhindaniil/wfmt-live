@@ -14,6 +14,12 @@ function setSkin(s){
  for(const button of box.querySelectorAll('button'))button.onclick=()=>openLook(button.dataset.style)
 }
 let candidate,openingVersion
+function sizeThemePreview(){
+ const frame=el('sampleFrame')
+ if(!frame||!frame.clientWidth||!frame.clientHeight)return
+ const scale=Math.min(frame.clientWidth/1440,frame.clientHeight/810)
+ frame.style.setProperty('--preview-scale',String(scale))
+}
 function openLook(id){
  if(!state.users)return
  candidate=id;openingVersion=state.version
@@ -23,9 +29,11 @@ function openLook(id){
  el('useStyle').textContent=id===state.theme?'Уже применяется':typeof localStudio==='function'?'Применить в демо':'Применить для всех'
  el('previewStyle').value=id
  if(!el('look').open)el('look').showModal()
+ sizeThemePreview()
  el('sample').srcdoc=viewerHTML.replace('/*START_TEST*/',el('withQuiz').checked?"scenario('0')":"").replace('data-skin="standard"','data-skin="'+id+'"')
 }
 function enablePreview(){
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeThemePreview).observe(el('sampleFrame'))
  el('previewStyle').innerHTML=themes.map(t=>'<option value="'+t.id+'">'+esc(t.name)+'</option>').join('')
  el('withQuiz').onchange=()=>openLook(candidate)
  el('previewStyle').onchange=e=>openLook(e.target.value)
