@@ -652,6 +652,13 @@ body.watching.immersive #roomFrame{position:fixed;inset:0;width:100%;height:100d
 #desk #lobbyPanel > :is(#lobbyTitle,#coverPanel,#appearance,#lobbyActions){grid-area:auto;min-width:0}
 #desk #lobbyPanel #title{margin-bottom:0}
 #desk #lobbyPanel #lobbyActions button{width:100%}
+/* Keep the main actions visible without a long scroll on laptop displays. */
+#desk #lobbyPanel #title{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#desk #lobbyPanel #title .row{margin:0}
+#desk #lobbyPanel #title button{margin:0}
+#desk #lobbyPanel #appearance .choices span{height:48px}
+#desk #player #source{gap:var(--space-2);margin:0 0 var(--space-4)}
+@media(max-width:500px){#desk #lobbyPanel #title{grid-template-columns:1fr}}
 
 </style><body class="studio">
 <div id="siteNav" hidden>
@@ -1810,7 +1817,7 @@ function renderLobby(s){
   lobbyTitleKey=key
   el('lobbyTitle').innerHTML='<div class="broadcastHeading"><h2>Зал ожидания</h2><span id="lobbyStatus" class="broadcastStatus"></span></div>'+
    (s.live?'<p class="broadcastLiveTitle">'+esc(s.title)+'</p>':
-   '<form id="title"><label>Название трансляции<input name="title" maxlength="32" required value="'+esc(s.title)+'"></label><div class="row"><button type="submit">Сохранить название</button></div></form>')
+   '<form id="title"><label>Название трансляции<input name="title" maxlength="32" required value="'+esc(s.title)+'"></label><div class="row"><button type="submit">Сохранить</button></div></form>')
  }
  const status=el('lobbyStatus')
  status.textContent=s.live?'В эфире':s.lobbyOpen?'Открыт':'Закрыт'

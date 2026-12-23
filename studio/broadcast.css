@@ -37,3 +37,10 @@
 #desk #lobbyPanel > :is(#lobbyTitle,#coverPanel,#appearance,#lobbyActions){grid-area:auto;min-width:0}
 #desk #lobbyPanel #title{margin-bottom:0}
 #desk #lobbyPanel #lobbyActions button{width:100%}
+/* Keep the main actions visible without a long scroll on laptop displays. */
+#desk #lobbyPanel #title{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#desk #lobbyPanel #title .row{margin:0}
+#desk #lobbyPanel #title button{margin:0}
+#desk #lobbyPanel #appearance .choices span{height:48px}
+#desk #player #source{gap:var(--space-2);margin:0 0 var(--space-4)}
+@media(max-width:500px){#desk #lobbyPanel #title{grid-template-columns:1fr}}

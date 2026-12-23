@@ -9,7 +9,7 @@ function renderLobby(s){
   lobbyTitleKey=key
   el('lobbyTitle').innerHTML='<div class="broadcastHeading"><h2>Зал ожидания</h2><span id="lobbyStatus" class="broadcastStatus"></span></div>'+
    (s.live?'<p class="broadcastLiveTitle">'+esc(s.title)+'</p>':
-   '<form id="title"><label>Название трансляции<input name="title" maxlength="32" required value="'+esc(s.title)+'"></label><div class="row"><button type="submit">Сохранить название</button></div></form>')
+   '<form id="title"><label>Название трансляции<input name="title" maxlength="32" required value="'+esc(s.title)+'"></label><div class="row"><button type="submit">Сохранить</button></div></form>')
  }
  const status=el('lobbyStatus')
  status.textContent=s.live?'В эфире':s.lobbyOpen?'Открыт':'Закрыт'
