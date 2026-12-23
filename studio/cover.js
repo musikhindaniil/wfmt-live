@@ -46,7 +46,7 @@ function renderCover(s){
  const key=JSON.stringify([s.cover||'',s.title])
  if(key===coverKey)return
  coverKey=key
- node.innerHTML='<h2>Превью трансляции</h2><div class="coverPreview">'+(s.cover?'<img src="'+esc(s.cover)+'" alt="Обложка трансляции">':'<span>'+esc(s.title)+'</span>')+'</div><p class="coverHint">Создайте обложку из названия или загрузите своё изображение. Формат 16:9.</p><div class="row coverActions"><button type="button" id="generateCover">Создать из названия</button><label class="coverUpload"><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Загрузить обложку"><span>'+ (s.cover?'Заменить обложку':'Загрузить обложку')+'</span></label>'+(s.cover?'<button type="button" id="removeCover">Удалить</button>':'')+'</div><div id="coverFeedback" role="alert"></div>'
+ node.innerHTML='<div class="row coverHeading"><h3>Обложка экрана ожидания</h3><small>16:9</small></div><div class="coverPreview">'+(s.cover?'<img src="'+esc(s.cover)+'" alt="Обложка трансляции">':'<span>'+esc(s.title)+'</span>')+'</div><div class="row coverActions"><button type="button" id="generateCover">Создать из названия</button><label class="coverUpload"><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Загрузить обложку"><span>'+ (s.cover?'Заменить обложку':'Загрузить обложку')+'</span></label>'+(s.cover?'<button type="button" id="removeCover">Удалить</button>':'')+'</div><div id="coverFeedback" role="alert"></div>'
  const input=el('coverFile')
  input.onchange=async()=>{
   const file=input.files?.[0]
@@ -65,7 +65,7 @@ function renderCover(s){
  if(generate)generate.onclick=async()=>{
   const feedback=el('coverFeedback')
   try{
-   const image=createTitleCover(state.title)
+   const image=createTitleCover(el('title')?.querySelector('[name=title]')?.value.trim()||state.title)
    if(!await runAction(generate,{action:'cover',image,version:state.version}))feedback.textContent=el('error').textContent||'Не удалось сохранить обложку'
   }catch(e){feedback.textContent=e.message||'Не удалось создать обложку'}
  }

@@ -32,7 +32,7 @@
  <button id="airTab">Эфир</button><button id="audienceTab">Зрители</button><button id="quizTab">Квизы</button><button id="winnerTab">Победители</button><button id="historyTab">История трансляций</button>
  <div id="liveRound" class="row"></div>
 </div>
-<main><div id="broadcast"><section id="player"></section><section id="appearance" hidden></section><section id="coverPanel" hidden></section></div>
+<main><div id="broadcast"><section id="lobbyPanel"><div id="lobbyTitle"></div><div id="coverPanel" hidden></div><div id="appearance" hidden></div><div id="lobbyActions"></div></section><section id="player"></section></div>
 <section id="audience" hidden>
  <div class="row"><h2>Зрители</h2><small id="audienceTotal"></small></div>
  <div class="row" id="audienceTools">
@@ -221,6 +221,15 @@ document.addEventListener('submit',async e=>{
   clearCorrectError()
   if(b.action==='start'&&!await verifyAction('Показать квиз «'+b.title+'» всем зрителям сейчас?','Запустить'))return
  }
+ if(f.id==='source'){
+  const video=el('player').querySelector('video')
+  sourceError=''
+  // Retrying a saved URL reloads it instead of keeping a failed media instance.
+  if(video&&state.source===b.url)releaseMedia(video)
+  await runAction(e.submitter,b)
+  syncSource(state)
+  return
+ }
  runAction(e.submitter,b)
 /*STUDIO_END*/
 
@@ -235,6 +244,7 @@ async function runAction(button,command){
  finally{
   button.removeAttribute('aria-busy')
   button.disabled=false
+  if(['mode','source'].includes(command.action))syncSource(state)
  }
 }
 function clearCorrectError(){
@@ -289,30 +299,8 @@ function render(s){
  renderDrafts(s)
  const admin=!!s.users,q=s.rounds?.at(-1)
  renderAccount(s)
- const key=JSON.stringify([s.source,s.live,s.ended,s.role,s.title])
- if(key!==screenKey){
- screenKey=key
- const oldVideo=el('player').querySelector('video')
- if(oldVideo)releaseMedia(oldVideo)
- el('player').innerHTML=!admin?'':'<h2>'+(s.live?'В эфире':admin?'Только в студии':'Ожидаем начала эфира')+'</h2>'+((s.source==='https://demo.invalid/'||s.live&&!s.source)?'<div class="screen">Тестовый экран · без видеопотока</div>':s.source?'<video controls playsinline muted referrerpolicy="no-referrer"></video>':'<div class="screen">WFMT Live</div>')+(admin&&!s.live?'<form id="source"><label>Название эфира<input required name="title" maxlength="32" value="'+esc(s.title)+'"></label><label>Видео · HTTPS-ссылка на HLS или MP4<input type="url" name="url" value="'+esc(s.source==='https://demo.invalid/'?'':s.source)+'" placeholder="https://…/stream.mp4"></label><small>До 32 символов в названии. Для тестового эфира ссылку можно оставить пустой.</small></form>':'')+
- '<div class="row streamActions">'+(!s.live?'<button type="submit" form="source">Сохранить источник</button>':'')+
- btn(s.live?'Завершить эфир':!s.source||s.source==='https://demo.invalid/'?'Начать тестовый эфир':'Выйти в эфир','mode',{live:!s.live,test:!s.source||s.source==='https://demo.invalid/'},s.live?'live':'primary')+'</div><small id="modeHint"></small>'+
- (s.ended?'<div class="row afterShow"><small>Зрители видят «Эфир завершён». Можно открыть зал ожидания для следующей трансляции.</small>'+btn('Открыть зал ожидания','prepare')+'</div>':'')
- }
- if(admin&&!s.live){
-  const toggle=el('player').querySelector('[data-action="mode"]')
-  const form=el('source')
-  if(toggle&&form){
-   const syncMode=()=>{
-    const dirty=Array.from(form.elements).some(field=>field.name&&field.value!==field.defaultValue)
-    toggle.disabled=!!q?.open||dirty
-    el('modeHint').textContent=q?.open?'Для выхода в эфир закройте тестовый квиз.':dirty?'Перед выходом в эфир сохраните источник.':!s.source||s.source==='https://demo.invalid/'?'Можно проверять квизы и чат без видеопотока.':''
-   }
-   form.oninput=syncMode
-   syncMode()
-  }
- }
- renderCover(s)
+ renderLobby(s)
+ renderSource(s)
  navigate(screen)
  renderPeople(s)
  renderWorkspace(s)

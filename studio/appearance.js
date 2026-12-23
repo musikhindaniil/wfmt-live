@@ -10,7 +10,7 @@ function setSkin(s){
  if(!s.users){box.replaceChildren();el('look').close();return}
  if(box.dataset.selected===s.theme&&box.children.length)return
  box.dataset.selected=s.theme
- box.innerHTML='<h2>Оформление эфира</h2><div class="choices">'+themes.map(t=>'<button type="button" aria-pressed="'+(t.id===s.theme)+'" data-style="'+t.id+'"><span style="background:'+esc(t.swatch)+'">'+(t.id==='digest'?'✦　 ˚　✧':'Aa')+'</span>'+esc(t.name)+(t.id===s.theme?' ✓':'')+'</button>').join('')+'</div><p><small>Выберите тему, чтобы посмотреть её перед применением.</small></p>'
+ box.innerHTML='<h3>Тема оформления</h3><div class="choices">'+themes.map(t=>'<button type="button" aria-pressed="'+(t.id===s.theme)+'" data-style="'+t.id+'"><span style="background:'+esc(t.swatch)+'">'+(t.id==='digest'?'✦　 ˚　✧':'Aa')+'</span>'+esc(t.name)+(t.id===s.theme?' ✓':'')+'</button>').join('')+'</div>'
  for(const button of box.querySelectorAll('button'))button.onclick=()=>openLook(button.dataset.style)
 }
 let candidate,openingVersion

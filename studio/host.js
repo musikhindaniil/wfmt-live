@@ -9,12 +9,13 @@ function navigate(to){
  el('navStudio').hidden=!state?.users||!watching
  el('navViewer').hidden=watching
  el('studioLabel').hidden=watching
- const mode=el('studioMode');mode.hidden=watching;mode.dataset.live=String(!!state?.live);mode.textContent=state?.live?(!state.source||state.source==='https://demo.invalid/'?'Тестовый эфир':'В эфире'):'Не в эфире'
+ const mode=el('studioMode');mode.hidden=watching;mode.dataset.live=String(!!state?.live);mode.textContent=state?.live?(!state.source||state.source==='https://demo.invalid/'?'Тестовый эфир':'В эфире'):state?.lobbyOpen?'Зал ожидания открыт':'Не в эфире'
  el('demo').hidden=typeof localStudio!=='function'
  document.body.classList.toggle('watching',watching)
  const preview=el('player').querySelector('video')
  if(preview&&watching&&preview._source)releaseMedia(preview)
- if(preview&&!watching&&state.source)loadMedia(preview,state.source,false,msg=>{el('error').textContent=msg})
+ if(preview&&!watching&&state.source)loadMedia(preview,state.source,false,msg=>{sourceError=msg;syncSource(state)})
+ if(!watching)syncSource(state)
  if(watching){
   if(!roomLoaded){
    roomLoaded=true
@@ -28,6 +29,7 @@ function navigate(to){
 function syncRoom(ack,error){
  if(!ready||!state)return
  const {users,rounds,drafts,version,session,lobby,archive,...data}=state
+ if(!data.live){data.source='';if(!data.lobbyOpen)data.cover=''}
  data.now=Date.now()+clockOffset
  data.dark=skin.dataset.theme==='dark'
  data.profileKey=typeof localStudio==='function'?actor:JSON.stringify([state.role,state.profile,state.avatar])

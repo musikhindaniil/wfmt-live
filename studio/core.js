@@ -3,10 +3,11 @@ function createStudio(owner,themes=require('./themes.json')){
   const currentTheme=s=>validTheme(s.theme)?s.theme:'standard'
   function check(ok,message='Нет прав'){if(!ok)throw Error(message)}
   check(typeof owner==='string' && owner.trim())
-  const initial=()=>({theme:"standard",live:false,source:'',admins:[],users:[],drafts:[],rounds:[],archive:[],version:0})
+  const initial=()=>({theme:"standard",live:false,lobbyOpen:false,source:'',admins:[],users:[],drafts:[],rounds:[],archive:[],version:0})
   const admins=s=>s.admins??s.editors??[] // Migrate previously persisted editor grants.
   const role=(s,id)=>id===owner||admins(s).includes(id)?'admin':id?'member':'guest'
   const manager=(s,id)=>role(s,id)==='admin'
+  const lobbyOpen=s=>!s.live&&(s.lobbyOpen??!s.ended)
   const current=s=>s.rounds.at(-1)
   const clean=(v,max=250)=>{check(typeof v==='string'&&v.trim()&&v.trim().length<=max,'Проверьте заполнение полей');return v.trim()}
   function question(b){
@@ -55,7 +56,7 @@ function createStudio(owner,themes=require('./themes.json')){
     const mine=active&&q.answers.find(a=>a.id===id)
     return {now,room,chat,chatPaused:!!s.pauses?.[room],title:s.title||'WFMT Live',online:online.length,profile:s.users.find(u=>u.id===id)?.name,
       flights:(s.flights??[]).filter(f=>f.room===room&&now-f.time<5000),
-      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,source:s.live||admin?s.source:'',cover:admin&&includeStudio||!s.live&&!s.ended?s.cover||'':'',
+      theme:currentTheme(s),role:role(s,id),version:s.version,live:s.live,ended:!!s.ended,lobbyOpen:lobbyOpen(s),source:s.live||admin?s.source:'',cover:admin&&includeStudio||lobbyOpen(s)?s.cover||'':'',
       ...(admin&&includeStudio?{
         ...(!s.live?{lobby:{chat:messagesFor(s,id,'lobby'),chatPaused:!!s.pauses?.lobby}}:{}),
         session:s.session,users:s.users.map(u=>({...u,role:role(s,u.id),roleLocked:u.id===owner,online:now-u.seen<45000})),rounds:s.rounds,drafts:s.drafts??[],archive:s.archive??[]}:{}),
@@ -157,10 +158,13 @@ function createStudio(owner,themes=require('./themes.json')){
       s.admins=admins(s).filter(x=>x!==b.target)
       delete s.editors
       if(b.role==='admin')s.admins.push(b.target)
+    }else if(b.action==='title'){
+      check(!s.live,'Завершите эфир перед изменением названия')
+      s.title=clean(b.title,32)
     }else if(b.action==='source'){
       check(!s.live,'Сначала вернитесь в репетицию')
       if(b.title!==undefined)s.title=clean(b.title,32)
-      if(b.url===''&&b.title!==undefined)s.source=''
+      if(b.url==='')s.source=''
       else{
         const url=new URL(clean(b.url,2000))
         check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
@@ -172,7 +176,10 @@ function createStudio(owner,themes=require('./themes.json')){
       s.cover=b.image
     }else if(b.action==='mode'){
       check(typeof b.live==='boolean'&&s.live!==b.live)
-      if(b.live)check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')
+      if(b.live){
+        check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')
+        if(b.requireLobby)check(lobbyOpen(s),'Сначала откройте зал ожидания')
+      }
       for(const r of s.rounds){r.open=false;r.announced=false;r.archived=true}
       if(b.live){
         s.session=s.version
@@ -187,6 +194,7 @@ function createStudio(owner,themes=require('./themes.json')){
         delete s.activeBroadcast
       }
       s.ended=!b.live
+      s.lobbyOpen=false
       s.live=b.live
       if(b.live){
         for(const u of s.users.filter(u=>now-u.seen<45000))recordPresence(s,u,now)
@@ -196,9 +204,18 @@ function createStudio(owner,themes=require('./themes.json')){
       check(i>=0,'Трансляция не найдена')
       if(b.action==='deleteBroadcast')s.archive.splice(i,1)
       else s.archive[i].recording=b.url===''?'':recordingUrl(b.url)
-    }else if(b.action==='prepare'){
-      check(!s.live&&s.ended,'Эфир уже подготовлен')
+    }else if(b.action==='openLobby'){
+      check(!s.live&&!lobbyOpen(s),'Зал ожидания уже открыт')
+      check(s.title?.trim()&&s.cover,'Сохраните название и обложку')
       s.ended=false
+      s.lobbyOpen=true
+    }else if(b.action==='closeLobby'){
+      check(lobbyOpen(s),'Зал ожидания уже закрыт')
+      s.lobbyOpen=false
+    }else if(b.action==='prepare'){
+      check(!s.live&&!lobbyOpen(s),'Эфир уже подготовлен')
+      s.ended=false
+      s.lobbyOpen=true
     }else if(b.action==='start'){
       check(!q?.open,'Сначала закройте предыдущий вопрос')
       startRound(s,question(b),now)
