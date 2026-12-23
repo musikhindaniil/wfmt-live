@@ -33,7 +33,7 @@ const viewer=read('../dist/index.html').replace('<html lang="ru">','<html lang="
  .replace("n.split(' ').map(x=>x[0]).join('')","esc(Array.from(n.trim())[0]?.toLocaleUpperCase('ru')||'')")
  .replace("<b>'+n+'</b>","<b>'+esc(n)+'</b>")
  .replace("от '+n+'","от '+esc(n).replaceAll('\"','&quot;')+'")
- .replace('</span></div>\n<div class="center" id="screen">','</span><button type="button" id="quizJump" onclick="jumpToQuiz()" hidden>К квизу</button></div>\n<div class="center" id="screen">')
+ .replace('</div></div></div>\n<div class="center" id="screen">','</div></div><button type="button" id="quizJump" onclick="jumpToQuiz()" hidden>К квизу</button></div>\n<div class="center" id="screen">')
  .replace('<div class="composer"','<div id="quizDock" aria-live="polite" hidden></div><div class="composer"')
  .replace('oninput="draft=this.value"', 'oninput="draft=this.value;syncSendButton()"')
  .replace("if($('#message'))$('#message').value=draft}", "if($('#message'))$('#message').value=draft;syncSendButton()}")
@@ -45,7 +45,7 @@ const viewer=read('../dist/index.html').replace('<html lang="ru">','<html lang="
  ${read('dock.js')}
  ${read('floating.js')}
 layout((`)
- .replace('</style>',()=>css+read('dock.css')+read('floating.css')+icons+'\nfooter,.version{display:none!important}@media(max-width:470px){.account .outline{font-size:12px;padding:6px}.logo span{display:none}}body{padding-bottom:0}#invite{bottom:20px}</style>')
+ .replace('</style>',()=>css+read('dock.css')+read('floating.css')+read('player-meta.css')+icons+'\nfooter,.version{display:none!important}@media(max-width:470px){.account .outline{font-size:12px;padding:6px}.logo span{display:none}}body{padding-bottom:0}#invite{bottom:20px}</style>')
  .replace(/<\/h1><small>WFMT[^<]*<\/small>/,'</h1>')
  .replace('Общая встреча команды','Новогодний дайджест')
  .replace('.composer form{border:1px solid var(--edge);border-radius:12px;padding:6px 7px 6px 13px;', '.composer form{border:0;padding:0 0 0 5px;')

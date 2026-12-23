@@ -27,7 +27,10 @@ async function test(){
   await tick()
   assert.equal(el('error').textContent,'')
  }
+ assert.equal(runChild("$('.count').hidden"),true)
  await action('mode',{live:true})
+ assert.equal(runChild("$('.badge').textContent"),'LIVE')
+ assert.equal(runChild("$('.count').hidden"),false)
  await action('theme',{theme:'digest'})
  runChild(`
   const delays=[]

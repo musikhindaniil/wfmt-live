@@ -1,9 +1,8 @@
-/* Metadata belongs to the second row. The chat's contents never size the first. */
+/* The chat matches the video height; its contents never size the grid. */
 @media(min-width:1025px){
- html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch;width:97%;--chat-width:clamp(260px,20vw,310px);gap:0 16px}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch;width:96%;--chat-width:clamp(260px,20vw,310px);gap:0 16px}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}
- main.side:not(.closed):not(.theater) .player{grid-area:1/1;aspect-ratio:16/10;max-height:none;min-height:clamp(360px,65dvh,850px)}
- main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}
+ main.side:not(.closed):not(.theater) .player{grid-area:1/1;aspect-ratio:16/10;max-height:calc(100dvh - 32px);min-height:0}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{
   grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0
  }

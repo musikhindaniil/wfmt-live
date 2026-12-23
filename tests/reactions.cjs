@@ -6,7 +6,7 @@ const FormData=class{get(){return '12'}}
 eval(js+`
 assert.equal(nodes.main.className,'side');narrow.matches=true;layout(-1);assert.equal(nodes.main.className,'below')
 setTheme(true);assert.equal(document.documentElement.dataset.theme,'dark');setTheme(false);assert.equal(document.documentElement.dataset.theme,'light')
-expand();assert(nodes['#playerSlot'].children.includes(nodes['#reactionDock']));expand();assert(nodes['#actions'].children.includes(nodes['#reactionDock']))
+expand();assert(nodes['#playerSlot'].children.includes(nodes['#reactionDock']));expand();assert(nodes['#playerSlot'].children.includes(nodes['#reactionDock']))
 for(let j=0;j<10;j++){toggleEmoji(1,j);assert(chips(1,0).includes(reactions[j][0]))}
 for(let j=0;j<10;j++)toggleEmoji(1,j);assert.equal(chips(1,0),'')
 audience();assert(nodes.dialog.innerHTML.includes('1060'));dismiss()
@@ -24,8 +24,8 @@ for(let i=0;i<3;i++){
 scenario('stop');assert($('#composer').innerHTML.includes('приостановил'));scenario('1');scenario('open');assert(!$('#invite').hidden);scenario('off');assert($('#invite').hidden)
 console.log('passed')
 `)
-const meta=html.split('<div class="meta">')[1].split('<div class="stats')[0]
-assert(!html.includes('id="stats"'));assert(meta.includes('1 248'));assert(!html.includes('id="react"'))
+const meta=html.split('<div class="status row">')[1].split('<div class="center"')[0]
+assert(!html.includes('id="stats"'));assert(meta.includes('1 248'));assert(meta.includes('LIVE'));assert(!html.includes('<div class="meta">'));assert(!html.includes('id="react"'))
 const layer=nodes['.flights'],menu=nodes['#emojis'],trigger=nodes['#reactionTrigger']
 assert.equal(menu.children.length,10)
 assert.equal(nodes.main.className,'below')

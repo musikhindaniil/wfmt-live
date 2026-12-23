@@ -308,12 +308,11 @@ html[data-chat-only] main aside .scroll{padding:16px}
 html[data-chat-only] .composer{padding:14px 16px;border-top:1px solid var(--line)}
 html[data-chat-only] .composer form{padding:0;border:0}
 html[data-chat-only] .composer button svg{width:24px;height:24px}
-/* Metadata belongs to the second row. The chat's contents never size the first. */
+/* The chat matches the video height; its contents never size the grid. */
 @media(min-width:1025px){
- html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch;width:97%;--chat-width:clamp(260px,20vw,310px);gap:0 16px}
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){row-gap:0;align-items:stretch;width:96%;--chat-width:clamp(260px,20vw,310px);gap:0 16px}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>section{display:contents}
- main.side:not(.closed):not(.theater) .player{grid-area:1/1;aspect-ratio:16/10;max-height:none;min-height:clamp(360px,65dvh,850px)}
- main.side:not(.closed):not(.theater) .meta{grid-area:2/1;min-width:0}
+ main.side:not(.closed):not(.theater) .player{grid-area:1/1;aspect-ratio:16/10;max-height:calc(100dvh - 32px);min-height:0}
  html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater)>aside{
   grid-area:1/2;align-self:stretch;min-height:0;height:auto;contain:size;margin:0
  }
@@ -367,6 +366,37 @@ html[data-chat-only] .composer button svg{width:24px;height:24px}
 @keyframes dissolve{0%,100%{opacity:0}12%,58%{opacity:1}}
 @media(prefers-reduced-motion:reduce){
  .player .flights .flight{animation-name:dissolve;animation-duration:1s;transform:translate3d(-50%,-18%,0)}
+}
+/* Stream metadata stays on the player in every viewing mode. */
+html:not([data-chat-only]) main:not(.theater){margin-top:12px;margin-bottom:18px}
+:root .player>.status{
+ position:absolute;z-index:3;inset:0 0 auto;padding:18px 18px 38px;align-items:flex-start;justify-content:space-between;
+ color:white;pointer-events:none;background:linear-gradient(to bottom,rgba(6,4,28,.76),rgba(6,4,28,.38) 45%,transparent);gap:10px
+}
+.streamDetails{min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.player .streamDetails h1{
+ font-size:clamp(16px,1.55vw,23px);font-weight:650;line-height:1.25;margin:0;letter-spacing:-.25px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:white;text-shadow:0 1px 6px #0007
+}
+.player .streamStatus{gap:10px;flex-wrap:nowrap}
+.player .streamStatus .badge{font-size:12px;line-height:1;padding:6px 8px;border-radius:5px;letter-spacing:.2px;color:white;background:#171326b3;font-weight:650}
+.player .streamStatus .badge:before{width:6px;height:6px}
+.player .streamStatus .badge[data-live=true]{background:#e3233d;color:white;letter-spacing:.45px}
+.player .streamStatus .count{display:flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:#fff;font-size:14px;line-height:1}
+.player .streamStatus .count svg{width:17px;height:17px}
+.player .status #quizJump{pointer-events:auto}
+.player .bar #reactionTrigger{color:inherit}
+[data-floating=on] main:not(.closed) .player>.status{padding-right:min(380px,42vw)}
+@media(min-width:1025px){
+ html:not([data-chat-only]):not([data-floating=on]) main.side:not(.closed):not(.theater){grid-template-rows:auto}
+ main.side:not(.closed):not(.theater) .player{aspect-ratio:16/10;height:min(calc(100dvh - 32px),calc((96vw - clamp(260px,20vw,310px) - 16px)*10/16));min-height:0;max-height:none}
+}
+@media(max-width:760px){
+ :root .player>.status{padding:10px 12px 25px}
+ .streamDetails{gap:5px}
+ .player .streamStatus .badge{font-size:10px}
+ .player .streamStatus .count{font-size:12px}
+ .player .bar #reactionTrigger{width:34px;height:34px}
 }
 /* One optical size across the host and the embedded room. The wordmark is artwork. */
 :root{--icon-size:20px;--icon-stroke:1.75px}
@@ -490,12 +520,12 @@ html[data-chat-only] .composer button svg{width:24px;height:24px}
 
 footer,.version{display:none!important}@media(max-width:470px){.account .outline{font-size:12px;padding:6px}.logo span{display:none}}body{padding-bottom:0}#invite{bottom:20px}</style>
 <header><div class="logo row"><i data-i="wave"></i>WFMT <span>Live</span></div><div class="row account"><button id="theme" class="icon" onclick="setTheme(!dark)"></button><div id="profile"></div></div></header>
-<main><section><div class="player"><div class="status row"><span class="badge">В эфире</span><button type="button" id="quizJump" onclick="jumpToQuiz()" hidden>К квизу</button></div>
-<div class="center" id="screen"></div><div class="flights" aria-hidden="true"></div><div class="bar"><div class="row"><button id="play" onclick="playing=!playing;player()"></button><button id="sound" onclick="muted=!muted;player()"></button><span id="timer">00:18:42</span></div><div class="row"><button id="reopen" hidden onclick="togglePanel()" title="Показать чат"><i data-i="chat"></i>Чат</button><div id="playerSlot"></div><button id="wide" title="Кинотеатр" aria-label="Кинотеатр" aria-pressed="false" onclick="theater()"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button><button id="full" title="На весь экран" aria-label="На весь экран" onclick="expand()"><i data-i="full"></i></button></div></div></div>
-<div class="meta"><div><h1>Новогодний дайджест</h1></div><div class="row" id="actions"><span class="count row" aria-label="Сейчас смотрят"><i data-i="eye"></i>1 248</span><div id="reactionDock">
+<main><section><div class="player"><div class="status row"><div class="streamDetails"><h1>Новогодний дайджест</h1><div class="streamStatus row"><span class="badge" data-live="true">LIVE</span><span class="count row" aria-label="Сейчас смотрят"><i data-i="eye"></i>1 248</span></div></div><button type="button" id="quizJump" onclick="jumpToQuiz()" hidden>К квизу</button></div>
+<div class="center" id="screen"></div><div class="flights" aria-hidden="true"></div><div class="bar"><div class="row"><button id="play" onclick="playing=!playing;player()"></button><button id="sound" onclick="muted=!muted;player()"></button><span id="timer">00:18:42</span></div><div class="row"><button id="reopen" hidden onclick="togglePanel()" title="Показать чат"><i data-i="chat"></i>Чат</button><div id="playerSlot"><div id="reactionDock">
 <button id="reactionTrigger" aria-expanded="false" aria-controls="palette" aria-label="Отправить реакцию"><i data-i="heart"></i></button>
 <div id="palette" hidden><div id="emojis" role="group" aria-label="Реакции на эфир"></div></div>
-</div></div></div>
+</div></div><button id="wide" title="Кинотеатр" aria-label="Кинотеатр" aria-pressed="false" onclick="theater()"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button><button id="full" title="На весь экран" aria-label="На весь экран" onclick="expand()"><i data-i="full"></i></button></div></div></div>
+
 </section>
 <aside><div class="tabs"><button type="button" id="chatGrip" aria-label="Переместить чат стрелками. Нажать для сброса" title="Перетащите за шапку или используйте стрелки. Нажмите для сброса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v1m6-1v1M9 11.5v1m6-1v1M9 18v1m6-1v1"/></svg></button><strong class="row"><i data-i="chat"></i>Чат</strong><button class="icon" title="Скрыть панель" onclick="togglePanel()"><i data-i="close"></i></button></div><div class="feed"><div class="scroll" id="feed"></div></div><div id="quizDock" aria-live="polite" hidden></div><div class="composer" id="composer"></div><button type="button" id="chatBottom" class="heightGrip" aria-label="Высота чата, нижний край" title="Потяните нижний край или используйте стрелки вверх и вниз"></button></aside></main>
 <footer><small>Вайрфрейм</small><div class="tools"><button onclick="layout(-1)">Авто</button><button onclick="layout(0)"><i data-i="side"></i>Справа</button><button onclick="layout(1)"><i data-i="over"></i>Поверх</button><button onclick="layout(2)"><i data-i="below"></i>Снизу</button></div><select aria-label="Сценарий" id="scene" onchange="scenario(this.value);this.selectedIndex=0"><option disabled selected>Сценарии демо</option><option value="open">Чат открыт</option><option value="stop">Чат на паузе</option><option value="0">Запустить квиз · выбор</option><option value="1">Запустить квиз · текст</option><option value="2">Запустить квиз · число</option><option value="off">Завершить квиз</option></select><button title="Сбросить демо" onclick="location.reload()"><i data-i="reset"></i>Сбросить</button></footer>
@@ -529,10 +559,9 @@ function profile(){$('#profile').innerHTML='<span class="avatar">А</span>'}
 function player(){$('#play').innerHTML=icon(playing?'pause':'play');$('#play').title=playing?'Пауза':'Продолжить';$('#screen').innerHTML=icon(playing?'video':'pause')+(playing?'Видеопоток OBS':'На паузе');$('#sound').innerHTML=icon(muted?'mute':'sound');$('#sound').title=muted?'Включить звук':'Выключить звук'}
 setInterval(()=>{if(playing)$('#timer').textContent=new Date(++sec*1000).toISOString().slice(11,19)},1000)
 function positionDock(){
- const onVideo=$('section').classList.contains('expanded')||($('main').classList.contains('theater')&&innerWidth>760)
  $('#palette').hidden=true
  $('#reactionTrigger').setAttribute('aria-expanded','false')
- $(onVideo?'#playerSlot':'#actions').append($('#reactionDock'))
+ $('#playerSlot').append($('#reactionDock'))
 }
 window.addEventListener('resize',positionDock)
 function theater(){
@@ -1026,12 +1055,12 @@ function attachRoom(){
   document.documentElement.dataset.skin=s.theme
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
-  count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)
+  count.hidden=!s.live;count.innerHTML=icon('eye')+total.toLocaleString('ru-RU');count.setAttribute('aria-label','Сейчас смотрят · '+total)
   const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
-   $('.badge').textContent=s.live?(!real?'Тестовый эфир':'В эфире'):s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
+   $('.badge').setAttribute('data-live',String(s.live));$('.badge').textContent=s.live?'LIVE':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){
     playing=false;loadMedia(video,s.source,true,notify)

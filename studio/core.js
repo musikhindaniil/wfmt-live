@@ -130,10 +130,13 @@ function createStudio(owner,themes=require('./themes.json')){
       if(b.role==='admin')s.admins.push(b.target)
     }else if(b.action==='source'){
       check(!s.live,'Сначала вернитесь в репетицию')
-      const url=new URL(clean(b.url,2000))
-      check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
-      if(b.title!==undefined)s.title=clean(b.title,120)
-      s.source=url.href
+      if(b.title!==undefined)s.title=clean(b.title,32)
+      if(b.url===''&&b.title!==undefined)s.source=''
+      else{
+        const url=new URL(clean(b.url,2000))
+        check(url.protocol==='https:'&&!url.username&&!url.password,'Нужна HTTPS-ссылка для воспроизведения')
+        s.source=url.href
+      }
     }else if(b.action==='mode'){
       check(typeof b.live==='boolean'&&s.live!==b.live)
       if(b.live)check((s.source||b.test===true)&&!q?.open,'Укажите источник и закройте тестовый квиз')

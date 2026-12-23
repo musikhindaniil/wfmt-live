@@ -189,12 +189,12 @@ body:has(.expanded) #invite{bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){#reactionTrigger svg,#full svg,#theme svg,#full,#reactionTrigger{transition:none;transform:none!important}}
 </style>
 <header><div class="logo row"><i data-i="wave"></i>WFMT <span>Live</span><small class="version">v5</small></div><div class="row account"><button id="theme" class="icon" onclick="setTheme(!dark)"></button><div id="profile"></div></div></header>
-<main><section><div class="player"><div class="status row"><span class="badge">В эфире</span></div>
-<div class="center" id="screen"></div><div class="flights" aria-hidden="true"></div><div class="bar"><div class="row"><button id="play" onclick="playing=!playing;player()"></button><button id="sound" onclick="muted=!muted;player()"></button><span id="timer">00:18:42</span></div><div class="row"><button id="reopen" hidden onclick="togglePanel()" title="Показать чат"><i data-i="chat"></i>Чат</button><div id="playerSlot"></div><button id="wide" title="Кинотеатр" aria-label="Кинотеатр" aria-pressed="false" onclick="theater()"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button><button id="full" title="На весь экран" aria-label="На весь экран" onclick="expand()"><i data-i="full"></i></button></div></div></div>
-<div class="meta"><div><h1>Общая встреча команды</h1><small>WFMT &nbsp;·&nbsp; 17 декабря 2026</small></div><div class="row" id="actions"><button class="count" onclick="audience()" title="Сейчас смотрят · Подробнее" aria-label="1 248 зрителей в эфире"><i data-i="eye"></i>1 248</button><div id="reactionDock">
+<main><section><div class="player"><div class="status row"><div class="streamDetails"><h1>Общая встреча команды</h1><div class="streamStatus row"><span class="badge" data-live="true">LIVE</span><button class="count" onclick="audience()" title="Сейчас смотрят · Подробнее" aria-label="1 248 зрителей в эфире"><i data-i="eye"></i>1 248</button></div></div></div>
+<div class="center" id="screen"></div><div class="flights" aria-hidden="true"></div><div class="bar"><div class="row"><button id="play" onclick="playing=!playing;player()"></button><button id="sound" onclick="muted=!muted;player()"></button><span id="timer">00:18:42</span></div><div class="row"><button id="reopen" hidden onclick="togglePanel()" title="Показать чат"><i data-i="chat"></i>Чат</button><div id="playerSlot"><div id="reactionDock">
 <button id="reactionTrigger" aria-expanded="false" aria-controls="palette" aria-label="Отправить реакцию"><i data-i="heart"></i></button>
 <div id="palette" hidden><div id="emojis" role="group" aria-label="Реакции на эфир"></div></div>
-</div></div></div>
+</div></div><button id="wide" title="Кинотеатр" aria-label="Кинотеатр" aria-pressed="false" onclick="theater()"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></button><button id="full" title="На весь экран" aria-label="На весь экран" onclick="expand()"><i data-i="full"></i></button></div></div></div>
+
 </section>
 <aside><div class="tabs"><strong class="row"><i data-i="chat"></i>Чат</strong><button class="icon" title="Скрыть панель" onclick="togglePanel()"><i data-i="close"></i></button></div><div class="feed"><div class="scroll" id="feed"></div></div><div class="composer" id="composer"></div></aside></main>
 <footer><small>Вайрфрейм</small><div class="tools"><button onclick="layout(-1)">Авто</button><button onclick="layout(0)"><i data-i="side"></i>Справа</button><button onclick="layout(1)"><i data-i="over"></i>Поверх</button><button onclick="layout(2)"><i data-i="below"></i>Снизу</button></div><select aria-label="Сценарий" id="scene" onchange="scenario(this.value);this.selectedIndex=0"><option disabled selected>Сценарии демо</option><option value="open">Чат открыт</option><option value="stop">Чат на паузе</option><option value="0">Запустить квиз · выбор</option><option value="1">Запустить квиз · текст</option><option value="2">Запустить квиз · число</option><option value="off">Завершить квиз</option></select><button title="Сбросить демо" onclick="location.reload()"><i data-i="reset"></i>Сбросить</button></footer>
@@ -236,10 +236,9 @@ function expand(){
  $('#full').setAttribute('aria-label',$('#full').title)
 }
 function positionDock(){
- const onVideo=$('section').classList.contains('expanded')||($('main').classList.contains('theater')&&innerWidth>760)
  $('#palette').hidden=true
  $('#reactionTrigger').setAttribute('aria-expanded','false')
- $(onVideo?'#playerSlot':'#actions').append($('#reactionDock'))
+ $('#playerSlot').append($('#reactionDock'))
 }
 window.addEventListener('resize',positionDock)
 function theater(){

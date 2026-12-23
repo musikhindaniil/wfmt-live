@@ -101,12 +101,12 @@ function attachRoom(){
   document.documentElement.dataset.skin=s.theme
   $('h1').textContent=s.title||'WFMT Live'
   const count=$('.count'),total=s.online
-  count.innerHTML=icon('eye')+total;count.setAttribute('aria-label','Сейчас смотрят · '+total)
+  count.hidden=!s.live;count.innerHTML=icon('eye')+total.toLocaleString('ru-RU');count.setAttribute('aria-label','Сейчас смотрят · '+total)
   const nextMedia=JSON.stringify([s.source,s.live,s.ended,s.theme,s.room,e.data.watching])
   if(nextMedia!==mediaKey){
    mediaKey=nextMedia
    const real=s.source&&s.source!=='https://demo.invalid/'
-   $('.badge').textContent=s.live?(!real?'Тестовый эфир':'В эфире'):s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
+   $('.badge').setAttribute('data-live',String(s.live));$('.badge').textContent=s.live?'LIVE':s.source?'Репетиция':s.ended?'Эфир завершён':'Ожидание'
    $('#screen').hidden=!!real;video.hidden=!real
    if(real&&e.data.watching){
     playing=false;loadMedia(video,s.source,true,notify)
