@@ -7,7 +7,9 @@ for(let i=0;i<63;i++){
  const x=(i*257+32)%757,y=(i*i*17+i*43+24)%479
  stars+=i%7?'<circle fill="white" opacity="'+(.23+i%6*.13)+'" cx="'+x+'" cy="'+y+'" r="'+(.7+i%4*.45)+'"/>':'<path transform="translate('+x+' '+y+') scale('+(.4+i%5*.15)+')" fill="white" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10"/>'
 }
-const css=':root{--stars:url("data:image/svg+xml;base64,'+Buffer.from(stars+'</svg>').toString('base64')+'")}\n'+themes.filter(t=>t.id!=='standard').map(t=>read(t.id+'.css')).join('\n')
+const pageStars=stars.replace(/opacity="[\d.]+"/g,'opacity=".10"').replace(/<path /g,'<path opacity=".10" ')
+const starImage=s=> 'url("data:image/svg+xml;base64,'+Buffer.from(s+'</svg>').toString('base64')+'")'
+const css=':root{--stars:'+starImage(stars)+';--page-stars:'+starImage(pageStars)+'}\n'+themes.filter(t=>t.id!=='standard').map(t=>read(t.id+'.css')).join('\n')
 const media=read('media.js')
 const icons=read('icons.css')+read('controls.css')
 const chevron='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
